@@ -1,0 +1,287 @@
+﻿location_code,location_name,location_type
+ABW,Aruba,country
+AFE,Africa Eastern and Southern,aggregate
+AFG,Afghanistan,country
+AFW,Africa Western and Central,aggregate
+AGO,Angola,country
+AIA,Anguilla,country
+AIR,International Aviation,macro_region
+ALB,Albania,country
+AND,Andorra,country
+ANT,Curaçao,country
+ARB,Arab World,aggregate
+ARE,United Arab Emirates,country
+ARG,Argentina,country
+ARM,Armenia,country
+ASM,American Samoa,country
+ATA,Antarctica,country
+ATG,Antigua and Barbuda,country
+AUS,Australia,country
+AUT,Austria,country
+AZE,Azerbaijan,country
+BDI,Burundi,country
+BEL,Belgium,country
+BEN,Benin,country
+BFA,Burkina Faso,country
+BGD,Bangladesh,country
+BGR,Bulgaria,country
+BHR,Bahrain,country
+BHS,Bahamas,country
+BIH,Bosnia and Herzegovina,country
+BLR,Belarus,country
+BLZ,Belize,country
+BMU,Bermuda,country
+BOL,Bolivia,country
+BRA,Brazil,country
+BRB,Barbados,country
+BRN,Brunei,country
+BTN,Bhutan,country
+BWA,Botswana,country
+CAF,Central African Republic,country
+CAN,Canada,country
+CEB,Central Europe and the Baltics,aggregate
+CHE,Switzerland and Liechtenstein,country
+CHI,Channel Islands,country
+CHL,Chile,country
+CHN,China,country
+CIV,Côte d’Ivoire,country
+CMR,Cameroon,country
+COD,Democratic Republic of the Congo,country
+COG,Congo,country
+COK,Cook Islands,country
+COL,Colombia,country
+COM,Comoros,country
+CPV,Cabo Verde,country
+CRI,Costa Rica,country
+CSS,Caribbean small states,aggregate
+CUB,Cuba,country
+CUW,Curacao,country
+CYM,Cayman Islands,country
+CYP,Cyprus,country
+CZE,Czechia,country
+DEU,Germany,country
+DJI,Djibouti,country
+DMA,Dominica,country
+DNK,Denmark,country
+DOM,Dominican Republic,country
+DZA,Algeria,country
+EAP,East Asia & Pacific (excluding high income),aggregate
+EAR,Early-demographic dividend,aggregate
+EAS,East Asia & Pacific,aggregate
+ECA,Europe & Central Asia (excluding high income),aggregate
+ECS,Europe & Central Asia,aggregate
+ECU,Ecuador,country
+EGY,Egypt,country
+EMU,Euro area,aggregate
+ERI,Eritrea,country
+ESH,Western Sahara,country
+ESP,Spain and Andorra,country
+EST,Estonia,country
+ETH,Ethiopia,country
+EU27,EU27,macro_region
+EUU,European Union,aggregate
+FCV,"Fragility, Conflict, and Violence (FCV) situations",country
+FIN,Finland,country
+FJI,Fiji,country
+FLK,Falkland Islands,country
+FRA,France and Monaco,country
+FRO,Faroes,country
+FSM,"Micronesia, Fed. Sts.",country
+GAB,Gabon,country
+GBR,United Kingdom,country
+GEO,Georgia,country
+GHA,Ghana,country
+GIB,Gibraltar,country
+GIN,Guinea,country
+GLOBAL TOTAL,GLOBAL TOTAL,macro_region
+GLP,Guadeloupe,country
+GMB,The Gambia,country
+GNB,Guinea-Bissau,country
+GNQ,Equatorial Guinea,country
+GRC,Greece,country
+GRD,Grenada,country
+GRL,Greenland,country
+GTM,Guatemala,country
+GUF,French Guiana,country
+GUM,Guam,country
+GUY,Guyana,country
+HIC,High income,aggregate
+HKG,Hong Kong,country
+HND,Honduras,country
+HPC,Heavily indebted poor countries (HIPC),aggregate
+HRV,Croatia,country
+HTI,Haiti,country
+HUN,Hungary,country
+IBD,IBRD only,aggregate
+IBT,IDA & IBRD total,aggregate
+IDA,IDA total,aggregate
+IDB,IDA blend,aggregate
+IDN,Indonesia,country
+IDX,IDA only,aggregate
+IMN,Isle of Man,country
+IND,India,country
+IRL,Ireland,country
+IRN,Iran,country
+IRQ,Iraq,country
+ISL,Iceland,country
+ISR,"Israel and Palestine, State of",country
+ITA,"Italy, San Marino and the Holy See",country
+JAM,Jamaica,country
+JOR,Jordan,country
+JPN,Japan,country
+KAZ,Kazakhstan,country
+KEN,Kenya,country
+KGZ,Kyrgyzstan,country
+KHM,Cambodia,country
+KIR,Kiribati,country
+KNA,Saint Kitts and Nevis,country
+KOR,South Korea,country
+KWT,Kuwait,country
+LAC,Latin America & Caribbean (excluding high income),aggregate
+LAO,Laos,country
+LBN,Lebanon,country
+LBR,Liberia,country
+LBY,Libya,country
+LCA,Saint Lucia,country
+LCN,Latin America & Caribbean,aggregate
+LDC,Least developed countries: UN classification,aggregate
+LIC,Low income,aggregate
+LIE,Liechtenstein,country
+LKA,Sri Lanka,country
+LMC,Lower middle income,aggregate
+LMY,Low & middle income,aggregate
+LSO,Lesotho,country
+LTE,Late-demographic dividend,aggregate
+LTU,Lithuania,country
+LUX,Luxembourg,country
+LVA,Latvia,country
+MAC,Macao,country
+MAF,St. Martin (French part),country
+MAR,Morocco,country
+MCO,Monaco,country
+MDA,Moldova,country
+MDG,Madagascar,country
+MDV,Maldives,country
+MEA,"Middle East, North Africa, Afghanistan & Pakistan",aggregate
+MEX,Mexico,country
+MHL,Marshall Islands,country
+MIC,Middle income,aggregate
+MKD,North Macedonia,country
+MLI,Mali,country
+MLT,Malta,country
+MMR,Myanmar/Burma,country
+MNA,"Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",aggregate
+MNE,Montenegro,country
+MNG,Mongolia,country
+MNP,Northern Mariana Islands,country
+MOZ,Mozambique,country
+MRT,Mauritania,country
+MSR,Montserrat,country
+MTQ,Martinique,country
+MUS,Mauritius,country
+MWI,Malawi,country
+MYS,Malaysia,country
+NAC,North America,aggregate
+NAM,Namibia,country
+NCL,New Caledonia,country
+NER,Niger,country
+NGA,Nigeria,country
+NIC,Nicaragua,country
+NIU,NIU,country
+NLD,Netherlands,country
+NOR,Norway,country
+NPL,Nepal,country
+NRU,Naoero,country
+NZL,New Zealand,country
+OED,OECD members,aggregate
+OMN,Oman,country
+OSS,Other small states,aggregate
+PAK,Pakistan,country
+PAN,Panama,country
+PER,Peru,country
+PHL,Philippines,country
+PLW,Palau,country
+PNG,Papua New Guinea,country
+POL,Poland,country
+PRE,Pre-demographic dividend,aggregate
+PRI,Puerto Rico,country
+PRK,North Korea,country
+PRT,Portugal,country
+PRY,Paraguay,country
+PSE,West Bank and Gaza,country
+PSS,Pacific island small states,aggregate
+PST,Post-demographic dividend,aggregate
+PYF,French Polynesia,country
+QAT,Qatar,country
+REU,Réunion,country
+ROU,Romania,country
+RUS,Russia,country
+RWA,Rwanda,country
+SAS,South Asia,aggregate
+SAU,Saudi Arabia,country
+SCG,Serbia and Montenegro,country
+SDN,Sudan and South Sudan,country
+SEA,International Shipping,macro_region
+SEN,Senegal,country
+SGP,Singapore,country
+SHN,"Saint Helena, Ascension and Tristan da Cunha",country
+SLB,Solomon Islands,country
+SLE,Sierra Leone,country
+SLV,El Salvador,country
+SMR,San Marino,country
+SOM,Somalia,country
+SPM,Saint Pierre and Miquelon,country
+SRB,Serbia,country
+SSA,Sub-Saharan Africa (excluding high income),aggregate
+SSD,South Sudan,country
+SSF,Sub-Saharan Africa,aggregate
+SST,Small states,aggregate
+STP,São Tomé and Príncipe,country
+SUR,Suriname,country
+SVK,Slovakia,country
+SVN,Slovenia,country
+SWE,Sweden,country
+SWZ,Eswatini,country
+SXM,Sint Maarten (Dutch part),country
+SYC,Seychelles,country
+SYR,Syria,country
+TCA,Turks and Caicos Islands,country
+TCD,Chad,country
+TEA,East Asia & Pacific (IDA & IBRD countries),aggregate
+TEC,Europe & Central Asia (IDA & IBRD countries),aggregate
+TGO,Togo,country
+THA,Thailand,country
+TJK,Tajikistan,country
+TKM,Turkmenistan,country
+TLA,Latin America & the Caribbean (IDA & IBRD countries),aggregate
+TLS,Timor-Leste,country
+TMN,"Middle East, North Africa, Afghanistan & Pakistan (IDA & IBRD)",aggregate
+TON,Tonga,country
+TSA,South Asia (IDA & IBRD),aggregate
+TSS,Sub-Saharan Africa (IDA & IBRD countries),aggregate
+TTO,Trinidad and Tobago,country
+TUN,Tunisia,country
+TUR,Türkiye,country
+TUV,Tuvalu,country
+TWN,Taiwan,country
+TZA,Tanzania,country
+UGA,Uganda,country
+UKR,Ukraine,country
+UMC,Upper middle income,aggregate
+URY,Uruguay,country
+USA,United States,country
+UZB,Uzbekistan,country
+VAT,VAT,country
+VCT,Saint Vincent and the Grenadines,country
+VEN,Venezuela,country
+VGB,British Virgin Islands,country
+VIR,Virgin Islands (U.S.),country
+VNM,Viet Nam,country
+VUT,Vanuatu,country
+WLD,World,aggregate
+WSM,Samoa,country
+XKX,Kosovo,country
+YEM,Yemen,country
+ZAF,South Africa,country
+ZMB,Zambia,country
+ZWE,Zimbabwe,country

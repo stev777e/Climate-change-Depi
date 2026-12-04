@@ -1,0 +1,266 @@
+{
+  "schema_version": "1.0",
+  "project": "Global Climate Observatory — 10-Page Interactive Dashboard",
+  "color_theory_system": {
+    "base_family": "Analogous Cool-Slate (Hue 200deg–225deg, Low-Glare Dark Mode)",
+    "harmonized_replacements": {
+      "p8": {
+        "replaced": "everforest (warm olive #1b221e / #a7c080 / #d3c6aa)",
+        "new": "oceanic (#0a1620 / #112433 / #2dd4bf / #38bdf8)",
+        "rationale": "Analogous cool-teal & sky palette aligned with orbital/nord/aurora hue family; improves contrast and visual continuity."
+      },
+      "p9": {
+        "replaced": "gruvbox (muddy brown #1d2021 / #fabd2f / #ebdbb2)",
+        "new": "boreal (#0d1524 / #162238 / #34d399 / #fb923c)",
+        "rationale": "Sapphire-slate base with split-complementary Emerald (#34d399) for LULUCF net carbon sinks vs. Coral/Amber (#f87171/#fb923c) for net emitters."
+      }
+    }
+  },
+  "semantic_status_badges": {
+    "good_bg": "rgba(34, 197, 94, 0.16)",
+    "good_fg": "#4ade80",
+    "warn_bg": "rgba(245, 158, 11, 0.18)",
+    "warn_fg": "#fbbf24",
+    "alert_bg": "rgba(239, 68, 68, 0.20)",
+    "alert_fg": "#f87171"
+  },
+  "pages": [
+    {
+      "page": "p1",
+      "tab": "1. Globe",
+      "theme": "orbital",
+      "bg_0": "#050b16",
+      "bg_1": "#0d1c33",
+      "card": "rgba(15,31,54,0.88)",
+      "card_soft": "rgba(21,42,72,0.74)",
+      "border": "rgba(56,189,248,0.24)",
+      "text": "#e2f1ff",
+      "muted": "#8cb0cf",
+      "accent": "#38bdf8",
+      "accent_2": "#2dd4bf",
+      "hover_bg": "#102038",
+      "globe_ocean": "#061325",
+      "globe_no_data_land": "#152842",
+      "globe_pin": "#38bdf8"
+    },
+    {
+      "page": "p2",
+      "tab": "2. Overview",
+      "theme": "nord",
+      "bg_0": "#1b212c",
+      "bg_1": "#242b38",
+      "card": "rgba(46,52,64,0.92)",
+      "card_soft": "rgba(59,66,82,0.78)",
+      "border": "rgba(136,192,208,0.24)",
+      "text": "#eceff4",
+      "muted": "#a5b4c7",
+      "accent": "#88c0d0",
+      "accent_2": "#ebcb8b",
+      "hover_bg": "#262d3b"
+    },
+    {
+      "page": "p3",
+      "tab": "3. Emitters",
+      "theme": "catppuccin",
+      "bg_0": "#181a26",
+      "bg_1": "#24273a",
+      "card": "rgba(36,39,58,0.92)",
+      "card_soft": "rgba(49,50,68,0.82)",
+      "border": "rgba(138,173,244,0.24)",
+      "text": "#cad3f5",
+      "muted": "#939ab7",
+      "accent": "#8aadf4",
+      "accent_2": "#f5a97f",
+      "hover_bg": "#202336"
+    },
+    {
+      "page": "p4",
+      "tab": "4. Sector & Gas",
+      "theme": "tokyonight",
+      "bg_0": "#16161e",
+      "bg_1": "#1a1b26",
+      "card": "rgba(36,40,59,0.92)",
+      "card_soft": "rgba(41,46,66,0.82)",
+      "border": "rgba(122,162,247,0.24)",
+      "text": "#c0caf5",
+      "muted": "#8994b8",
+      "accent": "#7aa2f7",
+      "accent_2": "#bb9af7",
+      "hover_bg": "#1e2132",
+      "chart_scales": {
+        "sector_heatmap": ["#1e2436", "#1e3a5f", "#0284c7", "#38bdf8", "#f59e0b"],
+        "gas_heatmap": ["#1e2436", "#312e81", "#6366f1", "#a855f7", "#ec4899"]
+      }
+    },
+    {
+      "page": "p5",
+      "tab": "5. Forcing",
+      "theme": "solarized",
+      "bg_0": "#041e26",
+      "bg_1": "#073642",
+      "card": "rgba(9,49,60,0.92)",
+      "card_soft": "rgba(13,62,75,0.80)",
+      "border": "rgba(42,161,152,0.28)",
+      "text": "#eee8d5",
+      "muted": "#93a1a1",
+      "accent": "#2aa198",
+      "accent_2": "#cb4b16",
+      "hover_bg": "#082d38"
+    },
+    {
+      "page": "p6",
+      "tab": "6. Stripes",
+      "theme": "rosepine",
+      "bg_0": "#191724",
+      "bg_1": "#232136",
+      "card": "rgba(42,39,63,0.92)",
+      "card_soft": "rgba(57,53,82,0.80)",
+      "border": "rgba(235,111,146,0.25)",
+      "text": "#e0def4",
+      "muted": "#908caa",
+      "accent": "#eb6f92",
+      "accent_2": "#f6c177",
+      "hover_bg": "#211f33"
+    },
+    {
+      "page": "p7",
+      "tab": "7. Regressions",
+      "theme": "aurora",
+      "bg_0": "#131a24",
+      "bg_1": "#1c2533",
+      "card": "rgba(31,41,55,0.92)",
+      "card_soft": "rgba(41,53,70,0.80)",
+      "border": "rgba(96,165,250,0.24)",
+      "text": "#e2e8f0",
+      "muted": "#94a3b8",
+      "accent": "#60a5fa",
+      "accent_2": "#f472b6",
+      "hover_bg": "#1b2434",
+      "chart_series": {
+        "correlation_diverging": ["#e11d48", "#1f2438", "#0284c7"],
+        "ch4_trend": "#2dd4bf",
+        "n2o_trend": "#4ade80",
+        "cfc_pre": "#60a5fa",
+        "cfc_post": "#f87171"
+      }
+    },
+    {
+      "page": "p8",
+      "tab": "8. Decoupling",
+      "theme": "oceanic",
+      "status": "harmonized_replacement",
+      "bg_0": "#0a1620",
+      "bg_1": "#112433",
+      "card": "rgba(18,37,52,0.92)",
+      "card_soft": "rgba(25,49,68,0.82)",
+      "border": "rgba(45,212,191,0.26)",
+      "text": "#e2f2f7",
+      "muted": "#8fb4c9",
+      "accent": "#2dd4bf",
+      "accent_2": "#38bdf8",
+      "hover_bg": "#122636",
+      "chart_series": {
+        "income_low": "#f87171",
+        "income_lower_middle": "#fb923c",
+        "income_upper_middle": "#38bdf8",
+        "income_high": "#2dd4bf",
+        "income_unknown": "#94a3b8",
+        "selected_star": "#fbbf24",
+        "ekc_ramp": ["#1d4ed8", "#0ea5e9", "#2dd4bf", "#fbbf24"],
+        "ekc_fit_curve": "#f472b6"
+      }
+    },
+    {
+      "page": "p9",
+      "tab": "9. LULUCF",
+      "theme": "boreal",
+      "status": "harmonized_replacement",
+      "bg_0": "#0d1524",
+      "bg_1": "#162238",
+      "card": "rgba(24,36,58,0.92)",
+      "card_soft": "rgba(32,47,74,0.82)",
+      "border": "rgba(52,211,153,0.26)",
+      "text": "#e4eef8",
+      "muted": "#93abc7",
+      "accent": "#34d399",
+      "accent_2": "#fb923c",
+      "hover_bg": "#18263d",
+      "chart_series": {
+        "lulucf_net_sink": "#34d399",
+        "lulucf_net_emitter": "#f87171",
+        "ghg_per_gdp": "#34d399",
+        "ghg_per_capita": "#fbbf24",
+        "pearson_raw": "#38bdf8",
+        "pearson_log": "#818cf8",
+        "spearman": "#fb923c"
+      }
+    },
+    {
+      "page": "p10",
+      "tab": "10. Energy ML",
+      "theme": "onedark",
+      "bg_0": "#161b22",
+      "bg_1": "#1f252e",
+      "card": "rgba(38,44,54,0.92)",
+      "card_soft": "rgba(48,56,68,0.82)",
+      "border": "rgba(86,182,194,0.26)",
+      "text": "#dcdfe4",
+      "muted": "#8b95a5",
+      "accent": "#56b6c2",
+      "accent_2": "#98c379",
+      "hover_bg": "#1d222b",
+      "chart_series": {
+        "coal": "#abb2bf",
+        "renewables": "#98c379",
+        "low_carbon": "#56b6c2",
+        "grid_ci": "#e5c07b",
+        "scatter_points": "#61afef",
+        "ideal_line": "#e06c75"
+      }
+    }
+  ],
+  "globe_metric_scales": {
+    "em_2025": {
+      "type": "sequential",
+      "title": "2025 GHG Emissions (Mt)",
+      "stops": ["#16324f", "#1d6386", "#eab308", "#f97316", "#e11d48"]
+    },
+    "em_cum": {
+      "type": "sequential",
+      "title": "Cumulative GHG 1970-2025 (Mt)",
+      "stops": ["#162d4d", "#374c8c", "#7c3aed", "#db2777", "#f59e0b"]
+    },
+    "ghg_pc_2025": {
+      "type": "sequential",
+      "title": "GHG per Capita 2025 (t/person)",
+      "stops": ["#113b4a", "#0d9488", "#fbbf24", "#f97316", "#dc2626"]
+    },
+    "ghg_chg_05_25": {
+      "type": "diverging_zmid_0",
+      "title": "GHG Change 2005-2025 (%)",
+      "stops": ["#10b981", "#2dd4bf", "#1e3a52", "#fb923c", "#e11d48"],
+      "polarity": "Emerald <0% (cuts) | Neutral Slate 0% | Coral-Crimson >0% (growth)"
+    },
+    "lulucf_mean": {
+      "type": "diverging_zmid_0",
+      "title": "LULUCF Net Sink / Source (Tg C/yr)",
+      "stops": ["#059669", "#34d399", "#1e3a52", "#f59e0b", "#dc2626"],
+      "polarity": "Emerald <0 (net sink) | Neutral Slate 0 | Amber-Red >0 (net emitter)"
+    },
+    "ci_2023": {
+      "type": "sequential",
+      "title": "Grid Carbon Intensity 2023 (g/kWh)",
+      "stops": ["#0d9488", "#38bdf8", "#fbbf24", "#f97316", "#dc2626"]
+    },
+    "lc_2023": {
+      "type": "sequential",
+      "title": "Low-Carbon Power Share 2023 (%)",
+      "stops": ["#1a3049", "#1d5f7a", "#0d9488", "#10b981", "#4ade80"]
+    },
+    "coal_2023": {
+      "type": "sequential",
+      "title": "Coal Power Share 2023 (%)",
+      "stops": ["#172e47", "#475569", "#d97706", "#ea580c", "#dc2626"]
+    }
+  }
+}

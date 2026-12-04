@@ -33,9 +33,10 @@
   body[data-theme="solarized"]  { --bg-0:#041e26; --bg-1:#073642; --card:rgba(9,49,60,0.92); --card-soft:rgba(13,62,75,0.80); --border:rgba(42,161,152,0.28); --text:#eee8d5; --muted:#93a1a1; --accent:#2aa198; --accent-2:#cb4b16; --cloud:rgba(238,232,213,0.06); }
   body[data-theme="rosepine"]   { --bg-0:#191724; --bg-1:#232136; --card:rgba(42,39,63,0.92); --card-soft:rgba(57,53,82,0.80); --border:rgba(235,111,146,0.25); --text:#e0def4; --muted:#908caa; --accent:#eb6f92; --accent-2:#f6c177; --cloud:rgba(224,222,244,0.06); }
   body[data-theme="aurora"]     { --bg-0:#131a24; --bg-1:#1c2533; --card:rgba(31,41,55,0.92); --card-soft:rgba(41,53,70,0.80); --border:rgba(96,165,250,0.24); --text:#e2e8f0; --muted:#94a3b8; --accent:#60a5fa; --accent-2:#f472b6; --cloud:rgba(226,232,240,0.06); }
-  body[data-theme="everforest"] { --bg-0:#1b221e; --bg-1:#27312b; --card:rgba(41,52,46,0.92); --card-soft:rgba(52,66,58,0.80); --border:rgba(167,192,128,0.26); --text:#d3c6aa; --muted:#9da9a0; --accent:#a7c080; --accent-2:#83c092; --cloud:rgba(211,198,170,0.06); }
-  body[data-theme="gruvbox"]    { --bg-0:#1d2021; --bg-1:#282828; --card:rgba(50,48,47,0.92); --card-soft:rgba(60,56,54,0.82); --border:rgba(250,189,47,0.24); --text:#ebdbb2; --muted:#a89984; --accent:#fabd2f; --accent-2:#8ec07c; --cloud:rgba(235,219,178,0.06); }
+  body[data-theme="oceanic"]    { --bg-0:#0a1620; --bg-1:#112433; --card:rgba(18,37,52,0.92); --card-soft:rgba(25,49,68,0.82); --border:rgba(45,212,191,0.26); --text:#e2f2f7; --muted:#8fb4c9; --accent:#2dd4bf; --accent-2:#38bdf8; --cloud:rgba(186,230,253,0.06); }
+  body[data-theme="boreal"]     { --bg-0:#0d1524; --bg-1:#162238; --card:rgba(24,36,58,0.92); --card-soft:rgba(32,47,74,0.82); --border:rgba(52,211,153,0.26); --text:#e4eef8; --muted:#93abc7; --accent:#34d399; --accent-2:#fb923c; --cloud:rgba(203,213,225,0.06); }
   body[data-theme="onedark"]    { --bg-0:#161b22; --bg-1:#1f252e; --card:rgba(38,44,54,0.92); --card-soft:rgba(48,56,68,0.82); --border:rgba(86,182,194,0.26); --text:#dcdfe4; --muted:#8b95a5; --accent:#56b6c2; --accent-2:#98c379; --cloud:rgba(220,223,228,0.06); }
+  body[data-theme="nile"]       { --bg-0:#08121f; --bg-1:#102136; --card:rgba(16,33,54,0.92); --card-soft:rgba(23,45,72,0.82); --border:rgba(245,196,81,0.25); --text:#e6f0fa; --muted:#92adc8; --accent:#f5c451; --accent-2:#2dd4bf; --cloud:rgba(219,234,254,0.06); }
 
   * { box-sizing: border-box; }
   html, body {
@@ -56,7 +57,7 @@
 
   .app-shell { position: relative; z-index: 1; display: flex; flex-direction: column; height: 100vh; width: 100%; overflow: hidden; }
 
-  /* Compact 50px Top Bar — all 10 tabs fit with zero horizontal scroll */
+  /* Compact 50px Top Bar — all 11 tabs fit with zero horizontal scroll */
   .topbar {
     height: 50px; flex-shrink: 0;
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -69,10 +70,10 @@
   .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
   .brand-title { font-size: 13px; font-weight: 800; color: var(--text); white-space: nowrap; }
 
-  .page-tabs { display: flex; align-items: center; gap: 4px; overflow: hidden; flex-wrap: nowrap; }
+  .page-tabs { display: flex; align-items: center; gap: 3px; overflow: hidden; flex-wrap: nowrap; }
   .tab-btn {
     border: 1px solid transparent; background: var(--card-soft); color: var(--muted);
-    font-size: 11px; font-weight: 600; padding: 5px 8px; border-radius: 999px;
+    font-size: 10.8px; font-weight: 600; padding: 5px 7px; border-radius: 999px;
     cursor: pointer; white-space: nowrap; transition: all 0.16s ease;
   }
   .tab-btn:hover { color: var(--text); border-color: var(--border); }
@@ -146,6 +147,49 @@
     background: rgba(15, 28, 48, 0.88); backdrop-filter: blur(12px);
     border: 1px solid rgba(125, 211, 252, 0.30); border-radius: 12px; padding: 6px 8px;
     color: #d8ecff;
+  }
+  .legend-btn-inner { display: inline-flex; align-items: center; gap: 6px; }
+  .legend-btn-dot {
+    width: 14px; height: 9px; border-radius: 999px; display: inline-block;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+  }
+  .globe-legend-popover {
+    display: none;
+    position: absolute; bottom: 48px; left: 16px; z-index: 8;
+    width: min(306px, calc(100% - 32px));
+    background: rgba(13, 25, 45, 0.94); backdrop-filter: blur(16px);
+    border: 1px solid rgba(125, 211, 252, 0.34); border-radius: 14px;
+    padding: 11px 13px; color: #e2f1ff;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.50);
+  }
+  .globe-legend-popover.open { display: block; }
+  .legend-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 4px;
+  }
+  .legend-title { font-size: 12.5px; font-weight: 800; color: #f0f7ff; }
+  .legend-close {
+    border: 1px solid rgba(148, 197, 240, 0.25); background: rgba(25, 45, 75, 0.75);
+    color: #cbd5e1; border-radius: 999px; width: 22px; height: 22px;
+    font-size: 11px; line-height: 1; cursor: pointer;
+  }
+  .legend-close:hover { border-color: var(--accent); color: #ffffff; }
+  .legend-desc { font-size: 10.8px; color: #9cb8d4; margin: 0 0 8px; line-height: 1.35; }
+  .legend-ramp {
+    height: 10px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.24);
+    margin-bottom: 4px;
+  }
+  .legend-ticks {
+    display: flex; justify-content: space-between; font-size: 10px; font-weight: 700;
+    color: #cbd5e1; margin-bottom: 8px;
+  }
+  .legend-stops {
+    display: flex; flex-wrap: wrap; gap: 6px 10px;
+    padding-top: 6px; border-top: 1px solid rgba(125, 211, 252, 0.16);
+  }
+  .legend-stop-item { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; color: #cbd5e1; }
+  .legend-stop-dot {
+    width: 9px; height: 9px; border-radius: 3px; border: 1px solid rgba(255, 255, 255, 0.28); flex-shrink: 0;
   }
   .globe-hud-bottom {
     position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 5; pointer-events: none;
@@ -4130,13 +4174,14 @@ return Plotly;
       <button class="tab-btn" data-page="p5" data-theme="solarized">5. Forcing</button>
       <button class="tab-btn" data-page="p6" data-theme="rosepine">6. Stripes</button>
       <button class="tab-btn" data-page="p7" data-theme="aurora">7. Regressions</button>
-      <button class="tab-btn" data-page="p8" data-theme="everforest">8. Decoupling</button>
-      <button class="tab-btn" data-page="p9" data-theme="gruvbox">9. LULUCF</button>
+      <button class="tab-btn" data-page="p8" data-theme="oceanic">8. Decoupling</button>
+      <button class="tab-btn" data-page="p9" data-theme="boreal">9. LULUCF</button>
       <button class="tab-btn" data-page="p10" data-theme="onedark">10. Energy ML</button>
+      <button class="tab-btn" data-page="p11" data-theme="nile">11. Egypt</button>
     </nav>
     <div class="pager">
       <button class="step-btn" id="prev-page" title="Previous Page (Left Arrow)">&#8249;</button>
-      <span class="page-counter" id="page-counter">1 / 10</span>
+      <span class="page-counter" id="page-counter">1 / 11</span>
       <button class="step-btn" id="next-page" title="Next Page (Right Arrow)">&#8250;</button>
     </div>
   </header>
@@ -4157,7 +4202,26 @@ return Plotly;
             <option value="coal_2023">Coal Power Share 2023 (%)</option>
           </select>
           <button class="pill-btn" id="spin-btn" title="Toggle gentle globe rotation">Auto-Spin: Off</button>
+          <button class="pill-btn legend-btn-inner" id="legend-btn" aria-expanded="false" aria-controls="globe-legend-popover" title="Toggle color key legend">
+            <span class="legend-btn-dot" id="legend-btn-dot"></span>
+            <span>Color Key</span>
+          </button>
         </div>
+
+        <aside class="globe-legend-popover" id="globe-legend-popover" role="region" aria-label="Globe Color Context Legend">
+          <div class="legend-head">
+            <span class="legend-title" id="legend-title">2025 GHG (Mt)</span>
+            <button class="legend-close" id="close-legend-btn" title="Close legend (Esc)">&#10005;</button>
+          </div>
+          <p class="legend-desc" id="legend-desc"></p>
+          <div class="legend-ramp" id="legend-ramp"></div>
+          <div class="legend-ticks">
+            <span id="legend-min">Min</span>
+            <span id="legend-mid">Mid</span>
+            <span id="legend-max">Max</span>
+          </div>
+          <div class="legend-stops" id="legend-stops"></div>
+        </aside>
 
         <div id="globe-plot" class="plot-box"></div>
         <div class="globe-hud-bottom" id="globe-hint">Drag to rotate · Scroll to zoom · Click any country on the globe</div>
@@ -4356,6 +4420,25 @@ return Plotly;
         </div>
       </div>
     </section>
+
+    <!-- PAGE 11: EGYPT SPOTLIGHT (NILE MIDNIGHT THEME + 4 EGYPT KPIs) -->
+    <section id="p11" class="page-panel">
+      <div class="kpi-strip" id="kpi-p11"></div>
+      <div class="grid-row" style="grid-template-columns: 1.02fr 1.08fr 1.15fr;">
+        <div class="card cloud-card">
+          <div class="card-head"><div><h3 class="card-title">Egypt Emissions (1970-2025) &amp; Regional Peers</h3><p class="card-sub">#21 Global, #2 Africa, #5 MENA (390.9 Mt in 2025)</p></div></div>
+          <div id="egy-plot-1" class="plot-box"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h3 class="card-title">Egypt Sector Mix &amp; 20-Year Shift (2005-2025)</h3><p class="card-sub">Transport (+134%) &amp; Ind. Processes (+81%) surge; Agri (-27%) drops</p></div></div>
+          <div id="egy-plot-2" class="plot-box"></div>
+        </div>
+        <div class="card cloud-card">
+          <div class="card-head"><div><h3 class="card-title">Egypt Power Paradox (0% Coal, 88.3% Fossil)</h3><p class="card-sub">Gas lock-in vs Nile Hydro drop, 2017 Peak (594.7) &amp; World 483 g Avg</p></div></div>
+          <div id="egy-plot-3" class="plot-box"></div>
+        </div>
+      </div>
+    </section>
   </main>
 </div>
 
@@ -4364,20 +4447,21 @@ const DATA = {"global_kpis":[{"label":"Global GHG Emissions (2025)","value":"54,
 const CFG = { responsive: true, displayModeBar: "hover", displaylogo: false };
 
 const THEME_PALETTES = {
-  orbital:    { text: "#e2f1ff", muted: "#8cb0cf", grid: "rgba(125,211,252,0.12)", accent: "#38bdf8", accent2: "#2dd4bf", hoverBg: "#102038", land: "#172a45", ocean: "#071526", border: "#335275" },
+  orbital:    { text: "#e2f1ff", muted: "#8cb0cf", grid: "rgba(125,211,252,0.12)", accent: "#38bdf8", accent2: "#2dd4bf", hoverBg: "#102038", land: "#152842", ocean: "#061325", border: "#335275" },
   nord:       { text: "#eceff4", muted: "#a5b4c7", grid: "rgba(216,222,233,0.12)", accent: "#88c0d0", accent2: "#ebcb8b", hoverBg: "#262d3b" },
   catppuccin: { text: "#cad3f5", muted: "#939ab7", grid: "rgba(202,211,245,0.12)", accent: "#8aadf4", accent2: "#f5a97f", hoverBg: "#202336" },
   tokyonight: { text: "#c0caf5", muted: "#8994b8", grid: "rgba(192,202,245,0.12)", accent: "#7aa2f7", accent2: "#bb9af7", hoverBg: "#1e2132" },
   solarized:  { text: "#eee8d5", muted: "#93a1a1", grid: "rgba(238,232,213,0.12)", accent: "#2aa198", accent2: "#cb4b16", hoverBg: "#082d38" },
   rosepine:   { text: "#e0def4", muted: "#908caa", grid: "rgba(224,222,244,0.12)", accent: "#eb6f92", accent2: "#f6c177", hoverBg: "#211f33" },
   aurora:     { text: "#e2e8f0", muted: "#94a3b8", grid: "rgba(226,232,240,0.12)", accent: "#60a5fa", accent2: "#f472b6", hoverBg: "#1b2434" },
-  everforest: { text: "#d3c6aa", muted: "#9da9a0", grid: "rgba(211,198,170,0.12)", accent: "#a7c080", accent2: "#83c092", hoverBg: "#222b26" },
-  gruvbox:    { text: "#ebdbb2", muted: "#a89984", grid: "rgba(235,219,178,0.12)", accent: "#fabd2f", accent2: "#8ec07c", hoverBg: "#262423" },
+  oceanic:    { text: "#e2f2f7", muted: "#8fb4c9", grid: "rgba(186,230,253,0.12)", accent: "#2dd4bf", accent2: "#38bdf8", hoverBg: "#122636" },
+  boreal:     { text: "#e4eef8", muted: "#93abc7", grid: "rgba(203,213,225,0.12)", accent: "#34d399", accent2: "#fb923c", hoverBg: "#18263d" },
   onedark:    { text: "#dcdfe4", muted: "#8b95a5", grid: "rgba(220,223,228,0.12)", accent: "#56b6c2", accent2: "#98c379", hoverBg: "#1d222b" },
+  nile:       { text: "#e6f0fa", muted: "#92adc8", grid: "rgba(186,216,245,0.12)", accent: "#f5c451", accent2: "#2dd4bf", hoverBg: "#12243b" },
 };
 
-const PAGE_LIST = ["p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8", "p9", "p10"];
-const PAGE_THEME = { p1:"orbital", p2:"nord", p3:"catppuccin", p4:"tokyonight", p5:"solarized", p6:"rosepine", p7:"aurora", p8:"everforest", p9:"gruvbox", p10:"onedark" };
+const PAGE_LIST = ["p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8", "p9", "p10", "p11"];
+const PAGE_THEME = { p1:"orbital", p2:"nord", p3:"catppuccin", p4:"tokyonight", p5:"solarized", p6:"rosepine", p7:"aurora", p8:"oceanic", p9:"boreal", p10:"onedark", p11:"nile" };
 let currentPage = "p1";
 let selectedIso = null;
 let cardOpen = false;
@@ -4480,6 +4564,17 @@ function resizeActivePlots() {
     k[7],
     { label: "OLS Carbon Intensity Model", value: `R2 = ${en.ols.r2.toFixed(4)}`, delta: `RMSE ${en.ols.rmse.toFixed(1)} g/kWh`, delta_dir: "good", sub: `2022-2023 Holdout Test | MAE ${en.ols.mae.toFixed(1)} gCO2/kWh | Welch t=${en.tests.t_stat.toFixed(2)}` },
   ];
+  const egy = DATA.countries.EGY, es = egy.summary, eed = egy.edgar, eow = egy.owid;
+  const egyCagr = (Math.pow(es.em_2025 / eed.total[0], 1 / (eed.years.length - 1)) - 1) * 100;
+  const egyElas = es.ghg_chg_05_25 / es.gdp_chg_05_25;
+  const egyFossil23 = eow.coal[eow.coal.length - 1] + eow.gas[eow.gas.length - 1] + eow.oil[eow.oil.length - 1];
+  const egySw23 = eow.solar[eow.solar.length - 1] + eow.wind[eow.wind.length - 1];
+  const p11Cards = [
+    { label: "Egypt GHG Emissions (2025)", value: fmtNum(es.em_2025, 2, " Mt"), delta: `+${es.em_yoy_pct.toFixed(2)}% YoY`, delta_dir: "warn", sub: `#${es.rank_2025} Global · #2 Africa · #5 MENA · ${es.em_share_pct.toFixed(2)}% national sum` },
+    { label: "55-Year Growth (1970–2025)", value: `+${es.em_vs70_pct.toFixed(1)}%`, delta: `+${egyCagr.toFixed(2)}%/yr CAGR`, delta_dir: "alert", sub: `${fmtNum(es.em_cum, 0, " Mt")} cumulative (#${es.rank_cum} hist -> #${es.rank_2025} now, +${es.rank_cum - es.rank_2025} ranks)` },
+    { label: "Relative Decoupling (05–25)", value: `${egyElas.toFixed(2)} Elasticity`, delta: `+${es.gdp_chg_05_25.toFixed(1)}% GDP`, delta_dir: "good", sub: `GHG +${es.ghg_chg_05_25.toFixed(1)}% | ${es.ghg_gdp_2025.toFixed(3)} kg/$ | Per-capita ${es.ghg_pc_2025.toFixed(2)} t` },
+    { label: "Power Grid Intensity (2023)", value: `${es.ci_2023.toFixed(1)} g/kWh`, delta: `0% Coal / ${egyFossil23.toFixed(1)}% Fossil`, delta_dir: "warn", sub: `${eow.gas[eow.gas.length - 1].toFixed(1)}% Gas + ${eow.oil[eow.oil.length - 1].toFixed(1)}% Oil | Solar+Wind ${egySw23.toFixed(1)}% | 2017 peak 594.7` },
+  ];
 
   const fillStrip = (id, cards) => {
     document.getElementById(id).innerHTML = cards.map(c => `
@@ -4494,6 +4589,7 @@ function resizeActivePlots() {
   fillStrip("kpi-p5", p5Cards);
   fillStrip("kpi-p9", p9Cards);
   fillStrip("kpi-p10", p10Cards);
+  fillStrip("kpi-p11", p11Cards);
 })();
 
 function goToPage(pid) {
@@ -4502,7 +4598,7 @@ function goToPage(pid) {
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.page === pid));
   document.querySelectorAll(".page-panel").forEach(p => p.classList.toggle("active", p.id === pid));
   document.body.dataset.theme = PAGE_THEME[pid];
-  document.getElementById("page-counter").textContent = `${PAGE_LIST.indexOf(pid) + 1} / 10`;
+  document.getElementById("page-counter").textContent = `${PAGE_LIST.indexOf(pid) + 1} / ${PAGE_LIST.length}`;
 
   if (!renderedPages.has(pid)) {
     renderedPages.add(pid);
@@ -4515,6 +4611,7 @@ function goToPage(pid) {
     if (pid === "p8") renderPage8();
     if (pid === "p9") renderPage9();
     if (pid === "p10") renderPage10();
+    if (pid === "p11") renderPage11();
   }
   setTimeout(resizeActivePlots, 40);
 }
@@ -4529,6 +4626,7 @@ document.getElementById("next-page").addEventListener("click", () => {
   goToPage(PAGE_LIST[idx]);
 });
 window.addEventListener("keydown", e => {
+  if (e.key === "Escape") { setLegendOpen(false); if (cardOpen) closeFloatCard(); return; }
   if (e.target && (e.target.tagName === "SELECT" || e.target.tagName === "INPUT")) return;
   if (e.key === "ArrowRight") document.getElementById("next-page").click();
   if (e.key === "ArrowLeft") document.getElementById("prev-page").click();
@@ -4539,14 +4637,54 @@ window.addEventListener("resize", () => setTimeout(resizeActivePlots, 60));
 // PAGE 1: FULL-SCREEN 3D GLOBE + FLOATING COUNTRY OVERLAY CARD
 // ============================================================
 const METRIC_META = {
-  em_2025:      { title: "2025 GHG (Mt)", scale: "YlOrRd", rev: false },
-  em_cum:       { title: "Cumul GHG (Mt)", scale: "YlOrRd", rev: false },
-  ghg_pc_2025:  { title: "GHG/Cap (t)", scale: "RdYlBu", rev: true },
-  ghg_chg_05_25:{ title: "GHG Chg 05-25 %", scale: "RdBu", rev: false, zmid: 0 },
-  lulucf_mean:  { title: "LULUCF Tg C/yr", scale: "RdYlGn", rev: true, zmid: 0 },
-  ci_2023:      { title: "Grid gCO2/kWh", scale: "YlOrBr", rev: false },
-  lc_2023:      { title: "Low-Carb %", scale: "YlGn", rev: false },
-  coal_2023:    { title: "Coal Elec %", scale: "Reds", rev: false },
+  em_2025: {
+    title: "2025 GHG Emissions (Mt)", unit: "Mt", dec: 1, rev: false, log: true, zmin: 0, zmax: 4.2,
+    scale: [[0,"#16324f"],[0.25,"#1d6386"],[0.55,"#eab308"],[0.8,"#f97316"],[1,"#e11d48"]],
+    desc: "Annual 2025 emissions (log-scaled for contrast). Cool blue = minor emitters; yellow to crimson = top global emitters.",
+    stops: [{color:"#16324f",label:"Low (<5 Mt)"},{color:"#1d6386",label:"Mod (5–50)"},{color:"#eab308",label:"High (50–500)"},{color:"#e11d48",label:"Peak (>1 Gt)"}],
+  },
+  em_cum: {
+    title: "Cumulative GHG 1970-2025 (Mt)", unit: "Mt", dec: 0, rev: false, log: true, zmin: 1.0, zmax: 5.6,
+    scale: [[0,"#162d4d"],[0.28,"#374c8c"],[0.58,"#7c3aed"],[0.82,"#db2777"],[1,"#f59e0b"]],
+    desc: "Historical 55-yr totals (log-scaled). Indigo = low legacy output; violet, magenta, and gold reveal historic industrial giants.",
+    stops: [{color:"#162d4d",label:"Low"},{color:"#374c8c",label:"Mod"},{color:"#7c3aed",label:"Large"},{color:"#f59e0b",label:"Historic Peak"}],
+  },
+  ghg_pc_2025: {
+    title: "GHG per Capita 2025 (t/person)", unit: "t", dec: 2, rev: false, zmin: 0, zmax: 25,
+    scale: [[0,"#113b4a"],[0.28,"#0d9488"],[0.58,"#fbbf24"],[0.82,"#f97316"],[1,"#dc2626"]],
+    desc: "2025 per-person footprint (capped at 25 t for contrast). Deep teal = low footprint; amber to red = high intensity lifestyles.",
+    stops: [{color:"#113b4a",label:"<3 t"},{color:"#0d9488",label:"3–10 t"},{color:"#fbbf24",label:"10–18 t"},{color:"#dc2626",label:"20+ t"}],
+  },
+  ghg_chg_05_25: {
+    title: "GHG Change 2005-2025 (%)", unit: "%", dec: 1, zmid: 0, zmin: -80, zmax: 80, rev: false,
+    scale: [[0,"#10b981"],[0.28,"#2dd4bf"],[0.5,"#1e3a52"],[0.75,"#fb923c"],[1,"#e11d48"]],
+    desc: "20-year % change centered at 0% (clamped ±80%). Emerald/teal = cuts (<0%); orange/crimson = emissions growth (>0%).",
+    stops: [{color:"#10b981",label:"Deep Cut (<0%)"},{color:"#1e3a52",label:"Flat (~0%)"},{color:"#fb923c",label:"Rising"},{color:"#e11d48",label:"Surge (+80%+)"}],
+  },
+  lulucf_mean: {
+    title: "LULUCF Net Sink / Source (Tg C/yr)", unit: "Tg C/yr", dec: 1, zmid: 0, zmin: -30, zmax: 30, rev: false,
+    scale: [[0,"#059669"],[0.28,"#34d399"],[0.5,"#1e3a52"],[0.75,"#f59e0b"],[1,"#dc2626"]],
+    desc: "2015-2024 land-use CO2 flux (clamped ±30 Tg C). Emerald = net carbon sinks (<0); amber/red = deforestation sources (>0).",
+    stops: [{color:"#059669",label:"Net Sink (<0)"},{color:"#1e3a52",label:"Neutral (0)"},{color:"#f59e0b",label:"Net Source"},{color:"#dc2626",label:"Deforest (+30+)"}],
+  },
+  ci_2023: {
+    title: "Grid Carbon Intensity 2023 (g/kWh)", unit: "g/kWh", dec: 0, rev: false, zmin: 0, zmax: 800,
+    scale: [[0,"#0d9488"],[0.28,"#38bdf8"],[0.58,"#fbbf24"],[0.82,"#f97316"],[1,"#dc2626"]],
+    desc: "CO2 per kWh of electricity in 2023. Teal/sky = clean hydro/nuclear/renewable grids; amber/red = fossil-heavy grids.",
+    stops: [{color:"#0d9488",label:"Ultra-Clean"},{color:"#38bdf8",label:"<250 g"},{color:"#fbbf24",label:"450 g"},{color:"#dc2626",label:"700+ g"}],
+  },
+  lc_2023: {
+    title: "Low-Carbon Power Share 2023 (%)", unit: "%", dec: 1, rev: false, zmin: 0, zmax: 100,
+    scale: [[0,"#1a3049"],[0.28,"#1d5f7a"],[0.56,"#0d9488"],[0.8,"#10b981"],[1,"#4ade80"]],
+    desc: "Share of 2023 electricity from renewables + nuclear. Dark navy = fossil reliance; bright emerald = clean-power leaders.",
+    stops: [{color:"#1a3049",label:"Fossil (<20%)"},{color:"#1d5f7a",label:"Emerging"},{color:"#0d9488",label:"Moderate"},{color:"#4ade80",label:"Clean (>80%)"}],
+  },
+  coal_2023: {
+    title: "Coal Power Share 2023 (%)", unit: "%", dec: 1, rev: false, zmin: 0, zmax: 75,
+    scale: [[0,"#172e47"],[0.25,"#475569"],[0.55,"#d97706"],[0.8,"#ea580c"],[1,"#dc2626"]],
+    desc: "Share of 2023 electricity from coal (0% nations blend into slate #172e47; amber to crimson highlights heavy coal reliance).",
+    stops: [{color:"#172e47",label:"0% Coal"},{color:"#475569",label:"Low (<15%)"},{color:"#d97706",label:"Moderate"},{color:"#dc2626",label:"High (60%+)"}],
+  },
 };
 
 function buildGlobeTraces() {
@@ -4554,18 +4692,18 @@ function buildGlobeTraces() {
   const meta = METRIC_META[metric];
   const allList = Object.values(DATA.countries);
   const baseLocs = [], baseText = [];
-  const locs = [], zvals = [], texts = [];
+  const locs = [], zvals = [], rawVals = [], texts = [];
 
   allList.forEach(c => {
-    const hoverName = `<b>${c.name} (${c.iso})</b>`;
     const val = c.summary[metric];
     if (val !== null && val !== undefined) {
       locs.push(c.iso);
-      zvals.push(val);
-      texts.push(hoverName);
+      rawVals.push(val);
+      zvals.push(meta.log ? Math.log10(1 + Math.max(0, val)) : val);
+      texts.push(`<b>${c.name} (${c.iso})</b><br>${meta.title}: <b>${fmtNum(val, meta.dec || 0, meta.unit ? " " + meta.unit : "")}</b>`);
     } else {
       baseLocs.push(c.iso);
-      baseText.push(hoverName);
+      baseText.push(`<b>${c.name} (${c.iso})</b><br>${meta.title}: No data`);
     }
   });
 
@@ -4573,13 +4711,13 @@ function buildGlobeTraces() {
   const globeHover = { bgcolor: "#102038", bordercolor: "#38bdf8", font: { family: "Segoe UI, sans-serif", size: 12.5, color: "#f0f7ff" } };
   const traceBase = {
     type: "choropleth", locations: baseLocs, customdata: baseLocs, z: baseLocs.map(() => 1),
-    text: baseText, hoverinfo: "text", hoverlabel: globeHover, colorscale: [[0, "#1c3352"], [1, "#1c3352"]], showscale: false,
-    marker: { line: { color: "rgba(148,163,184,0.35)", width: 0.5 } },
+    text: baseText, hoverinfo: "text", hoverlabel: globeHover, colorscale: [[0, "#152842"], [1, "#152842"]], showscale: false,
+    marker: { line: { color: "rgba(148,163,184,0.22)", width: 0.5 } },
   };
   const traceData = {
-    type: "choropleth", locations: locs, customdata: locs, z: zvals, text: texts, hoverinfo: "text", hoverlabel: globeHover,
-    colorscale: meta.scale, reversescale: meta.rev, zmid: meta.zmid, showscale: false,
-    marker: { line: { color: "rgba(255,255,255,0.45)", width: 0.65 } },
+    type: "choropleth", locations: locs, customdata: locs, z: zvals, _rawZ: rawVals, text: texts, hoverinfo: "text", hoverlabel: globeHover,
+    colorscale: meta.scale, reversescale: meta.rev, zauto: false, zmin: meta.zmin, zmax: meta.zmax, zmid: meta.zmid, showscale: false,
+    marker: { line: { color: "rgba(186,230,253,0.32)", width: 0.65 } },
   };
   const tracePin = {
     type: "scattergeo", mode: "markers+text", lon: [cur.lon], lat: [cur.lat],
@@ -4654,9 +4792,74 @@ function hookGlobeSubplot() {
   expandGlobeViewport(false);
 }
 
+function fmtLegendVal(v, dec, unit) {
+  if (v === null || v === undefined || !Number.isFinite(v)) return "N/A";
+  const abs = Math.abs(v);
+  let numStr;
+  if (abs >= 1e5) numStr = (v / 1e3).toFixed(0) + "k";
+  else if (abs >= 1e4) numStr = (v / 1e3).toFixed(1) + "k";
+  else numStr = Number(v).toLocaleString(undefined, { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  return unit ? `${numStr} ${unit}` : numStr;
+}
+
+function updateGlobeLegend(metric, rawVals) {
+  const meta = METRIC_META[metric];
+  if (!meta) return;
+  const gradStops = meta.scale.map(([pos, col]) => `${col} ${Math.round(pos * 100)}%`).join(", ");
+  const gradCss = `linear-gradient(90deg, ${gradStops})`;
+
+  const dotEl = document.getElementById("legend-btn-dot");
+  if (dotEl) dotEl.style.background = gradCss;
+  const rampEl = document.getElementById("legend-ramp");
+  if (rampEl) rampEl.style.background = gradCss;
+
+  document.getElementById("legend-title").textContent = meta.title;
+  document.getElementById("legend-desc").textContent = meta.desc || "";
+
+  const valid = (rawVals || []).filter(v => v !== null && v !== undefined && Number.isFinite(v));
+  if (valid.length) {
+    const minZ = Math.min(...valid);
+    const maxZ = Math.max(...valid);
+    if (meta.log) {
+      const logMidVal = Math.max(0, Math.pow(10, (meta.zmin + meta.zmax) / 2) - 1);
+      document.getElementById("legend-min").textContent = fmtLegendVal(minZ, meta.dec || 0, meta.unit || "");
+      document.getElementById("legend-mid").textContent = fmtLegendVal(logMidVal, 0, meta.unit || "") + " (Log)";
+      document.getElementById("legend-max").textContent = fmtLegendVal(maxZ, meta.dec || 0, meta.unit || "");
+    } else if (meta.zmid === 0) {
+      document.getElementById("legend-min").textContent = (minZ < meta.zmin ? "≤ " : "") + fmtLegendVal(meta.zmin, 0, meta.unit || "");
+      document.getElementById("legend-mid").textContent = `0${meta.unit ? " " + meta.unit : ""} (Flat)`;
+      document.getElementById("legend-max").textContent = (maxZ > meta.zmax ? "≥ +" : "+") + fmtLegendVal(meta.zmax, 0, meta.unit || "");
+    } else {
+      const lo = meta.zmin !== undefined ? meta.zmin : minZ;
+      const hi = meta.zmax !== undefined ? meta.zmax : maxZ;
+      document.getElementById("legend-min").textContent = fmtLegendVal(lo, 0, meta.unit || "");
+      document.getElementById("legend-mid").textContent = fmtLegendVal((lo + hi) / 2, 0, meta.unit || "");
+      document.getElementById("legend-max").textContent = (maxZ > hi + 0.5 ? "≥ " : "") + fmtLegendVal(hi, 0, meta.unit || "");
+    }
+  }
+
+  const stopsEl = document.getElementById("legend-stops");
+  if (stopsEl) {
+    const allStops = [...(meta.stops || []), { color: "#152842", label: "No data" }];
+    stopsEl.innerHTML = allStops.map(s => `<span class="legend-stop-item"><span class="legend-stop-dot" style="background:${s.color}"></span>${s.label}</span>`).join("");
+  }
+}
+
+function setLegendOpen(open) {
+  const pop = document.getElementById("globe-legend-popover");
+  const btn = document.getElementById("legend-btn");
+  if (!pop || !btn) return;
+  pop.classList.toggle("open", open);
+  btn.classList.toggle("active", open);
+  btn.setAttribute("aria-expanded", open ? "true" : "false");
+}
+
 function initGlobe() {
   const th = THEME_PALETTES.orbital;
+  const metric = document.getElementById("globe-metric-select").value;
   const traces = buildGlobeTraces();
+  updateGlobeLegend(metric, traces[1]._rawZ);
+
   const layout = {
     margin: { t: 8, b: 8, l: 8, r: 8 },
     paper_bgcolor: "rgba(0,0,0,0)",
@@ -4674,6 +4877,11 @@ function initGlobe() {
     hookGlobeSubplot();
   });
   globeInited = true;
+
+  const legBtn = document.getElementById("legend-btn");
+  if (legBtn) legBtn.addEventListener("click", () => setLegendOpen(!document.getElementById("globe-legend-popover").classList.contains("open")));
+  const legClose = document.getElementById("close-legend-btn");
+  if (legClose) legClose.addEventListener("click", () => setLegendOpen(false));
 
   gDiv.on("plotly_relayout", ev => {
     if (ev && ev["geo.projection.scale"] !== undefined) {
@@ -4699,6 +4907,7 @@ function initGlobe() {
 
 function updateGlobeMetric() {
   if (!globeInited) return initGlobe();
+  const metric = document.getElementById("globe-metric-select").value;
   const traces = buildGlobeTraces();
   Plotly.restyle("globe-plot", {
     locations: [traces[0].locations, traces[1].locations],
@@ -4709,8 +4918,12 @@ function updateGlobeMetric() {
   Plotly.restyle("globe-plot", {
     colorscale: [traces[1].colorscale],
     reversescale: [traces[1].reversescale],
-    zmid: [traces[1].zmid],
+    zauto: [false],
+    zmin: [traces[1].zmin],
+    zmax: [traces[1].zmax],
+    zmid: [traces[1].zmid !== undefined ? traces[1].zmid : null],
   }, [1]);
+  updateGlobeLegend(metric, traces[1]._rawZ);
 }
 
 function stopSpin() {
@@ -5142,28 +5355,28 @@ function renderPage7() {
 
 function renderPage8() {
   const m = DATA.macro_tab, d = m.decoupling;
-  const incColors = { "Low": "#e67e80", "Lower-middle": "#e69875", "Upper-middle": "#a7c080", "High": "#7fbbb3", "Unknown": "#9da9a0" };
+  const incColors = { "Low": "#f87171", "Lower-middle": "#fb923c", "Upper-middle": "#38bdf8", "High": "#2dd4bf", "Unknown": "#94a3b8" };
   const tracesDec = Object.keys(incColors).map(g => {
     const idxs = d.income_group.map((v, i) => v === g ? i : -1).filter(i => i >= 0);
     return {
       mode: "markers", type: "scatter", name: g,
       x: idxs.map(i => d.gdp_chg[i]), y: idxs.map(i => d.ghg_chg[i]),
       text: idxs.map(i => `${d.names[i]} (${d.iso[i]})<br>GDP Chg: ${d.gdp_chg[i].toFixed(1)}%<br>GHG Chg: ${d.ghg_chg[i].toFixed(1)}%`),
-      hoverinfo: "text", marker: { size: 8, opacity: 0.82, color: incColors[g], line: { color: "#1b221e", width: 0.5 } },
+      hoverinfo: "text", marker: { size: 8, opacity: 0.85, color: incColors[g], line: { color: "#0a1620", width: 0.6 } },
     };
   });
   const selD = selectedIso ? d.iso.indexOf(selectedIso) : -1;
   if (selD >= 0) {
-    tracesDec.push({ mode: "markers+text", x: [d.gdp_chg[selD]], y: [d.ghg_chg[selD]], text: [selectedIso], textposition: "top center", name: `Selected (${selectedIso})`, marker: { size: 15, color: "#dbbc7f", symbol: "star", line: { color: "#1b221e", width: 1.5 } } });
+    tracesDec.push({ mode: "markers+text", x: [d.gdp_chg[selD]], y: [d.ghg_chg[selD]], text: [selectedIso], textposition: "top center", name: `Selected (${selectedIso})`, marker: { size: 15, color: "#fbbf24", symbol: "star", line: { color: "#0a1620", width: 1.5 } } });
   }
   Plotly.newPlot("m-plot-1", tracesDec, tLayout("p8", {
     margin: { t: 14, b: 44, l: 55, r: 16 },
     xaxis: { title: "GDP Change 2005-2025 (%)", range: [-60, 260] },
     yaxis: { title: "GHG Change 2005-2025 (%)", range: [-80, 220] },
     shapes: [
-      { type: "line", x0: 0, x1: 0, y0: -80, y1: 220, line: { color: "#9da9a0", width: 1 } },
-      { type: "line", x0: -60, x1: 260, y0: 0, y1: 0, line: { color: "#9da9a0", width: 1 } },
-      { type: "rect", x0: 0, x1: 260, y0: -80, y1: 0, fillcolor: "rgba(167,192,128,0.10)", line: { width: 0 } },
+      { type: "line", x0: 0, x1: 0, y0: -80, y1: 220, line: { color: "rgba(148,180,201,0.45)", width: 1 } },
+      { type: "line", x0: -60, x1: 260, y0: 0, y1: 0, line: { color: "rgba(148,180,201,0.45)", width: 1 } },
+      { type: "rect", x0: 0, x1: 260, y0: -80, y1: 0, fillcolor: "rgba(45,212,191,0.12)", line: { width: 0 } },
     ],
     legend: { orientation: "h", y: -0.14 },
   }), CFG);
@@ -5174,13 +5387,13 @@ function renderPage8() {
       mode: "markers", type: "scatter", name: "Countries (2025)", x: ek.gdp_pc, y: ek.ghg_pc,
       text: ek.names.map((nm, i) => `${nm} (${ek.iso[i]})<br>GDP/cap: $${fmtNum(ek.gdp_pc[i],0)}<br>GHG/cap: ${fmtNum(ek.ghg_pc[i],2)} t`),
       hoverinfo: "text",
-      marker: { size: ek.pop.map(p => Math.sqrt(p / maxPop) * 42 + 6), color: ek.gdp_pc.map(v => Math.log10(v)), colorscale: "Viridis", opacity: 0.72, line: { color: "#1b221e", width: 0.5 } },
+      marker: { size: ek.pop.map(p => Math.sqrt(p / maxPop) * 42 + 6), color: ek.gdp_pc.map(v => Math.log10(v)), colorscale: [[0,"#1d4ed8"],[0.35,"#0ea5e9"],[0.7,"#2dd4bf"],[1,"#fbbf24"]], opacity: 0.78, line: { color: "#0a1620", width: 0.6 } },
     },
-    { mode: "lines", x: ek.fit_x, y: ek.fit_y, name: "Quadratic Log-Log Fit", line: { color: "#e67e80", width: 2.4, dash: "dash" } },
+    { mode: "lines", x: ek.fit_x, y: ek.fit_y, name: "Quadratic Log-Log Fit", line: { color: "#f472b6", width: 2.5, dash: "dash" } },
   ];
   const selE = selectedIso ? ek.iso.indexOf(selectedIso) : -1;
   if (selE >= 0) {
-    ekTraces.push({ mode: "markers+text", x: [ek.gdp_pc[selE]], y: [ek.ghg_pc[selE]], text: [selectedIso], textposition: "top center", name: `Selected (${selectedIso})`, marker: { size: 15, color: "#dbbc7f", symbol: "star" } });
+    ekTraces.push({ mode: "markers+text", x: [ek.gdp_pc[selE]], y: [ek.ghg_pc[selE]], text: [selectedIso], textposition: "top center", name: `Selected (${selectedIso})`, marker: { size: 15, color: "#fbbf24", symbol: "star" } });
   }
   Plotly.newPlot("m-plot-2", ekTraces, tLayout("p8", {
     margin: { t: 14, b: 44, l: 55, r: 16 },
@@ -5201,19 +5414,19 @@ function renderPage8() {
 }
 
 function renderPage9() {
-  const m = DATA.macro_tab, lu = m.lulucf, th = THEME_PALETTES.gruvbox;
+  const m = DATA.macro_tab, lu = m.lulucf, th = THEME_PALETTES.boreal;
   Plotly.newPlot("m-plot-3", [{
     type: "bar", orientation: "h", x: lu.mean, y: lu.names,
     error_x: { type: "data", symmetric: false, array: lu.err_hi, arrayminus: lu.err_lo, color: th.text, thickness: 1.1 },
-    marker: { color: lu.mean.map(v => v < 0 ? "#8ec07c" : "#fb4934") },
+    marker: { color: lu.mean.map(v => v < 0 ? "#34d399" : "#f87171") },
   }], tLayout("p9", { margin: { t: 10, b: 38, l: 142, r: 20 }, bargap: 0.22, xaxis: { title: "Land-use CO2 (Tg C/yr, negative = net sink)" }, yaxis: { tickfont: { size: 9.5 } } }), CFG);
 
   Plotly.newPlot("m-plot-4", [
-    { x: m.global_intensity_years, y: m.global_ghg_per_gdp, name: "GHG / GDP (kg/$)", line: { color: "#8ec07c", width: 2.5 }, xaxis: "x", yaxis: "y" },
-    { x: m.global_intensity_years, y: m.global_ghg_per_cap, name: "GHG / Capita (t)", yaxis: "y2", line: { color: "#fabd2f", width: 2.2, dash: "dot" }, xaxis: "x" },
-    { type: "bar", x: m.corr_metrics, y: m.corr_raw, name: "Pearson Raw", marker: { color: "#83a598" }, xaxis: "x2", yaxis: "y3" },
-    { type: "bar", x: m.corr_metrics, y: m.corr_log, name: "Pearson Log", marker: { color: "#b8bb26" }, xaxis: "x2", yaxis: "y3" },
-    { type: "bar", x: m.corr_metrics, y: m.corr_spearman, name: "Spearman", marker: { color: "#fe8019" }, xaxis: "x2", yaxis: "y3" },
+    { x: m.global_intensity_years, y: m.global_ghg_per_gdp, name: "GHG / GDP (kg/$)", line: { color: "#34d399", width: 2.5 }, xaxis: "x", yaxis: "y" },
+    { x: m.global_intensity_years, y: m.global_ghg_per_cap, name: "GHG / Capita (t)", yaxis: "y2", line: { color: "#fbbf24", width: 2.2, dash: "dot" }, xaxis: "x" },
+    { type: "bar", x: m.corr_metrics, y: m.corr_raw, name: "Pearson Raw", marker: { color: "#38bdf8" }, xaxis: "x2", yaxis: "y3" },
+    { type: "bar", x: m.corr_metrics, y: m.corr_log, name: "Pearson Log", marker: { color: "#818cf8" }, xaxis: "x2", yaxis: "y3" },
+    { type: "bar", x: m.corr_metrics, y: m.corr_spearman, name: "Spearman", marker: { color: "#fb923c" }, xaxis: "x2", yaxis: "y3" },
   ], tLayout("p9", {
     xaxis: { domain: [0, 1], anchor: "y", range: [1989, 2026] }, yaxis: { domain: [0.58, 0.95], anchor: "x", title: "kg/$" },
     yaxis2: { title: "t/cap", overlaying: "y", side: "right", showgrid: false, tickfont: { color: th.muted, size: 9 } },
@@ -5253,6 +5466,130 @@ function renderPage10() {
     { mode: "markers", x: a.ols.actual, y: a.ols.pred, text: a.ols.names.map((n, i) => `${n} (${a.ols.years[i]})`), name: "2022-2023 Test", marker: { color: "#56b6c2", opacity: 0.6, size: 6.5 } },
     { mode: "lines", x: [0, mMax], y: [0, mMax], name: "1:1 Ideal", line: { color: "#e06c75", dash: "dash", width: 2 } },
   ], tLayout("p10", { margin: { t: 10, b: 36, l: 50, r: 14 }, xaxis: { title: "Actual gCO2/kWh", range: [-25, mMax * 1.05] }, yaxis: { title: "Predicted gCO2/kWh", range: [-25, mMax * 1.05] }, legend: { orientation: "h", y: 1.12 } }), CFG);
+}
+
+function renderPage11() {
+  const egy = DATA.countries.EGY;
+  if (!egy) return;
+  const ed = egy.edgar, ow = egy.owid, s = egy.summary, th = THEME_PALETTES.nile;
+
+  // Panel 1 (Calc #8): Egypt 1970-2025 Trajectory (top) + Africa/MENA Peers 2025 (bottom)
+  const peerList = ["IRN", "SAU", "TUR", "IRQ", "ZAF", "EGY", "NGA", "ARE"]
+    .map(iso => {
+      const c = DATA.countries[iso];
+      if (!c || c.summary.em_2025 === null) return null;
+      const shortName = c.name === "United Arab Emirates" ? "UAE" : (c.name === "Saudi Arabia" ? "Saudi Arabia" : c.name);
+      return { iso, name: shortName, val: c.summary.em_2025 };
+    })
+    .filter(Boolean)
+    .sort((a, b) => a.val - b.val);
+
+  const msYears = [1970, 2005, 2025].filter(yr => ed.years.includes(yr));
+  const msVals = msYears.map(yr => ed.total[ed.years.indexOf(yr)]);
+
+  Plotly.newPlot("egy-plot-1", [
+    {
+      x: ed.years, y: ed.total, name: "Egypt Annual GHG", mode: "lines",
+      fill: "tozeroy", fillcolor: "rgba(245,196,81,0.14)", line: { color: "#f5c451", width: 2.6 },
+      xaxis: "x", yaxis: "y",
+      hovertemplate: "<b>%{x}</b><br>Egypt GHG: %{y:.1f} MtCO2eq<extra></extra>",
+    },
+    {
+      x: msYears, y: msVals, mode: "markers+text", name: "Milestones", showlegend: false,
+      text: msVals.map(v => `${v.toFixed(0)} Mt`), textposition: ["top right", "top left", "top left"],
+      textfont: { color: "#f5c451", size: 9.5 },
+      marker: { size: 7, color: "#f5c451", line: { color: "#08121f", width: 1.2 } },
+      xaxis: "x", yaxis: "y", hoverinfo: "skip",
+    },
+    {
+      type: "bar", orientation: "h",
+      x: peerList.map(p => p.val), y: peerList.map(p => p.name),
+      text: peerList.map(p => `${p.val.toFixed(0)} Mt`), textposition: "outside",
+      textfont: { color: th.text, size: 9.5 }, cliponaxis: false, showlegend: false,
+      marker: { color: peerList.map(p => p.iso === "EGY" ? "#f5c451" : "#3b5575") },
+      xaxis: "x2", yaxis: "y2",
+      hovertemplate: "<b>%{y}</b><br>2025 GHG: %{x:.1f} MtCO2eq<extra></extra>",
+    },
+  ], tLayout("p11", {
+    margin: { t: 10, b: 36, l: 86, r: 44 },
+    xaxis: { domain: [0, 1], anchor: "y", range: [1969, 2026], tickfont: { size: 9.5 } },
+    yaxis: { domain: [0.58, 0.96], anchor: "x", title: "MtCO2eq", range: [0, Math.max(...ed.total) * 1.18] },
+    xaxis2: { domain: [0, 1], anchor: "y2", title: "2025 Africa & MENA Peers (MtCO2eq)", range: [0, Math.max(...peerList.map(p => p.val)) * 1.25] },
+    yaxis2: { domain: [0.00, 0.43], anchor: "x2", tickfont: { size: 9.5 } },
+    legend: { orientation: "h", y: 1.04 },
+  }), CFG);
+
+  // Panel 2 (Calc #10): Egypt 2025 Sectors & 2005->2025 Growth %
+  const sectorLabels = {
+    "Power Industry": "Power",
+    "Transport": "Transport",
+    "Processes": "Ind. Processes",
+    "Industrial Combustion": "Ind. Combust.",
+    "Fuel Production": "Fuel Prod.",
+    "Waste": "Waste",
+    "Agriculture": "Agriculture",
+    "Buildings": "Buildings",
+  };
+  const i05 = ed.years.indexOf(2005), i25 = ed.years.indexOf(2025);
+  const secRows = Object.keys(sectorLabels).map(k => {
+    const v25 = ed.sectors[k][i25] || 0;
+    const v05 = ed.sectors[k][i05] || 0;
+    const chg = v05 > 0 ? ((v25 / v05) - 1) * 100 : 0;
+    const share = s.em_2025 > 0 ? (v25 / s.em_2025) * 100 : 0;
+    const col = chg >= 100 ? "#f87171" : (chg >= 50 ? "#fb923c" : (chg >= 0 ? "#38bdf8" : "#34d399"));
+    return { label: sectorLabels[k], v25, chg, share, col };
+  }).sort((a, b) => a.v25 - b.v25);
+  const maxSec = Math.max(...secRows.map(r => r.v25));
+
+  Plotly.newPlot("egy-plot-2", [{
+    type: "bar", orientation: "h",
+    x: secRows.map(r => r.v25), y: secRows.map(r => r.label),
+    text: secRows.map(r => `${r.v25.toFixed(1)} Mt · ${r.share.toFixed(1)}% (${r.chg >= 0 ? "+" : ""}${r.chg.toFixed(0)}%)`),
+    textposition: "outside", textfont: { color: th.text, size: 9.5 }, cliponaxis: false,
+    marker: { color: secRows.map(r => r.col) },
+    customdata: secRows.map(r => [r.share, r.chg]),
+    hovertemplate: "<b>%{y}</b><br>2025: %{x:.2f} Mt (%{customdata[0]:.1f}% share)<br>2005-2025: %{customdata[1]:+.1f}%<extra></extra>",
+  }], tLayout("p11", {
+    margin: { t: 10, b: 38, l: 96, r: 16 },
+    bargap: 0.24,
+    xaxis: { title: "2025 Sector Emissions (Mt) · Share % · 05–25 Change", range: [0, maxSec * 1.62] },
+    yaxis: { tickfont: { size: 10 } },
+    showlegend: false,
+  }), CFG);
+
+  // Panel 3 (Calc #12): Egypt Electricity Paradox (0% Coal, 88.3% Fossil Gas/Oil) + Grid CI
+  const worldCi23 = DATA.energy_tab.world_ci[DATA.energy_tab.world_ci.length - 1];
+  let peakIdx = 0;
+  ow.ci.forEach((v, i) => { if (v !== null && v > ow.ci[peakIdx]) peakIdx = i; });
+
+  Plotly.newPlot("egy-plot-3", [
+    { x: ow.years, y: ow.gas, name: "Gas %", stackgroup: "mix", line: { width: 0.8, color: "#f5c451" }, fillcolor: "rgba(245,196,81,0.58)" },
+    { x: ow.years, y: ow.oil, name: "Oil %", stackgroup: "mix", line: { width: 0.8, color: "#f87171" }, fillcolor: "rgba(248,113,113,0.58)" },
+    { x: ow.years, y: ow.hydro, name: "Hydro %", stackgroup: "mix", line: { width: 0.8, color: "#38bdf8" }, fillcolor: "rgba(56,189,248,0.58)" },
+    { x: ow.years, y: ow.wind, name: "Wind %", stackgroup: "mix", line: { width: 0.8, color: "#2dd4bf" }, fillcolor: "rgba(45,212,191,0.68)" },
+    { x: ow.years, y: ow.solar, name: "Solar %", stackgroup: "mix", line: { width: 0.8, color: "#34d399" }, fillcolor: "rgba(52,211,153,0.78)" },
+    {
+      x: ow.years, y: ow.ci, name: "Egypt Grid CI", yaxis: "y2", mode: "lines",
+      line: { color: "#e6f0fa", width: 2.5 },
+      hovertemplate: "<b>%{x}</b><br>Egypt Grid CI: %{y:.1f} gCO2/kWh<extra></extra>",
+    },
+    {
+      x: [ow.years[peakIdx]], y: [ow.ci[peakIdx]], name: `Peak (${ow.years[peakIdx]})`, yaxis: "y2", mode: "markers",
+      marker: { size: 9, color: "#f87171", symbol: "diamond", line: { color: "#08121f", width: 1.5 } },
+      hovertemplate: `<b>${ow.years[peakIdx]} Peak</b><br>${ow.ci[peakIdx].toFixed(1)} gCO2/kWh<extra></extra>`,
+    },
+    {
+      x: [ow.years[0], ow.years[ow.years.length - 1]], y: [worldCi23, worldCi23],
+      name: `World 2023 (${worldCi23.toFixed(0)} g)`, yaxis: "y2", mode: "lines",
+      line: { color: "#2dd4bf", width: 1.8, dash: "dot" },
+    },
+  ], tLayout("p11", {
+    margin: { t: 18, b: 36, l: 46, r: 54 },
+    xaxis: { range: [2000, 2023.4] },
+    yaxis: { title: "Generation Mix (%)", range: [0, 102] },
+    yaxis2: { title: "gCO2 / kWh", overlaying: "y", side: "right", showgrid: false, range: [360, 640], tickfont: { color: th.muted, size: 9.5 } },
+    legend: { orientation: "h", y: -0.17, font: { size: 9.5 } },
+  }), CFG);
 }
 
 initGlobe();

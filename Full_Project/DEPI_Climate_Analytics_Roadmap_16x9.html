@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=2560, height=1440, initial-scale=1.0" />
+<title>DEPI — Global Climate Change &amp; Energy Transition Analytics Observatory</title>
+<style>
+  :root {
+    --blue: #1D4ED8; --blue-soft: #EFF6FF; --blue-bd: #BFDBFE;
+    --purple: #7C3AED; --purple-soft: #F5F3FF; --purple-bd: #DDD6FE;
+    --cyan: #0891B2; --cyan-soft: #ECFEFF; --cyan-bd: #A5F3FC;
+    --orange: #EA580C; --orange-soft: #FFF7ED; --orange-bd: #FED7AA;
+    --green: #059669; --green-soft: #ECFDF5; --green-bd: #A7F3D0;
+    --ink: #0F172A; --body: #334155; --muted: #64748B; --line: #E2E8F0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 2560px; height: 1440px; overflow: hidden;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 6% 8%, rgba(29,78,216,0.08), transparent 36%),
+      radial-gradient(circle at 92% 10%, rgba(124,58,237,0.08), transparent 34%),
+      radial-gradient(circle at 50% 96%, rgba(8,145,178,0.07), transparent 40%),
+      linear-gradient(135deg, #F8FAFC 0%, #EEF3FA 100%);
+  }
+  .bg-dots {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(#CBD5E1 1.2px, transparent 1.2px);
+    background-size: 28px 28px; opacity: 0.35;
+  }
+  .slide {
+    position: relative; width: 2560px; height: 1440px;
+    padding: 26px 38px 24px 38px;
+    display: grid;
+    grid-template-rows: 114px 396px 1fr 118px;
+    row-gap: 18px;
+  }
+  .card {
+    background: rgba(255,255,255,0.94);
+    border: 1.5px solid var(--line);
+    border-radius: 20px;
+    box-shadow: 0 10px 28px rgba(15,23,42,0.055);
+  }
+  .header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 26px; gap: 28px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.97), rgba(248,250,252,0.94));
+  }
+  .depi-brand { display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
+  .depi-text { display: flex; flex-direction: column; gap: 3px; }
+  .depi-row { display: flex; align-items: center; gap: 10px; }
+  .depi-acronym {
+    font-size: 26px; font-weight: 900; letter-spacing: 1.2px;
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .depi-full { font-size: 15px; font-weight: 600; color: var(--muted); }
+  .track-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 4px 12px; border-radius: 999px;
+    background: var(--blue-soft); border: 1px solid var(--blue-bd);
+    color: var(--blue); font-size: 14px; font-weight: 700;
+  }
+  .divider-v { width: 2px; height: 68px; background: linear-gradient(180deg, transparent, #CBD5E1, transparent); }
+  .title-block { flex: 1; min-width: 0; }
+  .main-title {
+    font-size: 36px; font-weight: 850; letter-spacing: -0.6px; line-height: 1.15;
+    color: var(--ink);
+  }
+  .main-sub {
+    font-size: 17px; font-weight: 500; color: var(--muted); margin-top: 4px;
+  }
+  .meta-pills { display: flex; gap: 10px; flex-shrink: 0; }
+  .meta-pill {
+    padding: 9px 16px; border-radius: 14px; text-align: center;
+    background: #F8FAFC; border: 1.5px solid var(--line);
+  }
+  .meta-val { font-size: 20px; font-weight: 800; color: var(--blue); line-height: 1.1; }
+  .meta-lbl { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; margin-top: 2px; }
+
+  .roadmap-row {
+    display: grid;
+    grid-template-columns: 1fr 30px 1fr 30px 1fr 30px 1fr 30px 1fr;
+    align-items: stretch;
+  }
+  .road-card {
+    position: relative; overflow: hidden; padding: 20px 22px 18px 22px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .road-bar { position: absolute; top: 0; left: 0; right: 0; height: 6px; }
+  .road-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .road-icon-wrap {
+    width: 48px; height: 48px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .step-tag {
+    font-size: 13px; font-weight: 800; letter-spacing: 0.8px;
+    padding: 4px 11px; border-radius: 999px;
+  }
+  .road-title { font-size: 23px; font-weight: 800; letter-spacing: -0.2px; }
+  .road-list { list-style: none; display: flex; flex-direction: column; gap: 11px; margin-top: 2px; }
+  .road-list li {
+    position: relative; padding-left: 18px;
+    font-size: 16.5px; line-height: 1.38; color: var(--body); font-weight: 500;
+  }
+  .road-list li::before {
+    content: ""; position: absolute; left: 0; top: 8px;
+    width: 8px; height: 8px; border-radius: 50%;
+  }
+  .road-list strong { color: var(--ink); font-weight: 750; }
+  .c-blue .road-bar, .c-blue li::before { background: var(--blue); }
+  .c-blue .road-icon-wrap, .c-blue .step-tag { background: var(--blue-soft); color: var(--blue); border: 1px solid var(--blue-bd); }
+  .c-purple .road-bar, .c-purple li::before { background: var(--purple); }
+  .c-purple .road-icon-wrap, .c-purple .step-tag { background: var(--purple-soft); color: var(--purple); border: 1px solid var(--purple-bd); }
+  .c-cyan .road-bar, .c-cyan li::before { background: var(--cyan); }
+  .c-cyan .road-icon-wrap, .c-cyan .step-tag { background: var(--cyan-soft); color: var(--cyan); border: 1px solid var(--cyan-bd); }
+  .c-orange .road-bar, .c-orange li::before { background: var(--orange); }
+  .c-orange .road-icon-wrap, .c-orange .step-tag { background: var(--orange-soft); color: var(--orange); border: 1px solid var(--orange-bd); }
+  .c-green .road-bar, .c-green li::before { background: var(--green); }
+  .c-green .road-icon-wrap, .c-green .step-tag { background: var(--green-soft); color: var(--green); border: 1px solid var(--green-bd); }
+  .arrow-cell { display: flex; align-items: center; justify-content: center; }
+
+  .core-grid {
+    display: grid; grid-template-columns: 1.82fr 1fr 1fr; gap: 20px; min-height: 0;
+  }
+  .panel { padding: 22px 24px; display: flex; flex-direction: column; gap: 16px; min-height: 0; }
+  .panel-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1.5px solid #EEF2F7; padding-bottom: 12px; }
+  .panel-title-wrap { display: flex; align-items: center; gap: 12px; }
+  .panel-badge {
+    width: 40px; height: 40px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .panel-title { font-size: 22px; font-weight: 800; color: var(--ink); }
+  .panel-kicker { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.7px; }
+
+  .arch-flow {
+    display: grid; grid-template-columns: 1fr 24px 1fr 24px 1fr 24px 1fr 24px 1fr;
+    align-items: stretch; margin-top: 2px;
+  }
+  .arch-node {
+    background: #F8FAFC; border: 1.5px solid var(--line); border-radius: 16px;
+    padding: 14px 13px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .arch-node.highlight { background: linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 100%); border-color: var(--blue-bd); }
+  .arch-node-top { display: flex; align-items: center; gap: 8px; }
+  .arch-ico {
+    width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .arch-name { font-size: 16px; font-weight: 800; color: var(--ink); line-height: 1.15; }
+  .arch-sub { font-size: 13.5px; color: var(--body); line-height: 1.38; font-weight: 500; }
+  .arch-tag {
+    margin-top: auto; align-self: flex-start;
+    font-size: 12px; font-weight: 750; padding: 3px 9px; border-radius: 999px;
+  }
+
+  .galaxy-box {
+    flex: 1; background: linear-gradient(180deg, #F8FAFF 0%, #F1F5F9 100%);
+    border: 1.5px solid #DCE5F2; border-radius: 16px; padding: 16px 18px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+  }
+  .galaxy-top { display: flex; align-items: center; justify-content: space-between; }
+  .galaxy-title { font-size: 17px; font-weight: 800; color: var(--ink); }
+  .galaxy-stat {
+    font-size: 13px; font-weight: 750; color: var(--blue);
+    background: #FFFFFF; border: 1px solid var(--blue-bd); padding: 4px 12px; border-radius: 999px;
+  }
+  .galaxy-dims { display: flex; align-items: center; justify-content: center; gap: 22px; }
+  .dim-pill {
+    padding: 9px 18px; border-radius: 12px; background: var(--blue); color: #FFFFFF;
+    font-size: 15px; font-weight: 750; box-shadow: 0 6px 14px rgba(29,78,216,0.22);
+  }
+  .dim-pill.purple { background: var(--purple); box-shadow: 0 6px 14px rgba(124,58,237,0.22); }
+  .dim-pill span { opacity: 0.88; font-weight: 600; font-size: 13.5px; margin-left: 6px; }
+  .galaxy-facts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .fact-chip {
+    background: #FFFFFF; border: 1.5px solid var(--line); border-radius: 12px;
+    padding: 10px 10px; display: flex; flex-direction: column; gap: 3px;
+    border-top: 4px solid var(--cyan);
+  }
+  .fact-chip.purple-top { border-top-color: var(--purple); }
+  .fact-chip.orange-top { border-top-color: var(--orange); }
+  .fact-chip.green-top { border-top-color: var(--green); }
+  .fact-chip.blue-top { border-top-color: var(--blue); }
+  .fact-name { font-size: 13.5px; font-weight: 800; color: var(--ink); word-break: break-word; }
+  .fact-rows { font-size: 15px; font-weight: 800; color: var(--blue); }
+  .fact-grain { font-size: 12px; font-weight: 600; color: var(--muted); }
+  .galaxy-foot {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13.5px; font-weight: 650; color: var(--body);
+    padding-top: 8px; border-top: 1px dashed #CBD5E1;
+  }
+
+  .stack-groups { display: flex; flex-direction: column; gap: 15px; flex: 1; }
+  .stack-group {
+    background: #F8FAFC; border: 1.5px solid var(--line); border-radius: 15px; padding: 13px 15px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .sg-lbl { font-size: 13.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 12px; border-radius: 10px; background: #FFFFFF;
+    border: 1.5px solid var(--line); font-size: 14.5px; font-weight: 700; color: var(--ink);
+  }
+  .badge i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .stack-note {
+    background: linear-gradient(90deg, var(--blue-soft), var(--purple-soft));
+    border: 1.5px solid var(--blue-bd); border-radius: 13px; padding: 12px 15px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 14px; font-weight: 750; color: var(--blue);
+  }
+
+  .timeline-list {
+    position: relative; display: flex; flex-direction: column; justify-content: space-between;
+    flex: 1; padding-left: 44px; gap: 10px;
+  }
+  .timeline-rail {
+    position: absolute; left: 17px; top: 18px; bottom: 18px; width: 4px; border-radius: 4px;
+    background: linear-gradient(180deg, var(--blue), var(--purple), var(--cyan), var(--orange), var(--green));
+  }
+  .tl-item {
+    position: relative; background: #F8FAFC; border: 1.5px solid var(--line);
+    border-radius: 14px; padding: 12px 15px;
+  }
+  .tl-dot {
+    position: absolute; left: -40px; top: 50%; transform: translateY(-50%);
+    width: 28px; height: 28px; border-radius: 50%; background: #FFFFFF;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12.5px; font-weight: 900; border: 2.5px solid var(--blue); color: var(--blue);
+  }
+  .tl-item.p2 .tl-dot { border-color: var(--purple); color: var(--purple); }
+  .tl-item.p3 .tl-dot { border-color: var(--cyan); color: var(--cyan); }
+  .tl-item.p4 .tl-dot { border-color: var(--orange); color: var(--orange); }
+  .tl-item.p5 .tl-dot { border-color: var(--green); color: var(--green); }
+  .tl-title { font-size: 16.5px; font-weight: 800; color: var(--ink); }
+  .tl-desc { font-size: 14px; font-weight: 500; color: var(--body); margin-top: 3px; }
+
+  .outcomes {
+    display: flex; align-items: center; gap: 18px; padding: 16px 24px;
+    background: linear-gradient(90deg, #ECFDF5 0%, #FFFFFF 30%, #F0FDF4 100%);
+    border: 1.5px solid var(--green-bd);
+  }
+  .out-label {
+    display: flex; align-items: center; gap: 12px; padding-right: 18px;
+    border-right: 2px solid var(--green-bd); flex-shrink: 0;
+  }
+  .out-title { font-size: 19px; font-weight: 900; color: #065F46; letter-spacing: 0.5px; text-transform: uppercase; line-height: 1.15; }
+  .out-grid { flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .out-card {
+    background: #FFFFFF; border: 1.5px solid #D1FAE5; border-radius: 14px;
+    padding: 11px 14px; display: flex; align-items: center; gap: 11px;
+    box-shadow: 0 4px 12px rgba(5,150,105,0.06);
+  }
+  .chk {
+    width: 30px; height: 30px; border-radius: 9px; background: var(--green); color: #FFFFFF;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .out-name { font-size: 15.5px; font-weight: 800; color: var(--ink); line-height: 1.2; }
+  .out-sub { font-size: 13px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+</style>
+</head>
+<body>
+<div class="bg-dots"></div>
+<div class="slide">
+
+  <header class="card header">
+    <div class="depi-brand">
+      <svg width="62" height="62" viewBox="0 0 64 64" fill="none">
+        <rect x="2" y="2" width="60" height="60" rx="16" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2"/>
+        <path d="M16 44V20h11c8 0 13 4.8 13 12s-5 12-13 12H16z" stroke="#1D4ED8" stroke-width="3.6" stroke-linejoin="round"/>
+        <path d="M35 20l13 12-13 12" stroke="#7C3AED" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="48" cy="32" r="4.2" fill="#0891B2"/>
+      </svg>
+      <div class="depi-text">
+        <div class="depi-row">
+          <span class="depi-acronym">DEPI</span>
+          <span class="track-pill">Track: Professional Data Analytics</span>
+        </div>
+        <span class="depi-full">Digital Egypt Pioneers Initiative</span>
+      </div>
+    </div>
+
+    <div class="divider-v"></div>
+
+    <div class="title-block">
+      <h1 class="main-title">Global Climate Change &amp; Energy Transition Analytics Observatory</h1>
+      <p class="main-sub">End-to-End 4-Track Climate Warehouse (1850–2026), Statistical ML &amp; 11-Page 3D BI Platform</p>
+    </div>
+
+    <div class="meta-pills">
+      <div class="meta-pill"><div class="meta-val">1850–2026</div><div class="meta-lbl">Span</div></div>
+      <div class="meta-pill"><div class="meta-val" style="color:var(--purple)">61,787</div><div class="meta-lbl">DB Rows</div></div>
+      <div class="meta-pill"><div class="meta-val" style="color:var(--cyan)">208+</div><div class="meta-lbl">Nations</div></div>
+      <div class="meta-pill"><div class="meta-val" style="color:var(--green)">EGY</div><div class="meta-lbl">Deep Dive</div></div>
+    </div>
+  </header>
+
+  <section class="roadmap-row">
+    <article class="card road-card c-blue">
+      <div class="road-bar"></div>
+      <div class="road-head">
+        <div class="road-icon-wrap">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+        </div>
+        <span class="step-tag">01 · PROBLEM</span>
+      </div>
+      <h2 class="road-title">Overview &amp; Problem</h2>
+      <ul class="road-list">
+        <li><strong>4 Disconnected Datasets</strong> spanning 1850–2026 climate, GHG, macro &amp; power</li>
+        <li><strong>Grain Mismatch Hazard:</strong> naive joins cause <strong>26× fan-out</strong> &amp; <strong>2× double-count</strong></li>
+        <li><strong>Missing Analytical Layer</strong> for Egypt (EGY) &amp; cross-BI governance</li>
+        <li><strong>Target Users:</strong> Climate Analysts, Policy Makers, BI Teams</li>
+      </ul>
+    </article>
+
+    <div class="arrow-cell"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></div>
+
+    <article class="card road-card c-purple">
+      <div class="road-bar"></div>
+      <div class="road-head">
+        <div class="road-icon-wrap">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg>
+        </div>
+        <span class="step-tag">02 · SOLUTION</span>
+      </div>
+      <h2 class="road-title">Proposed Solution</h2>
+      <ul class="road-list">
+        <li><strong>Kimball Galaxy Schema</strong> in MySQL 8.0 (<strong>6 tables</strong>, <strong>10 SQL views</strong>)</li>
+        <li><strong>Reproducible Python ETL</strong> &amp; automated QA key/missing audits</li>
+        <li><strong>11-Page 3D Web Observatory</strong> + executive Static PNG summary</li>
+        <li><strong>BI Delivery Suite:</strong> Tableau &amp; Power BI exports, DAX &amp; custom themes</li>
+      </ul>
+    </article>
+
+    <div class="arrow-cell"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></div>
+
+    <article class="card road-card c-cyan">
+      <div class="road-bar"></div>
+      <div class="road-head">
+        <div class="road-icon-wrap">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
+        <span class="step-tag">03 · FEATURES</span>
+      </div>
+      <h2 class="road-title">Core Features</h2>
+      <ul class="road-list">
+        <li><strong>3D Orthographic Globe</strong> indexing <strong>222 countries</strong> across <strong>8 metrics</strong></li>
+        <li><strong>Calibrated Color Scales:</strong> log/diverging ramps + on-demand <strong>Color Key</strong></li>
+        <li><strong>24-Calc Core BI Playbook</strong> (offline DAX &amp; Tableau formula library)</li>
+        <li><strong>Page 11 Egypt Spotlight:</strong> GHG, decoupling &amp; power grid deep dive</li>
+      </ul>
+    </article>
+
+    <div class="arrow-cell"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></div>
+
+    <article class="card road-card c-orange">
+      <div class="road-bar"></div>
+      <div class="road-head">
+        <div class="road-icon-wrap">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+        </div>
+        <span class="step-tag">04 · ANALYTICS &amp; ML</span>
+      </div>
+      <h2 class="road-title">Statistical &amp; ML Core</h2>
+      <ul class="road-list">
+        <li><strong>Multi-Gas OLS Regressions:</strong> CO&#8322;–Temp correlation <strong>r = +0.939</strong></li>
+        <li><strong>Kuznets Curve (EKC)</strong> &amp; 4-Quadrant GDP–GHG Decoupling</li>
+        <li><strong>Hypothesis Testing:</strong> Welch t-Test &amp; One-Way ANOVA (Coal Tiers)</li>
+        <li><strong>NumPy OLS Grid Predictor</strong> (train &lt;2022, test 22–23) + <strong>Kaya Identity</strong></li>
+      </ul>
+    </article>
+
+    <div class="arrow-cell"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></div>
+
+    <article class="card road-card c-green">
+      <div class="road-bar"></div>
+      <div class="road-head">
+        <div class="road-icon-wrap">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+        </div>
+        <span class="step-tag">05 · INSIGHTS</span>
+      </div>
+      <h2 class="road-title">Headline Insights</h2>
+      <ul class="road-list">
+        <li><strong>54.1 Gt</strong> 2025 GHG (Top 3 = <strong>50.2%</strong>); warming <strong>+0.298 &deg;C/decade</strong></li>
+        <li><strong>44 / 175 nations (25.1%)</strong> achieved absolute economic decoupling</li>
+        <li><strong>Clean-Leader Grids</strong> (168.7 g/kWh) are <strong>4.0&times; cleaner</strong> than Low-Clean</li>
+        <li><strong>Egypt: 390.9 Mt (#21)</strong>, <strong>0.34</strong> elasticity, <strong>0% coal</strong> / <strong>88.3% fossil</strong></li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="core-grid">
+    <div class="card panel">
+      <div class="panel-head">
+        <div class="panel-title-wrap">
+          <div class="panel-badge" style="background:var(--blue-soft);color:var(--blue);border:1px solid var(--blue-bd);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="8" height="7" rx="1"/><rect x="14" y="3" width="8" height="7" rx="1"/><rect x="8" y="14" width="8" height="7" rx="1"/><path d="M6 10v2a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2"/></svg>
+          </div>
+          <div>
+            <div class="panel-title">System &amp; Data Architecture</div>
+            <div class="panel-kicker">End-to-End 4-Track Ingestion, SQL Warehouse &amp; Dual BI Delivery</div>
+          </div>
+        </div>
+        <span class="track-pill" style="background:var(--purple-soft);border-color:var(--purple-bd);color:var(--purple);">Kimball Galaxy Constellation</span>
+      </div>
+
+      <div class="arch-flow">
+        <div class="arch-node">
+          <div class="arch-node-top">
+            <div class="arch-ico" style="background:var(--blue-soft);color:var(--blue);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+            </div>
+            <div class="arch-name">4 Raw Data Tracks</div>
+          </div>
+          <div class="arch-sub">Climate CSV, EDGAR 2026 XLSX, Macro/BLUE CSV &amp; OWID Energy CSV</div>
+          <span class="arch-tag" style="background:var(--blue-soft);color:var(--blue);">1850–2026</span>
+        </div>
+
+        <div class="arrow-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2.5"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></div>
+
+        <div class="arch-node">
+          <div class="arch-node-top">
+            <div class="arch-ico" style="background:var(--purple-soft);color:var(--purple);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="M2 12h4"/><circle cx="12" cy="12" r="4"/></svg>
+            </div>
+            <div class="arch-name">Python ETL &amp; QA</div>
+          </div>
+          <div class="arch-sub">Wide-to-long unpivot, ISO3 mapping, macro separation &amp; key checks</div>
+          <span class="arch-tag" style="background:var(--purple-soft);color:var(--purple);">Pandas / SciPy</span>
+        </div>
+
+        <div class="arrow-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2.5"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></div>
+
+        <div class="arch-node highlight">
+          <div class="arch-node-top">
+            <div class="arch-ico" style="background:var(--blue);color:#fff;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/></svg>
+            </div>
+            <div class="arch-name">MySQL 8.0 Galaxy DB</div>
+          </div>
+          <div class="arch-sub">1 conformed dim, 5 grain-isolated facts &amp; 10 SQL analytical views</div>
+          <span class="arch-tag" style="background:#FFFFFF;color:var(--blue);border:1px solid var(--blue-bd);">61,787 Rows</span>
+        </div>
+
+        <div class="arrow-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2.5"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></div>
+
+        <div class="arch-node">
+          <div class="arch-node-top">
+            <div class="arch-ico" style="background:var(--orange-soft);color:var(--orange);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            </div>
+            <div class="arch-name">Analytics &amp; ML Core</div>
+          </div>
+          <div class="arch-sub">OLS sensitivity, EKC decoupling, ANOVA tests, Grid CI model &amp; Kaya</div>
+          <span class="arch-tag" style="background:var(--orange-soft);color:var(--orange);">240 Notebook Cells</span>
+        </div>
+
+        <div class="arrow-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2.5"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></div>
+
+        <div class="arch-node">
+          <div class="arch-node-top">
+            <div class="arch-ico" style="background:var(--green-soft);color:var(--green);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+            </div>
+            <div class="arch-name">Dual BI Delivery</div>
+          </div>
+          <div class="arch-sub">11-Page 3D Globe HTML + Static PNG &amp; Tableau / Power BI suite</div>
+          <span class="arch-tag" style="background:var(--green-soft);color:var(--green);">222 Countries</span>
+        </div>
+      </div>
+
+      <div class="galaxy-box">
+        <div class="galaxy-top">
+          <span class="galaxy-title">Normalized Galaxy Schema Blueprint (climate_change_analysis + tableau_exports/)</span>
+          <span class="galaxy-stat">Zero 26&times; Fan-Out &middot; Zero Double-Counting</span>
+        </div>
+
+        <div class="galaxy-dims">
+          <div class="dim-pill">dim_locations <span>286 rows &middot; PK location_code</span></div>
+          <svg width="64" height="22" viewBox="0 0 64 22" fill="none"><path d="M2 11h60" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4 4"/><circle cx="32" cy="11" r="4" fill="#0891B2"/></svg>
+          <div class="dim-pill purple">DimYear (BI) <span>1850–2026 &middot; Year &amp; Decade</span></div>
+        </div>
+
+        <svg width="100%" height="22" viewBox="0 0 1000 22" preserveAspectRatio="none" style="display:block;margin:-6px 0;">
+          <line x1="500" y1="0" x2="500" y2="11" stroke="#94A3B8" stroke-width="2"/>
+          <line x1="95" y1="11" x2="905" y2="11" stroke="#94A3B8" stroke-width="2"/>
+          <line x1="95" y1="11" x2="95" y2="22" stroke="#1D4ED8" stroke-width="2"/>
+          <line x1="297" y1="11" x2="297" y2="22" stroke="#7C3AED" stroke-width="2"/>
+          <line x1="500" y1="11" x2="500" y2="22" stroke="#0891B2" stroke-width="2"/>
+          <line x1="703" y1="11" x2="703" y2="22" stroke="#EA580C" stroke-width="2"/>
+          <line x1="905" y1="11" x2="905" y2="22" stroke="#059669" stroke-width="2"/>
+        </svg>
+
+        <div class="galaxy-facts">
+          <div class="fact-chip blue-top">
+            <div class="fact-name">fact_country_emissions</div>
+            <div class="fact-rows">11,648 rows</div>
+            <div class="fact-grain">EDGAR 1970–2025 (208 nations)</div>
+          </div>
+          <div class="fact-chip purple-top">
+            <div class="fact-name">fact_country_economy</div>
+            <div class="fact-rows">40,492 rows</div>
+            <div class="fact-grain">GDP, Pop, LULUCF 1850–2025</div>
+          </div>
+          <div class="fact-chip">
+            <div class="fact-name">fact_country_energy</div>
+            <div class="fact-rows">5,260 rows</div>
+            <div class="fact-grain">OWID Grid Mix 2000–2023</div>
+          </div>
+          <div class="fact-chip orange-top">
+            <div class="fact-name">fact_global_climate</div>
+            <div class="fact-rows">573 rows</div>
+            <div class="fact-grain">Monthly Gases 1979–2026</div>
+          </div>
+          <div class="fact-chip green-top">
+            <div class="fact-name">fact_global_benchmarks</div>
+            <div class="fact-rows">3,528 rows</div>
+            <div class="fact-grain">GLOBAL, EU27, AIR, SEA</div>
+          </div>
+        </div>
+
+        <div class="galaxy-foot">
+          <span><strong>SQL Layer:</strong> 10 views (annual climate, top emitters 2025, GDP decoupling, energy 2023)</span>
+          <span style="color:var(--green);white-space:nowrap;flex-shrink:0;margin-left:14px;">Total Normalized: 61,787 rows</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card panel">
+      <div class="panel-head">
+        <div class="panel-title-wrap">
+          <div class="panel-badge" style="background:var(--purple-soft);color:var(--purple);border:1px solid var(--purple-bd);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          </div>
+          <div>
+            <div class="panel-title">Technology Stack</div>
+            <div class="panel-kicker">Core Data Engineering, Database &amp; Visualization Stack</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack-groups">
+        <div class="stack-group">
+          <div class="sg-lbl" style="color:var(--blue);">Data Engineering &amp; Statistical ML</div>
+          <div class="badges">
+            <span class="badge"><i style="background:var(--blue);"></i>Python 3</span>
+            <span class="badge"><i style="background:var(--blue);"></i>Pandas</span>
+            <span class="badge"><i style="background:var(--purple);"></i>NumPy</span>
+            <span class="badge"><i style="background:var(--orange);"></i>SciPy</span>
+            <span class="badge"><i style="background:var(--orange);"></i>Jupyter Notebook</span>
+          </div>
+        </div>
+
+        <div class="stack-group">
+          <div class="sg-lbl" style="color:var(--purple);">Warehouse &amp; Relational Modeling</div>
+          <div class="badges">
+            <span class="badge"><i style="background:var(--purple);"></i>MySQL 8.0 (InnoDB)</span>
+            <span class="badge"><i style="background:var(--purple);"></i>MySQL Workbench (.mwb)</span>
+            <span class="badge"><i style="background:var(--cyan);"></i>Kimball Galaxy SQL Views</span>
+          </div>
+        </div>
+
+        <div class="stack-group">
+          <div class="sg-lbl" style="color:var(--cyan);">Interactive Visualization &amp; BI</div>
+          <div class="badges">
+            <span class="badge"><i style="background:var(--cyan);"></i>Plotly.js (3D Globe)</span>
+            <span class="badge"><i style="background:var(--cyan);"></i>Matplotlib</span>
+            <span class="badge"><i style="background:var(--green);"></i>HTML5 / CSS3 / JS</span>
+            <span class="badge"><i style="background:var(--blue);"></i>Tableau (.csv / .tps)</span>
+            <span class="badge"><i style="background:var(--orange);"></i>Power BI (DAX / .json)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack-note">
+        <span>100% Offline Self-Contained BI</span>
+        <span>Zero External API Dependencies</span>
+      </div>
+    </div>
+
+    <div class="card panel">
+      <div class="panel-head">
+        <div class="panel-title-wrap">
+          <div class="panel-badge" style="background:var(--cyan-soft);color:var(--cyan);border:1px solid var(--cyan-bd);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <div class="panel-title">Development Timeline</div>
+            <div class="panel-kicker">5 Executed Project Phases</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-list">
+        <div class="timeline-rail"></div>
+
+        <div class="tl-item p1">
+          <div class="tl-dot">01</div>
+          <div class="tl-title">Data Ingestion &amp; QA Audits</div>
+          <div class="tl-desc">Profiled 4 tracks, separated macro entities, validated ISO3 keys &amp; missingness</div>
+        </div>
+
+        <div class="tl-item p2">
+          <div class="tl-dot">02</div>
+          <div class="tl-title">Galaxy Schema &amp; SQL Views</div>
+          <div class="tl-desc">Engineered 6 MySQL 8.0 InnoDB tables, .mwb ERD &amp; 10 analytical views</div>
+        </div>
+
+        <div class="tl-item p3">
+          <div class="tl-dot">03</div>
+          <div class="tl-title">EDA &amp; Statistical ML Modeling</div>
+          <div class="tl-desc">Ran multi-gas OLS, EKC decoupling, Welch ANOVA, Grid CI model &amp; Kaya</div>
+        </div>
+
+        <div class="tl-item p4">
+          <div class="tl-dot">04</div>
+          <div class="tl-title">11-Page 3D Dashboard &amp; Design System</div>
+          <div class="tl-desc">Built Plotly 3D Globe, Egypt spotlight, Static PNG &amp; WCAG hex themes</div>
+        </div>
+
+        <div class="tl-item p5">
+          <div class="tl-dot">05</div>
+          <div class="tl-title">Tableau &amp; Power BI Delivery</div>
+          <div class="tl-desc">Exported normalized CSVs, .json/.tps themes &amp; 24-calc Core Playbook</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="card outcomes">
+    <div class="out-label">
+      <div class="panel-badge" style="background:var(--green);color:#FFFFFF;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <div class="out-title">Project<br/>Outcomes</div>
+    </div>
+
+    <div class="out-grid">
+      <div class="out-card">
+        <div class="chk"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div><div class="out-name">MySQL 8.0 Galaxy Warehouse</div><div class="out-sub">6 Tables, 10 Views &amp; .mwb Model</div></div>
+      </div>
+
+      <div class="out-card">
+        <div class="chk"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div><div class="out-name">240-Cell Analytics Notebook</div><div class="out-sub">EDA, OLS, ANOVA, EKC &amp; Kaya</div></div>
+      </div>
+
+      <div class="out-card">
+        <div class="chk"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div><div class="out-name">11-Page 3D Globe + Static PNG</div><div class="out-sub">222 Nations + Egypt Spotlight</div></div>
+      </div>
+
+      <div class="out-card">
+        <div class="chk"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div><div class="out-name">Tableau &amp; Power BI Suite</div><div class="out-sub">24-Calc Playbook, .json &amp; .tps</div></div>
+      </div>
+
+      <div class="out-card">
+        <div class="chk"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div><div class="out-name">Architecture &amp; Design Docs</div><div class="out-sub">Schema PNG &amp; Hex System Guide</div></div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Climate Change BI Playbook — 30 Ranked Tableau &amp; Power BI Calcs (Normalized Schema)</title>
+<style>
+  :root {
+    --bg: #F8FAFC;
+    --card: #FFFFFF;
+    --surface: #F1F5F9;
+    --border: #CBD5E1;
+    --border-soft: #E2E8F0;
+    --ink: #0F172A;
+    --muted: #475569;
+    --subtle: #64748B;
+    --primary: #2563EB;
+    --primary-bg: #EFF6FF;
+    --primary-border: #BFDBFE;
+    --teal: #0D9488;
+    --teal-bg: #F0FDFA;
+    --teal-border: #99F6E4;
+    --emerald: #059669;
+    --emerald-bg: #ECFDF5;
+    --emerald-border: #A7F3D0;
+    --amber: #D97706;
+    --amber-bg: #FFFBEB;
+    --amber-border: #FDE68A;
+    --red: #DC2626;
+    --red-bg: #FEF2F2;
+    --red-border: #FECACA;
+    --indigo: #4F46E5;
+    --indigo-bg: #EEF2FF;
+    --indigo-border: #C7D2FE;
+    --gold-bg: #FEF3C7;
+    --gold-fg: #92400E;
+    --gold-border: #FCD34D;
+    --code-bg: #0F172A;
+    --code-ink: #E2E8F0;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.07);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 24px 20px 64px;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #0F172A 0%, #1E293B 55%, #0F766E 100%);
+    color: #FFFFFF;
+    border-radius: 18px;
+    padding: 28px 30px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 24px;
+  }
+  .hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    background: rgba(255, 255, 255, 0.14);
+    color: #99F6E4;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    margin: 0 0 8px;
+    font-size: clamp(22px, 3vw, 30px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .hero p {
+    margin: 0;
+    color: #CBD5E1;
+    max-width: 800px;
+    font-size: 15px;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .btn-print {
+    background: #FFFFFF;
+    color: #0F172A;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    transition: transform 0.12s ease, background 0.12s ease;
+  }
+  .btn-print:hover { background: #F1F5F9; transform: translateY(-1px); }
+
+  .jump-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .jump-links a {
+    color: #E2E8F0;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.10);
+    transition: background 0.15s ease;
+  }
+  .jump-links a:hover { background: rgba(255, 255, 255, 0.22); color: #FFFFFF; }
+
+  /* Section headers */
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin: 30px 0 14px;
+  }
+  .section-head h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+  .section-head span {
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  /* Rule cards */
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 14px;
+  }
+  .rule-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    border-top: 4px solid var(--primary);
+  }
+  .rule-card.rule-amber { border-top-color: var(--amber); }
+  .rule-card.rule-teal { border-top-color: var(--teal); }
+  .rule-num {
+    display: inline-flex;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+  .rule-amber .rule-num { color: var(--amber); }
+  .rule-teal .rule-num { color: var(--teal); }
+  .rule-card h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: var(--ink);
+  }
+  .rule-card p {
+    margin: 0;
+    font-size: 13.8px;
+    color: var(--muted);
+  }
+  .inline-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.88em;
+    background: var(--surface);
+    color: #0F172A;
+    padding: 2px 6px;
+    border-radius: 5px;
+    border: 1px solid var(--border-soft);
+  }
+
+  /* Egypt spotlight */
+  .egypt-panel {
+    background: var(--card);
+    border: 1px solid var(--emerald-border);
+    border-left: 6px solid var(--emerald);
+    border-radius: 16px;
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+  }
+  .egypt-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .kpi-tile {
+    background: var(--emerald-bg);
+    border: 1px solid var(--emerald-border);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .kpi-tile-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #065F46;
+  }
+  .kpi-tile-val {
+    font-size: 21px;
+    font-weight: 800;
+    color: #064E3B;
+    margin: 3px 0;
+  }
+  .kpi-tile-sub {
+    font-size: 12px;
+    color: #047857;
+    line-height: 1.35;
+  }
+  .egypt-bullets {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--ink);
+    font-size: 14px;
+  }
+  .egypt-bullets li { margin-bottom: 6px; }
+
+  /* Sticky toolbar */
+  .toolbar {
+    position: sticky;
+    top: 10px;
+    z-index: 30;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .toolbar-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .search-wrap {
+    flex: 1 1 280px;
+    position: relative;
+  }
+  .search-input {
+    width: 100%;
+    padding: 9px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--bg);
+    outline: none;
+  }
+  .search-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    background: #FFFFFF;
+  }
+  .tool-toggle {
+    display: inline-flex;
+    background: var(--surface);
+    padding: 3px;
+    border-radius: 10px;
+    border: 1px solid var(--border-soft);
+    gap: 2px;
+  }
+  .tool-btn {
+    border: none;
+    background: transparent;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .tool-btn.active {
+    background: #FFFFFF;
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1);
+  }
+  .filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+  }
+  .chip {
+    border: 1px solid var(--border);
+    background: #FFFFFF;
+    color: var(--muted);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.12s ease;
+  }
+  .chip:hover { border-color: var(--primary); color: var(--primary); }
+  .chip.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #FFFFFF;
+  }
+  .chip.chip-core.active {
+    background: var(--amber);
+    border-color: var(--amber);
+    color: #FFFFFF;
+  }
+  .chip.chip-egypt.active {
+    background: var(--emerald);
+    border-color: var(--emerald);
+    color: #FFFFFF;
+  }
+  .results-count {
+    margin-left: auto;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--subtle);
+  }
+
+  /* Calc cards */
+  .calcs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .calc-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.15s ease;
+    break-inside: avoid;
+  }
+  .calc-card:hover { box-shadow: var(--shadow-md); }
+  .calc-card.is-egypt {
+    border-left: 5px solid var(--emerald);
+  }
+  .calc-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .calc-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .rank-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 30px;
+    padding: 0 9px;
+    border-radius: 8px;
+    background: var(--ink);
+    color: #FFFFFF;
+    font-weight: 800;
+    font-size: 13.5px;
+  }
+  .calc-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .pill {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .pill-core { background: var(--gold-bg); color: var(--gold-fg); border-color: var(--gold-border); }
+  .pill-t1 { background: var(--red-bg); color: var(--red); border-color: var(--red-border); }
+  .pill-t2 { background: var(--primary-bg); color: var(--primary); border-color: var(--primary-border); }
+  .pill-t3 { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-border); }
+  .pill-t4 { background: var(--indigo-bg); color: var(--indigo); border-color: var(--indigo-border); }
+  .pill-egypt { background: var(--emerald-bg); color: #065F46; border-color: var(--emerald-border); }
+  .pill-src { background: var(--surface); color: var(--ink); border-color: var(--border); }
+  .pill-viz { background: #FFFFFF; color: var(--muted); border-color: var(--border); }
+
+  .explain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    margin: 10px 0 12px;
+  }
+  .info-box {
+    background: var(--bg);
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    padding: 10px 13px;
+    font-size: 13.5px;
+  }
+  .info-box.insight-box {
+    background: var(--teal-bg);
+    border-color: var(--teal-border);
+  }
+  .info-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--subtle);
+    margin-bottom: 3px;
+  }
+  .insight-box .info-label { color: #115E59; }
+
+  .how-tip {
+    font-size: 13px;
+    color: var(--muted);
+    background: var(--surface);
+    padding: 7px 12px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+  }
+  .how-tip strong { color: var(--ink); }
+
+  .formulas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 12px;
+  }
+  .formulas-grid.single-col {
+    grid-template-columns: 1fr;
+  }
+  .formula-panel {
+    background: var(--code-bg);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #1E293B;
+  }
+  .formula-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 12px;
+    background: #1E293B;
+    color: #CBD5E1;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .formula-lang-tableau { color: #93C5FD; }
+  .formula-lang-dax { color: #FCD34D; }
+  .copy-btn {
+    background: rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 6px;
+    padding: 3px 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .copy-btn:hover { background: rgba(255, 255, 255, 0.24); }
+  .copy-btn.copied {
+    background: var(--emerald);
+    border-color: var(--emerald);
+    color: #FFFFFF;
+  }
+  pre.code-body {
+    margin: 0;
+    padding: 11px 13px;
+    color: var(--code-ink);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.2px;
+    line-height: 1.48;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  /* 4-Page Blueprint */
+  .blueprint-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  .page-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    break-inside: avoid;
+  }
+  .page-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--primary);
+    background: var(--primary-bg);
+    padding: 3px 8px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+  }
+  .page-card.egypt-page .page-tag {
+    color: #065F46;
+    background: var(--emerald-bg);
+  }
+  .page-card h3 { margin: 0 0 6px; font-size: 15.5px; }
+  .page-card p { margin: 0 0 10px; font-size: 13.2px; color: var(--muted); }
+  .calc-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .calc-tag {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border-soft);
+    border-radius: 6px;
+    padding: 2px 7px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .calc-tag:hover { border-color: var(--primary); color: var(--primary); }
+
+  .empty-state {
+    background: var(--card);
+    border: 1px dashed var(--border);
+    border-radius: 14px;
+    padding: 32px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  @media print {
+    body { background: #FFFFFF; }
+    .toolbar, .hero-actions, .jump-links, .copy-btn { display: none !important; }
+    .hero { background: #0F172A !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .formula-panel { display: block !important; background: #F8FAFC !important; border: 1px solid #CBD5E1; }
+    .formula-bar { background: #E2E8F0 !important; color: #0F172A !important; }
+    .formula-lang-tableau, .formula-lang-dax { color: #0F172A !important; }
+    pre.code-body { color: #0F172A !important; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <span class="hero-eyebrow">Human BI Playbook &bull; 6 Normalized Tables &bull; Tableau &amp; Power BI</span>
+        <h1>30 Ranked Climate Calculations &amp; Insights</h1>
+        <p>Built directly on your <strong>6 real Galaxy Schema tables</strong> (<span style="color:#99F6E4;">dim_locations</span> + 5 <span style="color:#99F6E4;">fact_*</span> CSVs) &mdash; zero flat helper tables required. Ordered from <strong>#1 (must-have KPIs)</strong> to <strong>#30 (scientific deep dives)</strong> with 1-click Copy buttons and your <strong>&#9733; 24-Calc Core</strong> filter.</p>
+      </div>
+      <div class="hero-actions">
+        <button class="btn-print" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </div>
+    <nav class="jump-links">
+      <a href="#rules">1. 3 Golden Rules (Normalized Schema)</a>
+      <a href="#egypt">2. Egypt Storyboard</a>
+      <a href="#calcs">3. All 30 Ranked Calcs</a>
+      <a href="#blueprint">4. 4-Page Dashboard Plan</a>
+    </nav>
+  </header>
+
+  <!-- GOLDEN RULES -->
+  <section id="rules">
+    <div class="section-head">
+      <h2>1. Before You Drag Anything (3 Golden Rules in 30 Seconds)</h2>
+      <span>Clean Kimball Galaxy Schema setup using only your 6 real CSV tables</span>
+    </div>
+    <div class="rules-grid">
+      <article class="rule-card">
+        <span class="rule-num">Rule 1 &bull; Conformed Model</span>
+        <h3>Connect the 6 Real Tables + <span class="inline-code">DimYear</span></h3>
+        <p>In <strong>Power BI</strong>, import all 6 CSVs, create <span class="inline-code">DimYear = GENERATESERIES(1850, 2026, 1)</span>, link <span class="inline-code">dim_locations[location_code]</span> to the 3 country facts, and link <span class="inline-code">DimYear[Value]</span> to all 5 facts. In <strong>Tableau</strong>, relate ("noodle") the 3 country facts to <span class="inline-code">dim_locations.csv</span> on <span class="inline-code">location_code</span>, and always filter <span class="inline-code">location_type = "country"</span> when summing nations.</p>
+      </article>
+      <article class="rule-card rule-amber">
+        <span class="rule-num">Rule 2 &bull; Keep Grains Separate</span>
+        <h3>Never Join Global Climate or Benchmarks Into Countries</h3>
+        <p>Keep <span class="inline-code">fact_global_climate.csv</span> (Global &times; Month) and <span class="inline-code">fact_global_benchmarks.csv</span> (<span class="inline-code">GLOBAL TOTAL</span>, <span class="inline-code">EU27</span>, <span class="inline-code">AIR</span>, <span class="inline-code">SEA</span>) unjoined from country rows &mdash; joining them causes up to <strong>26&times; duplication</strong> and <strong>2&times; world double-counting</strong>.</p>
+      </article>
+      <article class="rule-card rule-teal">
+        <span class="rule-num">Rule 3 &bull; Match Coverage Windows</span>
+        <h3>Filter Years to Each Fact&rsquo;s Real Span</h3>
+        <p><span class="inline-code">fact_country_emissions.csv</span> covers <span class="inline-code">1970&ndash;2025</span>, <span class="inline-code">fact_country_economy.csv</span> covers <span class="inline-code">1850&ndash;2025</span>, and <span class="inline-code">fact_country_energy.csv</span> covers <span class="inline-code">2000&ndash;2023</span>. Filter Energy visuals to <span class="inline-code">2000&ndash;2023</span> so charts don&rsquo;t drop to zero in 2024&ndash;2025.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- EGYPT SPOTLIGHT -->
+  <section id="egypt">
+    <div class="section-head">
+      <h2>2. &#x1F1EA;&#x1F1EC; Egypt (EGY) Storyboard at a Glance</h2>
+      <span>Ready-to-present talking points for your dashboard&rsquo;s Egypt page</span>
+    </div>
+    <div class="egypt-panel">
+      <div class="egypt-grid">
+        <div class="kpi-tile">
+          <div class="kpi-tile-label">2025 Total Emissions</div>
+          <div class="kpi-tile-val">390.89 Mt</div>
+          <div class="kpi-tile-sub">#21 Global &bull; #2 Africa &bull; #5 MENA (0.74% of world nations)</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-tile-label">Fastest-Growing Sector</div>
+          <div class="kpi-tile-val">+134.0%</div>
+          <div class="kpi-tile-sub">Transport (05&ndash;25) &bull; Power #1 at 22.6% &bull; Ind. Processes 16.8%</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-tile-label">Relative Decoupling</div>
+          <div class="kpi-tile-val">0.34 Elasticity</div>
+          <div class="kpi-tile-sub">GDP +135.5% ($503.4B) vs. GHG +45.7% &bull; 3.51 t/person flat</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-tile-label">Power Grid Paradox</div>
+          <div class="kpi-tile-val">0% Coal / 88.3% Fossil</div>
+          <div class="kpi-tile-sub">80.8% Gas + 7.5% Oil in 2023 &bull; 571.3 gCO2/kWh (World: 483.2)</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-tile-label">Clean Inflection (Post-2017)</div>
+          <div class="kpi-tile-val">594.7 &rarr; 571.3</div>
+          <div class="kpi-tile-sub">Solar+Wind grew 4.6&times; (1.06% &rarr; 4.92%) since 2015</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-tile-label">Cooling Gas Alert</div>
+          <div class="kpi-tile-val">+229.0% F-Gases</div>
+          <div class="kpi-tile-sub">5.87 &rarr; 19.31 Mt (05&ndash;25) while Methane (CH4) fell -11.4%</div>
+        </div>
+      </div>
+      <ul class="egypt-bullets">
+        <li><strong>Growth story without per-capita bloat:</strong> Egypt&rsquo;s GDP more than doubled (+135.5%) and population grew by 37.3M since 2005, yet per-capita emissions stayed flat (<strong>3.49 &rarr; 3.51 t/person</strong>, below the 4.50 t world median) because carbon intensity per dollar improved <strong>-38.1%</strong>.</li>
+        <li><strong>Heavy cement/steel &amp; cooling signal:</strong> Industrial Processes represent <strong>16.8%</strong> of Egypt&rsquo;s GHG (1.7&times; the 10.1% global share), Transport grew <strong>+134.0%</strong>, and F-gases (A/C &amp; refrigeration) tripled (<strong>+229.0%</strong>), while Agriculture declined <strong>-27.4%</strong>.</li>
+        <li><strong>Why the grid is still carbon-heavy despite zero coal:</strong> Nile hydropower dropped from 19.3% (2000) to 6.8% (2023) as electricity demand tripled, pushing Natural Gas to <strong>80.8%</strong> of power. Grid carbon intensity peaked in 2017 (594.7 g/kWh) and is now trending down as solar &amp; wind scale up.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE CALCS -->
+  <section id="calcs">
+    <div class="section-head">
+      <h2>3. All 30 Ranked Calculations &amp; Insights</h2>
+      <span>Updated to exact normalized table &amp; column names &mdash; filter by tier, 24-Calc Core, or Egypt</span>
+    </div>
+
+    <div class="toolbar">
+      <div class="toolbar-row">
+        <div class="search-wrap">
+          <input id="searchInput" class="search-input" type="text" placeholder="Search by topic, table (fact_country_...), Egypt, sector, solar, DAX..." />
+        </div>
+        <div class="tool-toggle" role="group" aria-label="Formula display mode">
+          <button class="tool-btn active" data-mode="both">Show Both</button>
+          <button class="tool-btn" data-mode="tableau">Tableau Only</button>
+          <button class="tool-btn" data-mode="dax">Power BI (DAX) Only</button>
+        </div>
+      </div>
+      <div class="filter-chips">
+        <button class="chip active" data-filter="all">All (30)</button>
+        <button class="chip chip-core" data-filter="core24">&#9733; 24-Calc Core (24)</button>
+        <button class="chip" data-filter="T1">Tier 1: Executive KPIs (8)</button>
+        <button class="chip" data-filter="T2">Tier 2: Core Breakdowns (9)</button>
+        <button class="chip" data-filter="T3">Tier 3: Diagnostics (8)</button>
+        <button class="chip" data-filter="T4">Tier 4: Deep Dives (5)</button>
+        <button class="chip chip-egypt" data-filter="egypt">&#x1F1EA;&#x1F1EC; Egypt Only (7)</button>
+        <span id="resultsCount" class="results-count">Showing 30 of 30</span>
+      </div>
+    </div>
+
+    <div id="calcsContainer" class="calcs-list"></div>
+  </section>
+
+  <!-- 4-PAGE BLUEPRINT -->
+  <section id="blueprint">
+    <div class="section-head">
+      <h2>4. Recommended 4-Page Dashboard Blueprint (24-Calc Core Build)</h2>
+      <span>Click any calc pill below to jump straight to its formula</span>
+    </div>
+    <div class="blueprint-grid">
+      <div class="page-card">
+        <span class="page-tag">Page 1</span>
+        <h3>Global Executive Overview</h3>
+        <p>Headline warming, global GHG concentration, GDP carbon intensity, and unassigned aviation/shipping bunkers.</p>
+        <div class="calc-tags">
+          <a class="calc-tag" href="#calc-1">#1</a>
+          <a class="calc-tag" href="#calc-2">#2</a>
+          <a class="calc-tag" href="#calc-3">#3</a>
+          <a class="calc-tag" href="#calc-4">#4</a>
+          <a class="calc-tag" href="#calc-5">#5</a>
+          <a class="calc-tag" href="#calc-15">#15</a>
+          <a class="calc-tag" href="#calc-17">#17</a>
+          <a class="calc-tag" href="#calc-26">#26</a>
+          <a class="calc-tag" href="#calc-27">#27</a>
+        </div>
+      </div>
+      <div class="page-card">
+        <span class="page-tag">Page 2</span>
+        <h3>Sectors, Gases, Policy &amp; Decoupling</h3>
+        <p>4-quadrant GDP vs. GHG scatter, sector &amp; gas splits, EU27 benchmark, LULUCF sinks/sources, and Kaya waterfall.</p>
+        <div class="calc-tags">
+          <a class="calc-tag" href="#calc-6">#6</a>
+          <a class="calc-tag" href="#calc-9">#9</a>
+          <a class="calc-tag" href="#calc-13">#13</a>
+          <a class="calc-tag" href="#calc-14">#14</a>
+          <a class="calc-tag" href="#calc-21">#21</a>
+          <a class="calc-tag" href="#calc-22">#22</a>
+          <a class="calc-tag" href="#calc-24">#24</a>
+          <a class="calc-tag" href="#calc-30">#30</a>
+        </div>
+      </div>
+      <div class="page-card">
+        <span class="page-tag">Page 3</span>
+        <h3>Power Grid &amp; Clean Transition (2000&ndash;2023)</h3>
+        <p>Uses fact_country_energy filtered to 2000&ndash;2023: Clean Leader vs. High Coal intensity gaps, Solar+Wind, and access growth.</p>
+        <div class="calc-tags">
+          <a class="calc-tag" href="#calc-7">#7</a>
+          <a class="calc-tag" href="#calc-16">#16</a>
+          <a class="calc-tag" href="#calc-25">#25</a>
+          <a class="calc-tag" href="#calc-29">#29</a>
+        </div>
+      </div>
+      <div class="page-card egypt-page">
+        <span class="page-tag">Page 4 &bull; Spotlight</span>
+        <h3>&#x1F1EA;&#x1F1EC; Egypt Deep Dive &amp; Kaya Drivers</h3>
+        <p>National rank (#2 Africa), Transport &amp; Ind. Processes growth, 0% coal / 88.3% fossil grid paradox, and Kaya decoupling.</p>
+        <div class="calc-tags">
+          <a class="calc-tag" href="#calc-8">#8</a>
+          <a class="calc-tag" href="#calc-10">#10</a>
+          <a class="calc-tag" href="#calc-12">#12</a>
+          <a class="calc-tag" href="#calc-22">#22 (EGY)</a>
+          <a class="calc-tag" href="#calc-30">#30 (EGY)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+const CALCS = [
+  {
+    rank: 1, tier: "T1", tierLabel: "Tier 1: Executive KPI", egypt: false, core24: true,
+    title: "National-Safe Total GHG Emissions (MtCO2eq)",
+    source: "fact_country_emissions + dim_locations", visual: "KPI Card + Choropleth Map",
+    what: "Sums national greenhouse gas emissions while automatically excluding macro/aggregate rows so countries are never double-counted.",
+    insight: "208 countries emitted 52,761.8 Mt in 2025 (54,149.2 Mt including international aviation/shipping bunkers in fact_global_benchmarks, +0.71% YoY and +133.9% since 1970).",
+    how: "Put on Text (KPI Card) or Color (Map by location_name), and add a DimYear filter (e.g., 2025 or slider).",
+    tableau: "SUM(IF [location_type] = \"country\" THEN [total_ghg_mt] END)",
+    dax: "National GHG Mt =\nCALCULATE(\n    SUM(fact_country_emissions[total_ghg_mt]),\n    dim_locations[location_type] = \"country\"\n)"
+  },
+  {
+    rank: 2, tier: "T1", tierLabel: "Tier 1: Executive KPI", egypt: false, core24: true,
+    title: "Surface Warming Anomaly & Decadal Acceleration (°C)",
+    source: "fact_global_climate", visual: "KPI Card + Decade Bar / Trend Line",
+    what: "Measures Earth's global average surface temperature anomaly and how much faster each decade is warming than the previous one.",
+    insight: "2024 hit a record +0.720 °C (2025: +0.592 °C). Warming speed more than doubled from +0.133 °C/decade in the 1990s to +0.298 °C/decade in the 2020s.",
+    how: "Filter year < 2026 for full-year comparisons, and group years into Decades (1980s, 1990s, 2000s, 2010s, 2020s).",
+    tableau: "// Average Anomaly\nAVG([temp_change_c])\n\n// Decadal Warming Step (compute along Decade = INT([year]/10)*10)\nAVG([temp_change_c]) - LOOKUP(AVG([temp_change_c]), -1)",
+    dax: "Avg Temp Anomaly C = AVERAGE(fact_global_climate[temp_change_c])\n\n// Requires column: Decade = INT(DimYear[Value] / 10) * 10\nDecade Mean Temp C =\nCALCULATE(\n    AVERAGE(fact_global_climate[temp_change_c]),\n    DimYear[Value] >= 1980,\n    NOT ISBLANK(fact_global_climate[temp_change_c])\n)\n\nWarming Rate Per Decade C =\nVAR CurDec = SELECTEDVALUE(DimYear[Decade])\nVAR PrevMean = CALCULATE([Decade Mean Temp C], REMOVEFILTERS(DimYear), DimYear[Decade] = CurDec - 10)\nRETURN [Decade Mean Temp C] - PrevMean"
+  },
+  {
+    rank: 3, tier: "T1", tierLabel: "Tier 1: Executive KPI", egypt: false, core24: true,
+    title: "Top-N Country Concentration Share (%)",
+    source: "fact_country_emissions + dim_locations", visual: "Pareto Bar Chart / Donut",
+    what: "Calculates each nation's percentage slice of all 208 countries' emissions so viewers see how concentrated global pollution is.",
+    insight: "Just 3 countries (China 15,981 Mt, USA 6,018 Mt, India 4,508 Mt) drive 50.2% of national emissions; Top 5 = 57.7%; Top 10 = 67.4% (2025).",
+    how: "Sort dim_locations[location_name] descending by National GHG, filter year = 2025, and keep Top 10 or Group Others.",
+    tableau: "SUM(IF [location_type] = \"country\" THEN [total_ghg_mt] END)\n/ TOTAL(SUM(IF [location_type] = \"country\" THEN [total_ghg_mt] END))",
+    dax: "Share of National GHG % =\nDIVIDE(\n    [National GHG Mt],\n    CALCULATE([National GHG Mt], ALL(dim_locations[location_code], dim_locations[location_name]))\n)"
+  },
+  {
+    rank: 4, tier: "T1", tierLabel: "Tier 1: Executive KPI", egypt: false, core24: true,
+    title: "Weighted Carbon Intensity of GDP (kg CO2e / USD)",
+    source: "fact_country_economy + dim_locations", visual: "KPI Card + Long-Run Line Chart",
+    what: "Shows how many kilograms of greenhouse gases the economy emits per dollar of Real GDP using true weighted sums (never averaged ratios).",
+    insight: "Global GDP carbon intensity dropped -38.7% from 0.860 kg/USD (1990) to 0.527 kg/USD (2025) — proving global relative decoupling.",
+    how: "Plot by DimYear (1990–2025) on Columns to reveal steady global efficiency gains despite rising output.",
+    tableau: "(SUM(IF [location_type] = \"country\" THEN [total_ghg_mt] END) * 1000000000)\n/ SUM(IF [location_type] = \"country\" THEN [real_gdp_usd] END)",
+    dax: "Weighted Carbon Intensity kg per USD =\nDIVIDE(\n    CALCULATE(SUM(fact_country_economy[total_ghg_mt]), dim_locations[location_type] = \"country\") * 1E9,\n    CALCULATE(SUM(fact_country_economy[real_gdp_usd]), dim_locations[location_type] = \"country\")\n)"
+  },
+  {
+    rank: 5, tier: "T1", tierLabel: "Tier 1: Executive KPI", egypt: false, core24: true,
+    title: "Weighted GHG Emissions per Capita (t CO2e / person)",
+    source: "fact_country_economy + dim_locations", visual: "World Map + Ranked Bar (>1M Pop)",
+    what: "Measures annual emissions per citizen using true population-weighted division (tonnes CO2e per person).",
+    insight: "Global 2025 median is 4.50 t/person (mean 6.86 t). Highest (>1M pop): Qatar 54.8 t, Kuwait 38.5 t, Bahrain 36.6 t — Qatar is 15.6x Egypt's 3.51 t/person.",
+    how: "Filter fact_country_economy[population] > 1000000 in rankings so tiny micro-islands do not dominate Top 10 lists.",
+    tableau: "(SUM(IF [location_type] = \"country\" THEN [total_ghg_mt] END) * 1000000)\n/ SUM(IF [location_type] = \"country\" THEN [population] END)",
+    dax: "Weighted GHG per Person t =\nDIVIDE(\n    CALCULATE(SUM(fact_country_economy[total_ghg_mt]), dim_locations[location_type] = \"country\") * 1E6,\n    CALCULATE(SUM(fact_country_economy[population]), dim_locations[location_type] = \"country\")\n)"
+  },
+  {
+    rank: 6, tier: "T1", tierLabel: "Tier 1: Executive KPI", egypt: false, core24: true,
+    title: "Absolute Decoupling Status (2005–2025)",
+    source: "fact_country_economy + fact_country_emissions", visual: "4-Quadrant Scatter Plot",
+    what: "Flags countries that grew Real GDP (>0%) while simultaneously shrinking total GHG emissions (<0%) over 20 years.",
+    insight: "Only 44 of 175 tracked countries (25.1%) achieved absolute decoupling, led by Denmark (-47.3% GHG, +32.6% GDP), UK (-45.5%), and Luxembourg (-45.4%).",
+    how: "Put GDP Growth % on X-axis, GHG Change % on Y-axis, dim_locations[location_name] on Detail, and Status on Color with 0% lines.",
+    tableau: "// Step 1: [GDP Growth 05-25 %] (from fact_country_economy)\n({FIXED [dim_locations].[location_code] : SUM(IF [fact_country_economy].[year]=2025 THEN [real_gdp_usd] END)} / {FIXED [dim_locations].[location_code] : SUM(IF [fact_country_economy].[year]=2005 THEN [real_gdp_usd] END)}) - 1\n\n// Step 2: [GHG Change 05-25 %] (from fact_country_emissions)\n({FIXED [dim_locations].[location_code] : SUM(IF [fact_country_emissions].[year]=2025 THEN [total_ghg_mt (fact_country_emissions)] END)} / {FIXED [dim_locations].[location_code] : SUM(IF [fact_country_emissions].[year]=2005 THEN [total_ghg_mt (fact_country_emissions)] END)}) - 1\n\n// Step 3: Quadrant Label\nIF [GDP Growth 05-25 %] > 0 AND [GHG Change 05-25 %] < 0 THEN \"Absolute Decoupler\" ELSE \"Coupled / Relative\" END",
+    dax: "GDP Growth 05-25 % =\nVAR g25 = CALCULATE(SUM(fact_country_economy[real_gdp_usd]), REMOVEFILTERS(DimYear), DimYear[Value] = 2025)\nVAR g05 = CALCULATE(SUM(fact_country_economy[real_gdp_usd]), REMOVEFILTERS(DimYear), DimYear[Value] = 2005)\nRETURN DIVIDE(g25 - g05, g05)\n\nGHG Change 05-25 % =\nVAR e25 = CALCULATE(SUM(fact_country_emissions[total_ghg_mt]), REMOVEFILTERS(DimYear), DimYear[Value] = 2025)\nVAR e05 = CALCULATE(SUM(fact_country_emissions[total_ghg_mt]), REMOVEFILTERS(DimYear), DimYear[Value] = 2005)\nRETURN DIVIDE(e25 - e05, e05)\n\nAbsolute Decoupler Flag =\nIF(NOT ISBLANK([GDP Growth 05-25 %]) && NOT ISBLANK([GHG Change 05-25 %]) && [GDP Growth 05-25 %] > 0 && [GHG Change 05-25 %] < 0, 1, 0)"
+  },
+  {
+    rank: 7, tier: "T1", tierLabel: "Tier 1: Executive KPI", egypt: false, core24: true,
+    title: "Grid Carbon Intensity & Clean-Tier Gap (gCO2/kWh)",
+    source: "fact_country_energy + dim_locations", visual: "Grouped Bar by clean_energy_tier + KPI",
+    what: "Compares how clean or dirty countries' electricity grids are (grams of CO2 per kWh) across Low, Moderate, and Clean Leader tiers.",
+    insight: "Global grid intensity dropped -8.4% (527.3 -> 483.2 g/kWh, 2000–2023). In 2023, 75 Clean Leaders (>50%) average 168.7 g/kWh vs. 667.4 g/kWh for Low Clean (<20%) — 4.0x cleaner.",
+    how: "Filter DimYear = 2023 (or 2000–2023 trend), put clean_energy_tier on Columns and Grid Intensity on Values.",
+    tableau: "AVG(IF [year] >= 2000 AND [year] <= 2023 THEN [grid_carbon_intensity_g_kwh] END)",
+    dax: "Avg Grid Carbon Intensity g/kWh =\nCALCULATE(\n    AVERAGE(fact_country_energy[grid_carbon_intensity_g_kwh]),\n    DimYear[Value] >= 2000,\n    DimYear[Value] <= 2023\n)"
+  },
+  {
+    rank: 8, tier: "T1", tierLabel: "Tier 1: Executive KPI", egypt: true, core24: true,
+    title: "Egypt (EGY) Headline Scorecard: Rank, Share & Growth",
+    source: "fact_country_emissions + dim_locations", visual: "Egypt Spotlight KPI Banner + Rank Callout",
+    what: "Isolates Egypt's national greenhouse gas emissions trajectory so your audience sees Egypt's global, African, and MENA standing immediately.",
+    insight: "Egypt emitted 390.89 Mt in 2025 (0.74% of national sum): #21 globally, #2 in Africa (behind South Africa 518.7 Mt), #5 in MENA. Grew +561.9% since 1970 (+2.24% YoY).",
+    how: "Create an Egypt-locked KPI card on Page 4 (or highlight EGY in color across global charts).",
+    tableau: "SUM(IF [location_code] = \"EGY\" THEN [total_ghg_mt] END)",
+    dax: "Egypt GHG Mt =\nCALCULATE(\n    SUM(fact_country_emissions[total_ghg_mt]),\n    dim_locations[location_code] = \"EGY\"\n)"
+  },
+  {
+    rank: 9, tier: "T2", tierLabel: "Tier 2: Core Breakdown", egypt: false, core24: true,
+    title: "Global Sector Contribution Share (%)",
+    source: "fact_country_emissions + dim_locations", visual: "Horizontal Bar / 100% Stacked Bar",
+    what: "Breaks down which economic sectors (Power, Transport, Agriculture, Industry, etc.) produce the largest share of global GHG.",
+    insight: "In 2025: Power Generation #1 (30.0%, 15,812 Mt), Transport (14.1%, 7,422 Mt), Agriculture (12.0%, 6,323 Mt), Industry Combustion (11.9%), Fuel Production (11.6%), Ind. Processes (10.1%).",
+    how: "Use Measure Names / Measure Values (Tableau) or individual sector DAX measures filtered to DimYear = 2025.",
+    tableau: "// Example for Power Generation (repeat for transport, agriculture, industry_combustion, etc.)\nSUM(IF [location_type] = \"country\" THEN [power_generation] END)\n/ SUM(IF [location_type] = \"country\" THEN [total_ghg_mt] END)",
+    dax: "Power Sector Share % =\nDIVIDE(\n    CALCULATE(SUM(fact_country_emissions[power_generation]), dim_locations[location_type] = \"country\"),\n    [National GHG Mt]\n)"
+  },
+  {
+    rank: 10, tier: "T2", tierLabel: "Tier 2: Core Breakdown", egypt: true, core24: true,
+    title: "Egypt Sector Mix & 20-Year Sector Growth (2005–2025)",
+    source: "fact_country_emissions + dim_locations", visual: "Ranked Bar + % Growth Callout",
+    what: "Reveals which sectors drive Egypt's emissions today and which grew fastest over the last two decades.",
+    insight: "Egypt 2025 Top 3: Power 22.6% (88.4 Mt, +69.8%), Transport 19.1% (74.6 Mt, +134.0% — fastest!), Ind. Processes 16.8% (65.8 Mt, +80.5% — 1.7x global average!). Agriculture fell -27.4%.",
+    how: "Show 2025 Mt sorted descending with the 2005->2025 % change displayed as the bar label.",
+    tableau: "// 2025 Share (repeat per sector; example: transport)\nSUM(IF [location_code]=\"EGY\" AND [year]=2025 THEN [transport] END)\n/ SUM(IF [location_code]=\"EGY\" AND [year]=2025 THEN [total_ghg_mt] END)\n\n// 2005->2025 Sector Growth %\n(SUM(IF [location_code]=\"EGY\" AND [year]=2025 THEN [transport] END) / SUM(IF [location_code]=\"EGY\" AND [year]=2005 THEN [transport] END)) - 1",
+    dax: "Egypt Transport Growth 05-25 % =\nVAR t25 = CALCULATE(SUM(fact_country_emissions[transport]), dim_locations[location_code]=\"EGY\", DimYear[Value]=2025)\nVAR t05 = CALCULATE(SUM(fact_country_emissions[transport]), dim_locations[location_code]=\"EGY\", DimYear[Value]=2005)\nRETURN DIVIDE(t25 - t05, t05)"
+  },
+  {
+    rank: 11, tier: "T2", tierLabel: "Tier 2: Core Breakdown", egypt: true, core24: false,
+    title: "Egypt Relative Decoupling Elasticity (2005–2025)",
+    source: "fact_country_emissions + fact_country_economy", visual: "Dual-Axis GDP vs. GHG Line + KPI Card",
+    what: "Divides GHG growth % by Real GDP growth %: below 1.0 proves economic growth outpaced emissions (relative decoupling).",
+    insight: "Egypt's elasticity = 0.34: GDP surged +135.5% ($213.8B -> $503.4B) while GHG rose +45.7%. GDP carbon intensity fell -38.1% (0.309 -> 0.191 kg/USD) and per-capita stayed flat (3.49 -> 3.51 t) despite +37.3M people.",
+    how: "Display 0.34 in a KPI card alongside the indexed GDP vs. GHG line chart filtered to location_code = 'EGY'.",
+    tableau: "((SUM(IF [dim_locations].[location_code]=\"EGY\" AND [fact_country_emissions].[year]=2025 THEN [total_ghg_mt (fact_country_emissions)] END) / SUM(IF [dim_locations].[location_code]=\"EGY\" AND [fact_country_emissions].[year]=2005 THEN [total_ghg_mt (fact_country_emissions)] END)) - 1)\n/\n((SUM(IF [dim_locations].[location_code]=\"EGY\" AND [fact_country_economy].[year]=2025 THEN [real_gdp_usd] END) / SUM(IF [dim_locations].[location_code]=\"EGY\" AND [fact_country_economy].[year]=2005 THEN [real_gdp_usd] END)) - 1)",
+    dax: "Egypt Decoupling Elasticity 05-25 =\nDIVIDE(\n    CALCULATE([GHG Change 05-25 %], dim_locations[location_code] = \"EGY\"),\n    CALCULATE([GDP Growth 05-25 %], dim_locations[location_code] = \"EGY\")\n)"
+  },
+  {
+    rank: 12, tier: "T2", tierLabel: "Tier 2: Core Breakdown", egypt: true, core24: true,
+    title: "Egypt Electricity Paradox: 0% Coal, 88.3% Fossil Lock-In",
+    source: "fact_country_energy + dim_locations", visual: "100% Stacked Area + Carbon Intensity Line",
+    what: "Explains why Egypt still has a high-carbon power grid even though it burns zero coal for electricity.",
+    insight: "Power output tripled +202.7% (73.3 -> 221.9 TWh, 2000–2023). With 0% coal, fossil share still rose 80.6% -> 88.3% (80.8% gas + 7.5% oil) as hydro shrank 19.3% -> 6.8%, leaving grid CI at 571.3 g/kWh (+18.2% above world).",
+    how: "Plot gas_elec_pct, oil_elec_pct, hydro_elec_pct, solar_elec_pct, wind_elec_pct across 2000–2023 for EGY.",
+    tableau: "AVG(IF [location_code]=\"EGY\" AND [year]>=2000 AND [year]<=2023 THEN [gas_elec_pct] END)\n\nAVG(IF [location_code]=\"EGY\" AND [year]>=2000 AND [year]<=2023 THEN [fossil_elec_pct] END)",
+    dax: "Egypt Gas Power % =\nCALCULATE(AVERAGE(fact_country_energy[gas_elec_pct]), dim_locations[location_code]=\"EGY\", DimYear[Value]>=2000, DimYear[Value]<=2023)\n\nEgypt Fossil Power % =\nCALCULATE(AVERAGE(fact_country_energy[fossil_elec_pct]), dim_locations[location_code]=\"EGY\", DimYear[Value]>=2000, DimYear[Value]<=2023)"
+  },
+  {
+    rank: 13, tier: "T2", tierLabel: "Tier 2: Core Breakdown", egypt: false, core24: true,
+    title: "Cumulative Responsibility vs. 2025 Rank Shift (1970–2025)",
+    source: "fact_country_emissions + dim_locations", visual: "Slopegraph / Bump Chart + Table",
+    what: "Compares total 55-year historical emissions rank against 2025 annual rank to spotlight rising vs. declining emitters.",
+    insight: "China (391.6 Gt, #1->#1) and USA (354.6 Gt, #2->#2) lead cumulatively; India rose #4->#3, Japan fell #5->#8, and Egypt (11.75 Gt) climbed 7 spots (#28 -> #21).",
+    how: "Show Top 15 countries side-by-side with Cumulative Rank, 2025 Rank, and Rank Change arrow.",
+    tableau: "RANK({FIXED [location_code] : SUM(IF [location_type]=\"country\" THEN [total_ghg_mt] END)})\n- RANK({FIXED [location_code] : SUM(IF [location_type]=\"country\" AND [year]=2025 THEN [total_ghg_mt] END)})",
+    dax: "Cumulative GHG Mt = CALCULATE([National GHG Mt], ALL(DimYear[Value]))\n\nRank Shift Historical vs 2025 =\nVAR CumRank = RANKX(FILTER(ALL(dim_locations[location_name]), NOT ISBLANK([Cumulative GHG Mt])), [Cumulative GHG Mt], , DESC)\nVAR Rank25  = RANKX(FILTER(ALL(dim_locations[location_name]), NOT ISBLANK(CALCULATE([National GHG Mt], DimYear[Value]=2025))), CALCULATE([National GHG Mt], DimYear[Value]=2025), , DESC)\nRETURN CumRank - Rank25"
+  },
+  {
+    rank: 14, tier: "T2", tierLabel: "Tier 2: Core Breakdown", egypt: false, core24: true,
+    title: "Greenhouse Gas Species Mix (CO2 vs. CH4, N2O, F-Gases)",
+    source: "fact_country_emissions + dim_locations", visual: "Donut Chart / Stacked Bar (2025)",
+    what: "Splits total GHG into Carbon Dioxide vs. faster-warming non-CO2 gases (Methane, Nitrous Oxide, Fluorinated gases).",
+    insight: "Global 2025 mix: CO2 73.2% (38,628.8 Mt), CH4 18.1% (9,531.2 Mt), N2O 5.4% (2,830.2 Mt), and F-Gases 3.4% (1,775.9 Mt) — 26.8% is non-CO2.",
+    how: "Place the 4 gas shares in a 100% bar or donut chart; connect Country filter so clicking Egypt updates the mix.",
+    tableau: "SUM(IF [location_type]=\"country\" THEN [co2_mt] END) / SUM(IF [location_type]=\"country\" THEN [total_ghg_mt] END)\n// Repeat for [methane_ch4_mt], [nitrous_n2o_mt], [f_gases_mt]",
+    dax: "CO2 Share % = DIVIDE(CALCULATE(SUM(fact_country_emissions[co2_mt]), dim_locations[location_type]=\"country\"), [National GHG Mt])\nCH4 Share % = DIVIDE(CALCULATE(SUM(fact_country_emissions[methane_ch4_mt]), dim_locations[location_type]=\"country\"), [National GHG Mt])"
+  },
+  {
+    rank: 15, tier: "T2", tierLabel: "Tier 2: Core Breakdown", egypt: false, core24: true,
+    title: "Atmospheric CO2 Surge & CO2–Temperature Correlation",
+    source: "fact_global_climate", visual: "Dual-Axis Line + Scatter Plot",
+    what: "Tracks global CO2 (ppm), CH4 (ppb), and N2O (ppb) concentration build-up and proves its statistical link to surface warming.",
+    insight: "CO2 jumped +26.4% (336.85 -> 425.62 ppm, 1979–2025), CH4 rose 1,636.6 -> 1,935.9 ppb (1983–2025), and CO2 correlates with temperature at r = +0.939.",
+    how: "Plot record_date on Columns with co2_trend_ppm and temp_change_c on dual synchronized axes (year < 2026).",
+    tableau: "CORR([co2_trend_ppm], [temp_change_c])",
+    dax: "CO2 vs Temp Pearson r =\nVAR Tbl = SUMMARIZE(FILTER(fact_global_climate, fact_global_climate[year] < 2026 && NOT ISBLANK(fact_global_climate[co2_trend_ppm]) && NOT ISBLANK(fact_global_climate[temp_change_c])), fact_global_climate[year], \"X\", AVERAGE(fact_global_climate[co2_trend_ppm]), \"Y\", AVERAGE(fact_global_climate[temp_change_c]))\nVAR MeanX = AVERAGEX(Tbl, [X])\nVAR MeanY = AVERAGEX(Tbl, [Y])\nRETURN DIVIDE(SUMX(Tbl, ([X] - MeanX) * ([Y] - MeanY)), SQRT(SUMX(Tbl, POWER([X] - MeanX, 2)) * SUMX(Tbl, POWER([Y] - MeanY, 2))))"
+  },
+  {
+    rank: 16, tier: "T2", tierLabel: "Tier 2: Core Breakdown", egypt: false, core24: true,
+    title: "Global Power Transition Gap (Solar+Wind vs. Coal)",
+    source: "fact_country_energy + dim_locations", visual: "Multi-Line Area Chart (2000–2023)",
+    what: "Shows why surging solar & wind haven't yet eliminated coal globally: nuclear declined while gas expanded.",
+    insight: "World Solar+Wind grew 64x (0.21% -> 13.43%, 2000–2023), pushing renewables to 30.3%, yet Coal barely budged (38.0% -> 35.0%) as Nuclear dropped 16.6% -> 9.1%.",
+    how: "Filter location_code = 'WLD' and DimYear 2000–2023; plot coal_elec_pct, gas_elec_pct, nuclear_elec_pct, and Solar+Wind together.",
+    tableau: "AVG(IF [location_code] = \"WLD\" AND [year] >= 2000 AND [year] <= 2023 THEN [solar_elec_pct] + [wind_elec_pct] END)",
+    dax: "World Solar plus Wind % =\nCALCULATE(\n    AVERAGE(fact_country_energy[solar_elec_pct]) + AVERAGE(fact_country_energy[wind_elec_pct]),\n    dim_locations[location_code] = \"WLD\",\n    DimYear[Value] >= 2000,\n    DimYear[Value] <= 2023\n)"
+  },
+  {
+    rank: 17, tier: "T2", tierLabel: "Tier 2: Core Breakdown", egypt: false, core24: true,
+    title: "Unassigned International Bunkers Gap (AIR + SEA)",
+    source: "fact_global_benchmarks", visual: "Bridge / Waterfall + Stacked Area",
+    what: "Explains the gap between the 208-country total (52,762 Mt) and official GLOBAL TOTAL (54,149 Mt): planes & ships between borders.",
+    insight: "International Aviation (AIR) + Shipping (SEA) added 1,387.4 Mt in 2025. Since 1970, Aviation soared +267.3% (172.5 -> 633.4 Mt) and Shipping doubled +100.6% (375.9 -> 753.9 Mt).",
+    how: "Filter fact_global_benchmarks to record_type = 'total' and location_code IN ('AIR', 'SEA', 'GLOBAL TOTAL').",
+    tableau: "SUM(IF [record_type] = \"total\" AND ([location_code] = \"AIR\" OR [location_code] = \"SEA\") THEN [emissions_mt] END)",
+    dax: "Intl Aviation and Shipping Mt =\nCALCULATE(\n    SUM(fact_global_benchmarks[emissions_mt]),\n    fact_global_benchmarks[record_type] = \"total\",\n    fact_global_benchmarks[location_code] IN {\"AIR\", \"SEA\"}\n)"
+  },
+  {
+    rank: 18, tier: "T3", tierLabel: "Tier 3: Diagnostic", egypt: true, core24: false,
+    title: "Egypt Post-2017 Grid Turning Point & Solar/Wind Inflection",
+    source: "fact_country_energy + dim_locations", visual: "Dual-Axis Line (2015–2023)",
+    what: "Zooms into Egypt's recent energy pivot showing grid carbon intensity starting to bend downward after 2017.",
+    insight: "Egypt's grid CI peaked in 2017 (594.7 g/kWh) and declined to 571.3 g/kWh in 2023 as oil fell 20.0% -> 7.5% and Solar+Wind jumped 4.6x (1.06% -> 4.92%; solar alone 100x from 0.02% -> 2.22%).",
+    how: "Filter location_code = 'EGY', year 2010–2023, and overlay grid_carbon_intensity_g_kwh with Solar+Wind %.",
+    tableau: "AVG(IF [location_code] = \"EGY\" AND [year] >= 2015 AND [year] <= 2023 THEN [solar_elec_pct] + [wind_elec_pct] END)",
+    dax: "Egypt Solar and Wind % =\nCALCULATE(\n    AVERAGE(fact_country_energy[solar_elec_pct]) + AVERAGE(fact_country_energy[wind_elec_pct]),\n    dim_locations[location_code] = \"EGY\",\n    DimYear[Value] >= 2015,\n    DimYear[Value] <= 2023\n)"
+  },
+  {
+    rank: 19, tier: "T3", tierLabel: "Tier 3: Diagnostic", egypt: true, core24: false,
+    title: "Egypt F-Gas Surge (+229%) vs. Methane Drop (-11.4%)",
+    source: "fact_country_emissions + dim_locations", visual: "Diverging Gas Growth Bar (2005–2025)",
+    what: "Exposes the sharp divergence inside Egypt's non-CO2 gases: cooling/refrigeration gases soaring while agricultural methane falls.",
+    insight: "Egypt's F-gases exploded +229.0% (5.87 -> 19.31 Mt, now 4.9% of Egypt's GHG vs. 3.4% globally), while Methane (CH4) dropped -11.4% (64.46 -> 57.09 Mt).",
+    how: "Plot 2005->2025 % change across CO2, CH4, N2O, and F-Gases for EGY to highlight outlier F-gas growth.",
+    tableau: "(SUM(IF [location_code]=\"EGY\" AND [year]=2025 THEN [f_gases_mt] END)\n/ SUM(IF [location_code]=\"EGY\" AND [year]=2005 THEN [f_gases_mt] END)) - 1",
+    dax: "Egypt F-Gas Growth 05-25 % =\nVAR f25 = CALCULATE(SUM(fact_country_emissions[f_gases_mt]), dim_locations[location_code]=\"EGY\", DimYear[Value]=2025)\nVAR f05 = CALCULATE(SUM(fact_country_emissions[f_gases_mt]), dim_locations[location_code]=\"EGY\", DimYear[Value]=2005)\nRETURN DIVIDE(f25 - f05, f05)"
+  },
+  {
+    rank: 20, tier: "T3", tierLabel: "Tier 3: Diagnostic", egypt: true, core24: false,
+    title: "Egypt vs. Africa & MENA Regional Peer Delta (2025)",
+    source: "fact_country_emissions + dim_locations", visual: "Diverging Lollipop / Bullet Chart",
+    what: "Benchmarks every African and Middle Eastern peer directly above or below Egypt's 390.9 Mt baseline.",
+    insight: "Egypt (390.9 Mt for 118.4M people) emits -24.6% less than South Africa (518.7 Mt), +6.2% more than Nigeria (368.0 Mt), and under half of Saudi Arabia (845.0 Mt) or Iran (1,119.3 Mt).",
+    how: "Filter to major Africa/MENA ISO codes and year = 2025; color positive deltas (larger) coral and negative teal.",
+    tableau: "SUM(IF [location_type]=\"country\" THEN [total_ghg_mt] END)\n- {FIXED [year] : SUM(IF [location_code]=\"EGY\" THEN [total_ghg_mt] END)}",
+    dax: "Delta vs Egypt Mt =\n[National GHG Mt] - CALCULATE(\n    SUM(fact_country_emissions[total_ghg_mt]),\n    REMOVEFILTERS(dim_locations),\n    dim_locations[location_code] = \"EGY\"\n)"
+  },
+  {
+    rank: 21, tier: "T3", tierLabel: "Tier 3: Diagnostic", egypt: false, core24: true,
+    title: "Land-Use (LULUCF) Net Sinks vs. Net Emitters (2015–2024)",
+    source: "fact_country_economy + dim_locations", visual: "Diverging World Map / Tornado Bar",
+    what: "Identifies countries whose forests absorb carbon (negative Tg C/yr) vs. countries emitting carbon via deforestation (positive Tg C/yr).",
+    insight: "Out of 197 nations, 52 are Net Sinks (China -61.4, Poland -8.8 Tg C/yr) vs. 132 Net Emitters (Brazil +379.4, Indonesia +229.5, DR Congo +178.9 Tg C/yr). Egypt is near-neutral (+0.65 Tg C/yr).",
+    how: "Average land_use_co2_tgc over 2015–2024 with a diverging Emerald-to-Red color scale centered at 0.",
+    tableau: "AVG(IF [location_type]=\"country\" AND [year]>=2015 AND [year]<=2024 THEN [land_use_co2_tgc] END)",
+    dax: "Avg Land Use Flux TgC =\nCALCULATE(\n    AVERAGE(fact_country_economy[land_use_co2_tgc]),\n    dim_locations[location_type] = \"country\",\n    DimYear[Value] >= 2015,\n    DimYear[Value] <= 2024\n)"
+  },
+  {
+    rank: 22, tier: "T3", tierLabel: "Tier 3: Diagnostic", egypt: false, core24: true,
+    title: "Base-100 Indexed Country Trajectory (2005 = 100)",
+    source: "fact_country_economy + dim_locations", visual: "3-Line Normalized Country Comparison",
+    what: "Rebases GDP ($), GHG (Mt), and Per-Capita GHG to 100 in 2005 so all three metrics plot cleanly on a single Y-axis for any country.",
+    insight: "Makes decoupling instantly visible: by 2025, Egypt hits GDP Index = 235.5 (+135.5%), GHG Index = 145.7 (+45.7%), and Per-Capita Index = 100.4 (virtually flat).",
+    how: "Filter DimYear >= 2005 and add a single Country slicer (e.g., EGY, USA, CHN, DEU).",
+    tableau: "// Example for Real GDP Index (repeat for total_ghg_mt & ghg_per_person_t)\nSUM([real_gdp_usd])\n/ {FIXED [location_code] : SUM(IF [year] = 2005 THEN [real_gdp_usd] END)} * 100",
+    dax: "GDP Index 2005=100 =\nDIVIDE(\n    SUM(fact_country_economy[real_gdp_usd]),\n    CALCULATE(SUM(fact_country_economy[real_gdp_usd]), REMOVEFILTERS(DimYear), DimYear[Value] = 2005)\n) * 100"
+  },
+  {
+    rank: 23, tier: "T3", tierLabel: "Tier 3: Diagnostic", egypt: false, core24: false,
+    title: "Long-Run 55-Year Emissions CAGR (1970–2025)",
+    source: "fact_country_emissions + dim_locations", visual: "Ranked Bar / Heatmap",
+    what: "Calculates the compound annual growth rate (CAGR) over 55 years so multi-decade speed is comparable across countries.",
+    insight: "Global emissions compounded at +1.56%/yr from 1970 to 2025, while Egypt compounded more than 2x faster at +3.50%/yr (59.05 -> 390.89 Mt).",
+    how: "Format result as Percentage (0.00%) and filter out countries with zero/missing 1970 baseline.",
+    tableau: "({FIXED [location_code] : SUM(IF [year] = 2025 THEN [total_ghg_mt] END)}\n/ {FIXED [location_code] : SUM(IF [year] = 1970 THEN [total_ghg_mt] END)}) ^ (1 / 55) - 1",
+    dax: "GHG CAGR 1970-2025 =\nVAR v25 = CALCULATE(SUM(fact_country_emissions[total_ghg_mt]), REMOVEFILTERS(DimYear), DimYear[Value] = 2025)\nVAR v70 = CALCULATE(SUM(fact_country_emissions[total_ghg_mt]), REMOVEFILTERS(DimYear), DimYear[Value] = 1970)\nRETURN IF(v70 > 0, POWER(DIVIDE(v25, v70), 1 / 55) - 1)"
+  },
+  {
+    rank: 24, tier: "T3", tierLabel: "Tier 3: Diagnostic", egypt: false, core24: true,
+    title: "EU27 Policy Benchmark Reduction (1970–2025)",
+    source: "fact_global_benchmarks", visual: "Policy Contrast Line (EU27 vs. World)",
+    what: "Tracks the European Union (EU27) bloc total vs. GLOBAL TOTAL to show multi-decade regulatory and carbon-pricing impact.",
+    insight: "EU27 cut emissions -31.7% (4,577.0 -> 3,127.2 Mt, 1970–2025) over the same period global totals climbed +133.9%.",
+    how: "Filter fact_global_benchmarks to record_type = 'total' and location_code IN ('EU27', 'GLOBAL TOTAL').",
+    tableau: "SUM(IF [location_code] = \"EU27\" AND [record_type] = \"total\" THEN [emissions_mt] END)",
+    dax: "EU27 Change vs 1970 % =\nVAR cur = CALCULATE(SUM(fact_global_benchmarks[emissions_mt]), fact_global_benchmarks[location_code]=\"EU27\", fact_global_benchmarks[record_type]=\"total\")\nVAR b70 = CALCULATE(SUM(fact_global_benchmarks[emissions_mt]), REMOVEFILTERS(DimYear), fact_global_benchmarks[location_code]=\"EU27\", fact_global_benchmarks[record_type]=\"total\", DimYear[Value]=1970)\nRETURN DIVIDE(cur - b70, b70)"
+  },
+  {
+    rank: 25, tier: "T3", tierLabel: "Tier 3: Diagnostic", egypt: false, core24: true,
+    title: "High-Coal Lock-In Penalty (Coal Tier vs. Grid CI)",
+    source: "fact_country_energy", visual: "Box Plot / Tier Bar (year = 2023)",
+    what: "Compares grid carbon intensity across Low (<5%), Moderate (5–30%), and High (>30%) coal dependency groups.",
+    insight: "The 30 High-Coal (>30%) nations average 583.5 gCO2/kWh in 2023 vs. 416.1 gCO2/kWh for 149 Low-Coal (<5%) nations — coal exit is the quickest grid cleaner.",
+    how: "Place fact_country_energy[coal_tier] on Columns, Grid Carbon Intensity on Rows, and filter DimYear = 2023.",
+    tableau: "AVG(IF [year] = 2023 THEN [grid_carbon_intensity_g_kwh] END)\n// Group by [coal_tier]",
+    dax: "Grid Intensity 2023 g/kWh =\nCALCULATE(AVERAGE(fact_country_energy[grid_carbon_intensity_g_kwh]), DimYear[Value] = 2023)"
+  },
+  {
+    rank: 26, tier: "T4", tierLabel: "Tier 4: Deep Dive", egypt: false, core24: true,
+    title: "Montreal Protocol CFC-12 Peak-to-2025 Decline (%)",
+    source: "fact_global_climate", visual: "Annotated Historical Treaty Line",
+    what: "Proves international climate policy can physically reverse an atmospheric greenhouse gas across the entire planet.",
+    insight: "Ozone-depleting warming gas CFC-12 peaked in 2002 at 543.2 ppt and fell -12.2% to 476.9 ppt by 2025 following the Montreal Protocol.",
+    how: "Plot cfc12_ppt across 1979–2025 with a vertical reference line at 2002 (Peak).",
+    tableau: "(AVG(IF [year]=2025 THEN [cfc12_ppt] END) / {FIXED : MAX({INCLUDE [year] : AVG([cfc12_ppt])})}) - 1",
+    dax: "CFC12 Drop vs Peak % =\nVAR PeakVal = MAXX(ALL(DimYear[Value]), CALCULATE(AVERAGE(fact_global_climate[cfc12_ppt])))\nVAR Cur25 = CALCULATE(AVERAGE(fact_global_climate[cfc12_ppt]), DimYear[Value] = 2025)\nRETURN DIVIDE(Cur25 - PeakVal, PeakVal)"
+  },
+  {
+    rank: 27, tier: "T4", tierLabel: "Tier 4: Deep Dive", egypt: false, core24: true,
+    title: "Planetary Seasonal Breathing Cycle (CO2 by Month)",
+    source: "fact_global_climate", visual: "12-Month Seasonal Cycle Line",
+    what: "Subtracts the long-term CO2 trend from raw monthly CO2 to reveal Earth's annual Northern Hemisphere vegetation inhale/exhale cycle.",
+    insight: "Global CO2 predictably peaks in April (+1.75 ppm above trend) and troughs in September (-2.64 ppm) as boreal forests absorb CO2 each summer.",
+    how: "Put month (1–12) on Columns and Seasonal CO2 Deviation on Rows with a 0 ppm horizontal line.",
+    tableau: "AVG([co2_ppm] - [co2_trend_ppm])",
+    dax: "Seasonal CO2 Deviation ppm =\nAVERAGEX(fact_global_climate, fact_global_climate[co2_ppm] - fact_global_climate[co2_trend_ppm])"
+  },
+  {
+    rank: 28, tier: "T4", tierLabel: "Tier 4: Deep Dive", egypt: false, core24: false,
+    title: "Electricity Self-Sufficiency Balance (TWh Surplus/Deficit)",
+    source: "fact_country_energy", visual: "Diverging Bar Chart (2000–2023)",
+    what: "Subtracts domestic electricity demand from domestic electricity generation to spotlight net power exporters vs. importers.",
+    insight: "Egypt shifted into a slight net power surplus of +1.39 TWh in 2023 (221.92 TWh generated vs. 220.53 TWh domestic demand).",
+    how: "Filter DimYear = 2023 and sort top net exporters (+) vs. top net importers (-).",
+    tableau: "SUM([electricity_generated_twh] - [electricity_demand_twh])",
+    dax: "Net Power Balance TWh =\nSUMX(fact_country_energy, fact_country_energy[electricity_generated_twh] - fact_country_energy[electricity_demand_twh])"
+  },
+  {
+    rank: 29, tier: "T4", tierLabel: "Tier 4: Deep Dive", egypt: false, core24: true,
+    title: "Per-Capita Electrification Growth (kWh/person, 2000–2023)",
+    source: "fact_country_energy + dim_locations", visual: "Growth Bar / Scatter vs. Grid CI",
+    what: "Measures rising citizen electricity access & living-standard demand per person from 2000 to 2023.",
+    insight: "Egypt's electricity use per person nearly doubled +93.1% (1,003 -> 1,938 kWh/person), showing why clean renewables must scale rapidly just to match demand growth.",
+    how: "Compare against Grid Carbon Intensity change so viewers distinguish access-driven growth from efficiency losses.",
+    tableau: "({FIXED [location_code] : AVG(IF [year] = 2023 THEN [electricity_per_person_kwh] END)}\n/ {FIXED [location_code] : AVG(IF [year] = 2000 THEN [electricity_per_person_kwh] END)}) - 1",
+    dax: "Elec per Person Growth 00-23 % =\nVAR e23 = CALCULATE(AVERAGE(fact_country_energy[electricity_per_person_kwh]), REMOVEFILTERS(DimYear), DimYear[Value] = 2023)\nVAR e00 = CALCULATE(AVERAGE(fact_country_energy[electricity_per_person_kwh]), REMOVEFILTERS(DimYear), DimYear[Value] = 2000)\nRETURN DIVIDE(e23 - e00, e00)"
+  },
+  {
+    rank: 30, tier: "T4", tierLabel: "Tier 4: Deep Dive", egypt: false, core24: true,
+    title: "Kaya Identity Decomposition (Pop x GDP/Capita x Intensity)",
+    source: "fact_country_economy + fact_country_emissions", visual: "Executive Waterfall Chart (2005–2025)",
+    what: "Decomposes exact emissions change into 3 drivers: Population growth, Wealth (GDP/person), and Carbon Efficiency (GHG/GDP).",
+    insight: "For Egypt (2005–2025): Population (+46.0%, x1.460) and GDP/capita (+61.4%, x1.614) pushed emissions up, while efficiency (-38.1%, x0.619) offset over half of that pressure (1.460 x 1.614 x 0.619 = 1.457, matching +45.7% GHG).",
+    how: "Display the 3 driver % bars side-by-side (or waterfall) with a single Country slicer on Page 2/4.",
+    tableau: "// Population Factor (05->25, from fact_country_economy)\n{FIXED [dim_locations].[location_code]: SUM(IF [fact_country_economy].[year]=2025 THEN [population] END)} / {FIXED [dim_locations].[location_code]: SUM(IF [fact_country_economy].[year]=2005 THEN [population] END)}\n\n// Wealth (GDP/Person) Factor (05->25, from fact_country_economy)\n(({FIXED [dim_locations].[location_code]: SUM(IF [fact_country_economy].[year]=2025 THEN [real_gdp_usd] END)} / {FIXED [dim_locations].[location_code]: SUM(IF [fact_country_economy].[year]=2025 THEN [population] END)}) / ({FIXED [dim_locations].[location_code]: SUM(IF [fact_country_economy].[year]=2005 THEN [real_gdp_usd] END)} / {FIXED [dim_locations].[location_code]: SUM(IF [fact_country_economy].[year]=2005 THEN [population] END)}))",
+    dax: "Kaya Pop Change % 05-25 =\nVAR p25 = CALCULATE(SUM(fact_country_economy[population]), REMOVEFILTERS(DimYear), DimYear[Value]=2025)\nVAR p05 = CALCULATE(SUM(fact_country_economy[population]), REMOVEFILTERS(DimYear), DimYear[Value]=2005)\nRETURN DIVIDE(p25 - p05, p05)\n\nKaya GDP per Capita Change % 05-25 =\nVAR w25 = DIVIDE(CALCULATE(SUM(fact_country_economy[real_gdp_usd]), REMOVEFILTERS(DimYear), DimYear[Value]=2025), CALCULATE(SUM(fact_country_economy[population]), REMOVEFILTERS(DimYear), DimYear[Value]=2025))\nVAR w05 = DIVIDE(CALCULATE(SUM(fact_country_economy[real_gdp_usd]), REMOVEFILTERS(DimYear), DimYear[Value]=2005), CALCULATE(SUM(fact_country_economy[population]), REMOVEFILTERS(DimYear), DimYear[Value]=2005))\nRETURN DIVIDE(w25 - w05, w05)\n\nKaya Intensity Change % 05-25 =\nDIVIDE(1 + [GHG Change 05-25 %], (1 + [Kaya Pop Change % 05-25]) * (1 + [Kaya GDP per Capita Change % 05-25])) - 1"
+  }
+];
+
+let activeFilter = "all";
+let formulaMode = "both";
+let searchQuery = "";
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function tierBadgeClass(tier) {
+  if (tier === "T1") return "pill-t1";
+  if (tier === "T2") return "pill-t2";
+  if (tier === "T3") return "pill-t3";
+  return "pill-t4";
+}
+
+function copyFormula(btn, idx, lang) {
+  const text = lang === "tableau" ? CALCS[idx].tableau : CALCS[idx].dax;
+  const finish = () => {
+    const orig = btn.textContent;
+    btn.textContent = "Copied!";
+    btn.classList.add("copied");
+    setTimeout(() => {
+      btn.textContent = orig;
+      btn.classList.remove("copied");
+    }, 1400);
+  };
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(finish).catch(() => fallbackCopy(text, finish));
+  } else {
+    fallbackCopy(text, finish);
+  }
+}
+
+function fallbackCopy(text, cb) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try { document.execCommand("copy"); } catch (e) {}
+  document.body.removeChild(ta);
+  cb();
+}
+
+function renderCalcs() {
+  const container = document.getElementById("calcsContainer");
+  const countEl = document.getElementById("resultsCount");
+  const q = searchQuery.trim().toLowerCase();
+
+  const filtered = CALCS.map((item, idx) => ({ item, idx })).filter(({ item }) => {
+    if (activeFilter === "core24" && !item.core24) return false;
+    if (activeFilter === "egypt" && !item.egypt) return false;
+    if (activeFilter.startsWith("T") && item.tier !== activeFilter) return false;
+    if (!q) return true;
+    const hay = [
+      item.title, item.source, item.visual, item.what,
+      item.insight, item.how, item.tableau, item.dax,
+      item.egypt ? "egypt egy" : "",
+      item.core24 ? "core 24" : "",
+      "#" + item.rank
+    ].join(" ").toLowerCase();
+    return hay.includes(q);
+  });
+
+  countEl.textContent = `Showing ${filtered.length} of ${CALCS.length}`;
+
+  if (filtered.length === 0) {
+    container.innerHTML = `<div class="empty-state">No calculations matched <strong>${escapeHtml(searchQuery)}</strong>. Clear the search box or switch filter chips above.</div>`;
+    return;
+  }
+
+  const singleCol = formulaMode !== "both";
+  container.innerHTML = filtered.map(({ item, idx }) => {
+    const showTableau = formulaMode === "both" || formulaMode === "tableau";
+    const showDax = formulaMode === "both" || formulaMode === "dax";
+    return `
+      <article id="calc-${item.rank}" class="calc-card ${item.egypt ? "is-egypt" : ""}">
+        <div class="calc-header">
+          <div class="calc-title-group">
+            <span class="rank-badge">#${item.rank}</span>
+            <h3 class="calc-title">${escapeHtml(item.title)}</h3>
+          </div>
+          <div class="badges">
+            ${item.core24 ? `<span class="pill pill-core">&#9733; 24-Calc Core</span>` : ""}
+            ${item.egypt ? `<span class="pill pill-egypt">&#x1F1EA;&#x1F1EC; Egypt</span>` : ""}
+            <span class="pill ${tierBadgeClass(item.tier)}">${escapeHtml(item.tierLabel)}</span>
+            <span class="pill pill-src">${escapeHtml(item.source)}</span>
+            <span class="pill pill-viz">${escapeHtml(item.visual)}</span>
+          </div>
+        </div>
+
+        <div class="explain-grid">
+          <div class="info-box">
+            <span class="info-label">What It Shows</span>
+            ${escapeHtml(item.what)}
+          </div>
+          <div class="info-box insight-box">
+            <span class="info-label">Verified Key Insight</span>
+            ${escapeHtml(item.insight)}
+          </div>
+        </div>
+
+        <div class="how-tip"><strong>How to build:</strong> ${escapeHtml(item.how)}</div>
+
+        <div class="formulas-grid ${singleCol ? "single-col" : ""}">
+          ${showTableau ? `
+            <div class="formula-panel">
+              <div class="formula-bar">
+                <span class="formula-lang-tableau">Tableau Calculated Field</span>
+                <button class="copy-btn" onclick="copyFormula(this, ${idx}, 'tableau')">Copy</button>
+              </div>
+              <pre class="code-body">${escapeHtml(item.tableau)}</pre>
+            </div>
+          ` : ""}
+          ${showDax ? `
+            <div class="formula-panel">
+              <div class="formula-bar">
+                <span class="formula-lang-dax">Power BI (DAX Measure)</span>
+                <button class="copy-btn" onclick="copyFormula(this, ${idx}, 'dax')">Copy</button>
+              </div>
+              <pre class="code-body">${escapeHtml(item.dax)}</pre>
+            </div>
+          ` : ""}
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+document.querySelectorAll(".chip").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".chip").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeFilter = btn.dataset.filter;
+    renderCalcs();
+  });
+});
+
+document.querySelectorAll(".tool-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tool-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    formulaMode = btn.dataset.mode;
+    renderCalcs();
+  });
+});
+
+document.getElementById("searchInput").addEventListener("input", (e) => {
+  searchQuery = e.target.value;
+  renderCalcs();
+});
+
+renderCalcs();
+</script>
+</body>
+</html>

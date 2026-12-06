@@ -1,0 +1,31 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["fact_country_emissions","fact_country_economy","dim_locations","fact_global_climate","fact_global_benchmarks","fact_country_energy","Measures_"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table fact_country_emissions
+ref table fact_country_economy
+ref table dim_locations
+ref table fact_global_climate
+ref table DateTableTemplate_022ebf4d-d95a-461f-a073-04da843b6ace
+ref table LocalDateTable_0816377f-b973-4d89-81d7-a899beca790a
+ref table fact_global_benchmarks
+ref table fact_country_energy
+ref table Measures_
+ref table dim_year
+ref table 'Gas Categories'
+ref table 'Sector Categories'
+ref table 'Annual Climate Scatter'
+
+ref cultureInfo en-US
+

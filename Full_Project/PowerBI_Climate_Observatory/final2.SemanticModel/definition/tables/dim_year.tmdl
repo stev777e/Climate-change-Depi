@@ -1,0 +1,32 @@
+table dim_year
+	lineageTag: 24fe216a-a860-44ac-83a5-67f52cc09e1e
+
+	column year
+		formatString: 0
+		lineageTag: 3057742d-2b51-4a77-b792-1ec5c9fbc2b4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Decade
+		formatString: 0
+		lineageTag: c20e889b-027f-4fa1-91f2-18257d3077aa
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Decade]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_year = calculated
+		mode: import
+		source =
+				SELECTCOLUMNS(
+				    GENERATESERIES(1850, 2026, 1),
+				    "year", [Value],
+				    "Decade", INT([Value] / 10) * 10
+				)
+
+	annotation PBI_Id = 65f16298989b4d4ca9c669f836488955
+

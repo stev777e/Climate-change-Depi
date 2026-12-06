@@ -1,0 +1,162 @@
+table fact_country_emissions
+	lineageTag: 4e36ee62-de39-4747-8401-ef481eeb440a
+
+	column location_code
+		dataType: string
+		lineageTag: dac8440b-c5fa-4b3f-9e88-1a321e281622
+		summarizeBy: none
+		sourceColumn: location_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d0e4641-ca74-48de-9f24-b0c59de77c87
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_ghg_mt
+		dataType: double
+		lineageTag: 218de8a7-877f-4b96-a9ca-259cc3f9eadb
+		summarizeBy: sum
+		sourceColumn: total_ghg_mt
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column agriculture
+		dataType: double
+		lineageTag: 30647f56-ceaa-4280-bb9c-8d0ff70f0f55
+		summarizeBy: sum
+		sourceColumn: agriculture
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column buildings
+		dataType: double
+		lineageTag: 4f1fb92f-3804-498b-9e55-b42a9572598b
+		summarizeBy: sum
+		sourceColumn: buildings
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column fuel_production
+		dataType: double
+		lineageTag: e6a3c805-14fb-4d1d-a383-53a77a101ac9
+		summarizeBy: sum
+		sourceColumn: fuel_production
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column industry_combustion
+		dataType: double
+		lineageTag: cc9bf139-031b-4f1d-8662-fe438c82fe7a
+		summarizeBy: sum
+		sourceColumn: industry_combustion
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column power_generation
+		dataType: double
+		lineageTag: 5a2d9b31-727b-40e5-8ec9-ad72ad386b7a
+		summarizeBy: sum
+		sourceColumn: power_generation
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column industrial_processes
+		dataType: double
+		lineageTag: baec1ed6-cf56-42d4-8e95-5f3f0a1f70e5
+		summarizeBy: sum
+		sourceColumn: industrial_processes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column transport
+		dataType: double
+		lineageTag: c46f52ab-ad13-4d0c-be6f-8e30c089cb16
+		summarizeBy: sum
+		sourceColumn: transport
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column waste
+		dataType: double
+		lineageTag: 5fd87a44-698b-4b2d-98ce-76b0e915d0c3
+		summarizeBy: sum
+		sourceColumn: waste
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column co2_mt
+		dataType: double
+		lineageTag: 051145b9-2eab-4468-a6a6-40fd5f2e5135
+		summarizeBy: sum
+		sourceColumn: co2_mt
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column methane_ch4_mt
+		dataType: double
+		lineageTag: 79a71484-288a-498d-b1ae-9a362f760054
+		summarizeBy: sum
+		sourceColumn: methane_ch4_mt
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column f_gases_mt
+		dataType: double
+		lineageTag: 148f9756-be56-4874-93b4-42a0227c932c
+		summarizeBy: sum
+		sourceColumn: f_gases_mt
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nitrous_n2o_mt
+		dataType: double
+		lineageTag: 6cf0df93-c2e8-4891-a793-969b612fe638
+		summarizeBy: sum
+		sourceColumn: nitrous_n2o_mt
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_country_emissions = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Steven\Desktop\Full_Project\Full Project\tableau_exports\fact_country_emissions.csv"),[Delimiter=",", Columns=15, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"location_code", type text}, {"year", Int64.Type}, {"total_ghg_mt", type number}, {"agriculture", type number}, {"buildings", type number}, {"fuel_production", type number}, {"industry_combustion", type number}, {"power_generation", type number}, {"industrial_processes", type number}, {"transport", type number}, {"waste", type number}, {"co2_mt", type number}, {"methane_ch4_mt", type number}, {"f_gases_mt", type number}, {"nitrous_n2o_mt", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

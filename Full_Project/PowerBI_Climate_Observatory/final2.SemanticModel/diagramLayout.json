@@ -1,0 +1,163 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 363.33333333333337,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 759.42857142857144,
+            "y": 0
+          },
+          "nodeIndex": "dim_locations",
+          "nodeLineageTag": "865a6544-31f9-4e8f-8d08-5925f1ede165",
+          "size": {
+            "height": 156.28571428571433,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 664.892857142857,
+            "y": 202.32142857142864
+          },
+          "nodeIndex": "fact_country_economy",
+          "nodeLineageTag": "14796859-bcef-4a9c-b504-352541732671",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 1031.4285714285713,
+            "y": 212.85714285714286
+          },
+          "nodeIndex": "fact_country_emissions",
+          "nodeLineageTag": "4e36ee62-de39-4747-8401-ef481eeb440a",
+          "size": {
+            "height": 277.14285714285711,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 386.28571428571411,
+            "y": 212.85714285714283
+          },
+          "nodeIndex": "fact_country_energy",
+          "nodeLineageTag": "dd6cfe72-924a-43ee-a1d5-712e877064a4",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 111.71428571428547,
+            "y": 200
+          },
+          "nodeIndex": "fact_global_benchmarks",
+          "nodeLineageTag": "a0b49180-e4ed-4260-8450-01448d6e314c",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 1332.2857121058873,
+            "y": 147.71429879324779
+          },
+          "nodeIndex": "fact_global_climate",
+          "nodeLineageTag": "b4601535-e201-4b38-807f-247ec98134a2",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 1481.7142835344591,
+            "y": 0
+          },
+          "nodeIndex": "Measures_",
+          "nodeLineageTag": "dfaa56d5-19b9-476a-b6b9-e11946bc117e",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 685.42856924874479,
+            "y": 583.57142857142844
+          },
+          "nodeIndex": "dim_year",
+          "nodeLineageTag": "24fe216a-a860-44ac-83a5-67f52cc09e1e",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1826.285712105888,
+            "y": 291.78571428571422
+          },
+          "nodeIndex": "Gas Categories",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 2160.8161909014325,
+            "y": 215.43523686932343
+          },
+          "nodeIndex": "Sector Categories",
+          "nodeLineageTag": "f57939b5-2f31-429c-a712-97b065cb4ccc",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 2333.1019051871472,
+            "y": 291.78571428571422
+          },
+          "nodeIndex": "Annual Climate Scatter",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 60,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

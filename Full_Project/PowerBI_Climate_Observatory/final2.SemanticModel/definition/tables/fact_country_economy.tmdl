@@ -1,0 +1,92 @@
+table fact_country_economy
+	lineageTag: 14796859-bcef-4a9c-b504-352541732671
+
+	column location_code
+		dataType: string
+		lineageTag: 504e5803-e7da-4b39-b3e8-c4f80ee4e97f
+		summarizeBy: none
+		sourceColumn: location_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: f136252f-e352-4101-abbc-b8072124aac5
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_ghg_mt
+		dataType: double
+		lineageTag: 2e7b8672-93b7-4942-a861-b6715c707422
+		summarizeBy: sum
+		sourceColumn: total_ghg_mt
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column land_use_co2_tgc
+		dataType: double
+		lineageTag: e3f8b61d-a190-45a0-a773-142ac39f7fc7
+		summarizeBy: sum
+		sourceColumn: land_use_co2_tgc
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column real_gdp_usd
+		dataType: double
+		lineageTag: 91f113d1-3e33-4ba8-af87-bc6d2ab02bfb
+		summarizeBy: sum
+		sourceColumn: real_gdp_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column population
+		dataType: int64
+		formatString: 0
+		lineageTag: c144e531-322b-4313-8947-80c530162fab
+		summarizeBy: sum
+		sourceColumn: population
+
+		annotation SummarizationSetBy = Automatic
+
+	column ghg_per_person_t
+		dataType: double
+		lineageTag: c92d0937-56f3-4474-9e3b-5a59cde9d7d0
+		summarizeBy: average
+		sourceColumn: ghg_per_person_t
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ghg_per_gdp_kg
+		dataType: double
+		lineageTag: 8dfacd4d-e7b7-4614-899d-4d7936b1727c
+		summarizeBy: average
+		sourceColumn: ghg_per_gdp_kg
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_country_economy = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Steven\Desktop\Full_Project\Full Project\tableau_exports\fact_country_economy.csv"),[Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"location_code", type text}, {"year", Int64.Type}, {"total_ghg_mt", type number}, {"land_use_co2_tgc", type number}, {"real_gdp_usd", type number}, {"population", type number}, {"ghg_per_person_t", type number}, {"ghg_per_gdp_kg", type number}}),
+				    #"Rounded Ints" = Table.TransformColumns(#"Changed Type", {{"population", each if _ = null then null else Int64.From(Number.Round(_)), Int64.Type}})
+				in
+				    #"Rounded Ints"
+
+	annotation PBI_ResultType = Table
+

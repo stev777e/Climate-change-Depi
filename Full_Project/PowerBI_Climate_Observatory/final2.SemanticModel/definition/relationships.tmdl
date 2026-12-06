@@ -1,0 +1,37 @@
+relationship 3f6719ec-8e4e-4478-b34c-451858db6eb5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_global_climate.record_date
+	toColumn: LocalDateTable_0816377f-b973-4d89-81d7-a899beca790a.Date
+
+relationship AutoDetected_bbb473d2-c9e9-4255-9b1b-fed58e5722f0
+	fromColumn: fact_country_emissions.location_code
+	toColumn: dim_locations.location_code
+
+relationship AutoDetected_3d8e47af-6a48-4ef4-ab08-83ac4752b6f9
+	fromColumn: fact_country_economy.location_code
+	toColumn: dim_locations.location_code
+
+relationship AutoDetected_b551f1f2-464e-4f5b-8b6a-d9e21caac10a
+	fromColumn: fact_country_energy.location_code
+	toColumn: dim_locations.location_code
+
+relationship 05144898-9c39-5990-757e-820fcc6892b9
+	fromColumn: fact_global_benchmarks.year
+	toColumn: dim_year.year
+
+relationship 4c4cab1b-011a-1295-05dd-fe287ee4c090
+	fromColumn: fact_country_energy.year
+	toColumn: dim_year.year
+
+relationship 177721ca-5606-8201-0062-37ed37e2196f
+	fromColumn: fact_country_economy.year
+	toColumn: dim_year.year
+
+relationship aba967a7-c961-fd20-3517-0cb990ce09e2
+	fromColumn: fact_country_emissions.year
+	toColumn: dim_year.year
+
+relationship 735af164-96aa-5de0-d6f1-4d3654efcaee
+	fromColumn: fact_global_climate.year
+	toColumn: dim_year.year
+

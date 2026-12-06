@@ -1,0 +1,45 @@
+table 'Annual Climate Scatter'
+	lineageTag: 52d5188e-d590-4e16-9e29-94e515ecb8e7
+
+	column year
+		formatString: 0
+		lineageTag: 06b92c6a-ee17-4c53-8c53-b519b578cbe0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: fact_global_climate[year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Annual CO2 Mean'
+		lineageTag: 048d555a-718a-40cb-b3c7-bbce131dbeda
+		summarizeBy: average
+		isNameInferred
+		sourceColumn: [Annual CO2 Mean]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Annual Temperature Mean'
+		lineageTag: 7df26bb8-933e-4bc1-bc0b-8e24f05f52a0
+		summarizeBy: average
+		isNameInferred
+		sourceColumn: [Annual Temperature Mean]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Annual Climate Scatter' = calculated
+		mode: import
+		source =
+				
+				SUMMARIZE(
+				    fact_global_climate,
+				    fact_global_climate[year],
+				    "Annual CO2 Mean", AVERAGE(fact_global_climate[co2_trend_ppm]),
+				    "Annual Temperature Mean", AVERAGE(fact_global_climate[temp_change_c])
+				)
+
+	annotation PBI_Id = 05a0a1b29db04a80a96d8b5c951acf6d
+

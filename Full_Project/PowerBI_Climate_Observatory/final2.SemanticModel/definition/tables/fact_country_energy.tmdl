@@ -1,0 +1,277 @@
+table fact_country_energy
+	lineageTag: dd6cfe72-924a-43ee-a1d5-712e877064a4
+
+	column location_code
+		dataType: string
+		lineageTag: aca00b4f-6512-4a51-a8c1-77744b8f8c79
+		summarizeBy: none
+		sourceColumn: location_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 5927c6c8-0d25-495a-b387-ec7d70014306
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column population
+		dataType: int64
+		formatString: 0
+		lineageTag: 82725e77-5b4e-4d50-937a-8fd8165af789
+		summarizeBy: sum
+		sourceColumn: population
+
+		annotation SummarizationSetBy = Automatic
+
+	column gdp_usd
+		dataType: int64
+		formatString: 0
+		lineageTag: 0726b2c6-7015-4b88-a7e4-443619380464
+		summarizeBy: sum
+		sourceColumn: gdp_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column energy_use_twh
+		dataType: double
+		lineageTag: 96414663-17d2-4019-a05c-1f55280b9de3
+		summarizeBy: sum
+		sourceColumn: energy_use_twh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column energy_per_person_kwh
+		dataType: double
+		lineageTag: b6c69285-a514-416a-a696-ce19ed0072c2
+		summarizeBy: average
+		sourceColumn: energy_per_person_kwh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column energy_per_gdp
+		dataType: double
+		lineageTag: 50b53bfe-a14f-4d0f-8a06-acd8d5f0c080
+		summarizeBy: average
+		sourceColumn: energy_per_gdp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column electricity_generated_twh
+		dataType: double
+		lineageTag: 22e25a27-2014-4bfe-8802-eae66a9dcfb9
+		summarizeBy: sum
+		sourceColumn: electricity_generated_twh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column electricity_demand_twh
+		dataType: double
+		lineageTag: d7cd3240-8571-4ca2-a76b-c0cfe957244d
+		summarizeBy: sum
+		sourceColumn: electricity_demand_twh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column electricity_per_person_kwh
+		dataType: double
+		lineageTag: 24eb5bc5-7338-4a2f-8bb7-4b97a588f7d3
+		summarizeBy: average
+		sourceColumn: electricity_per_person_kwh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column energy_ghg_mt
+		dataType: double
+		lineageTag: 75cb9182-f2bb-4096-a207-5199c1976195
+		summarizeBy: sum
+		sourceColumn: energy_ghg_mt
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column grid_carbon_intensity_g_kwh
+		dataType: double
+		lineageTag: aadbb725-7f00-4d3c-8d98-657e8923cba7
+		summarizeBy: average
+		sourceColumn: grid_carbon_intensity_g_kwh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column renewables_elec_pct
+		dataType: double
+		lineageTag: e8ac1a41-31e2-4547-8d4f-7352b3dbc512
+		summarizeBy: average
+		sourceColumn: renewables_elec_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column renewables_energy_pct
+		dataType: double
+		lineageTag: b41f64b3-c66a-4a19-a0e2-4e116593e0ff
+		summarizeBy: average
+		sourceColumn: renewables_energy_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column low_carbon_elec_pct
+		dataType: double
+		lineageTag: 27ac4cab-26a6-44c1-bf68-d4316f73b857
+		summarizeBy: average
+		sourceColumn: low_carbon_elec_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column low_carbon_energy_pct
+		dataType: double
+		lineageTag: dbc882f6-777b-4fbc-9e41-2f013adbd333
+		summarizeBy: average
+		sourceColumn: low_carbon_energy_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column coal_elec_pct
+		dataType: double
+		lineageTag: 8bb8c378-e3d2-4f8a-9119-4a3cdca3255f
+		summarizeBy: average
+		sourceColumn: coal_elec_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column coal_energy_pct
+		dataType: double
+		lineageTag: a3d3c786-06b6-4e66-9a7d-da6b5459085b
+		summarizeBy: average
+		sourceColumn: coal_energy_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gas_elec_pct
+		dataType: double
+		lineageTag: 81490e3a-fefe-42fc-9962-e2e1d49ff74d
+		summarizeBy: average
+		sourceColumn: gas_elec_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column oil_elec_pct
+		dataType: double
+		lineageTag: 9478f0d1-42f7-4107-8df9-ab221d62ecdd
+		summarizeBy: average
+		sourceColumn: oil_elec_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column fossil_elec_pct
+		dataType: double
+		lineageTag: 8238b694-7f5b-45fe-9a61-8761f0e0cb7b
+		summarizeBy: average
+		sourceColumn: fossil_elec_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column solar_elec_pct
+		dataType: double
+		lineageTag: 8f33e2ee-9544-4c9e-af1d-02f25b7d4025
+		summarizeBy: average
+		sourceColumn: solar_elec_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column wind_elec_pct
+		dataType: double
+		lineageTag: fb107a3f-7170-4f7f-a326-0fc237af1aad
+		summarizeBy: average
+		sourceColumn: wind_elec_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column hydro_elec_pct
+		dataType: double
+		lineageTag: df4cfada-15ce-43f0-b8cf-cf2c5030648b
+		summarizeBy: average
+		sourceColumn: hydro_elec_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nuclear_elec_pct
+		dataType: double
+		lineageTag: 7e4b19c2-98c3-47b5-a12d-627232944942
+		summarizeBy: average
+		sourceColumn: nuclear_elec_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column coal_tier
+		dataType: string
+		lineageTag: d7cca733-5041-4b92-a611-c06641662ff9
+		summarizeBy: none
+		sourceColumn: coal_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column clean_energy_tier
+		dataType: string
+		lineageTag: ebb1350d-2222-4b63-a362-19b9e2e51295
+		summarizeBy: none
+		sourceColumn: clean_energy_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_country_energy = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Steven\Desktop\Full_Project\Full Project\tableau_exports\fact_country_energy.csv"),[Delimiter=",", Columns=27, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"location_code", type text}, {"year", Int64.Type}, {"population", type number}, {"gdp_usd", type number}, {"energy_use_twh", type number}, {"energy_per_person_kwh", type number}, {"energy_per_gdp", type number}, {"electricity_generated_twh", type number}, {"electricity_demand_twh", type number}, {"electricity_per_person_kwh", type number}, {"energy_ghg_mt", type number}, {"grid_carbon_intensity_g_kwh", type number}, {"renewables_elec_pct", type number}, {"renewables_energy_pct", type number}, {"low_carbon_elec_pct", type number}, {"low_carbon_energy_pct", type number}, {"coal_elec_pct", type number}, {"coal_energy_pct", type number}, {"gas_elec_pct", type number}, {"oil_elec_pct", type number}, {"fossil_elec_pct", type number}, {"solar_elec_pct", type number}, {"wind_elec_pct", type number}, {"hydro_elec_pct", type number}, {"nuclear_elec_pct", type number}, {"coal_tier", type text}, {"clean_energy_tier", type text}}),
+				    #"Rounded Ints" = Table.TransformColumns(#"Changed Type", {{"population", each if _ = null then null else Int64.From(Number.Round(_)), Int64.Type}, {"gdp_usd", each if _ = null then null else Int64.From(Number.Round(_)), Int64.Type}})
+				in
+				    #"Rounded Ints"
+
+	annotation PBI_ResultType = Table
+

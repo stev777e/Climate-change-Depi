@@ -1,0 +1,41 @@
+table 'Sector Categories'
+	lineageTag: f57939b5-2f31-429c-a712-97b065cb4ccc
+
+	column Sector
+		lineageTag: f314148e-0182-444f-8aca-48f24ad459c5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Sector]
+		sortByColumn: SortOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column SortOrder
+		formatString: 0
+		lineageTag: b3a1b710-79a4-4f88-a731-16f51b71f001
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [SortOrder]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Sector Categories' = calculated
+		mode: import
+		source =
+				DATATABLE(
+				    "Sector", STRING,
+				    "SortOrder", INTEGER,
+				    {
+				        {"Power Generation", 1},
+				        {"Transport", 2},
+				        {"Agriculture", 3},
+				        {"Industry Combustion", 4},
+				        {"Fuel Production", 5},
+				        {"Industrial Processes", 6},
+				        {"Buildings", 7},
+				        {"Waste", 8}
+				    }
+				)
+
+	annotation PBI_Id = ade4ab38f9ce4233ae73e9870c4f276c
+

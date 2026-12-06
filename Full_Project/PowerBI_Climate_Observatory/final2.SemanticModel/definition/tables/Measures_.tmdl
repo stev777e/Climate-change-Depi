@@ -1,0 +1,871 @@
+table Measures_
+	lineageTag: dfaa56d5-19b9-476a-b6b9-e11946bc117e
+
+	measure 'Total GHG Emissions' = CALCULATE(SUM(fact_country_emissions[total_ghg_mt]), dim_locations[location_type] = "country")
+		formatString: #,##0.0" Mt"
+		displayFolder: 01 Emissions
+		lineageTag: 6ee1a014-4a10-9c22-8f1a-23883f843b64
+
+	measure 'Total CO2 Emissions' = CALCULATE(SUM(fact_country_emissions[co2_mt]), dim_locations[location_type] = "country")
+		formatString: #,##0.0" Mt"
+		displayFolder: 01 Emissions
+		lineageTag: c6a479c1-4a10-9c22-8f1a-0d44f64a0baf
+
+	measure 'Total CH4 Emissions' = CALCULATE(SUM(fact_country_emissions[methane_ch4_mt]), dim_locations[location_type] = "country")
+		formatString: #,##0.0" Mt"
+		displayFolder: 01 Emissions
+		lineageTag: 05c30f43-4a10-9c22-8f1a-ce1732e6b02f
+
+	measure 'Total N2O Emissions' = CALCULATE(SUM(fact_country_emissions[nitrous_n2o_mt]), dim_locations[location_type] = "country")
+		formatString: #,##0.0" Mt"
+		displayFolder: 01 Emissions
+		lineageTag: cb6c8003-4a10-9c22-8f1a-e52735220913
+
+	measure 'Total F-Gases Emissions' = CALCULATE(SUM(fact_country_emissions[f_gases_mt]), dim_locations[location_type] = "country")
+		formatString: #,##0.0" Mt"
+		displayFolder: 01 Emissions
+		lineageTag: 0147c25d-4a10-9c22-8f1a-40806c838d64
+
+	measure 'Total Countries' = CALCULATE(DISTINCTCOUNT(fact_country_emissions[location_code]), dim_locations[location_type] = "country")
+		formatString: 0
+		displayFolder: 01 Emissions
+		lineageTag: ada16238-4a10-9c22-8f1a-1a204fbd0fb5
+
+	measure 'Latest Available Year' = CALCULATE(MAX(fact_country_emissions[year]), REMOVEFILTERS(dim_year))
+		formatString: 0
+		displayFolder: 01 Emissions
+		lineageTag: 34fcf8fc-4a10-9c22-8f1a-d01a510a0610
+
+	measure 'Agriculture Emissions' = CALCULATE(SUM(fact_country_emissions[agriculture]), dim_locations[location_type] = "country")
+		formatString: #,##0.0" Mt"
+		displayFolder: 01 Emissions
+		lineageTag: 65eb4cf5-4a10-9c22-8f1a-d610d8ff0e73
+
+	measure 'Buildings Emissions' = CALCULATE(SUM(fact_country_emissions[buildings]), dim_locations[location_type] = "country")
+		formatString: #,##0.0" Mt"
+		displayFolder: 01 Emissions
+		lineageTag: 83e80704-4a10-9c22-8f1a-67f07f0cb9ce
+
+	measure 'Fuel Production Emissions' = CALCULATE(SUM(fact_country_emissions[fuel_production]), dim_locations[location_type] = "country")
+		formatString: #,##0.0" Mt"
+		displayFolder: 01 Emissions
+		lineageTag: 8aebd3e1-4a10-9c22-8f1a-cf07c8683dbc
+
+	measure 'Industry Combustion Emissions' = CALCULATE(SUM(fact_country_emissions[industry_combustion]), dim_locations[location_type] = "country")
+		formatString: #,##0.0" Mt"
+		displayFolder: 01 Emissions
+		lineageTag: be69b3a3-4a10-9c22-8f1a-b22ecd195ea2
+
+	measure 'Power Generation Emissions' = CALCULATE(SUM(fact_country_emissions[power_generation]), dim_locations[location_type] = "country")
+		formatString: #,##0.0" Mt"
+		displayFolder: 01 Emissions
+		lineageTag: 159ead7a-4a10-9c22-8f1a-6a7b17597e64
+
+	measure 'Industrial Processes Emissions' = CALCULATE(SUM(fact_country_emissions[industrial_processes]), dim_locations[location_type] = "country")
+		formatString: #,##0.0" Mt"
+		displayFolder: 01 Emissions
+		lineageTag: 5bf5ac4d-4a10-9c22-8f1a-f1a348dc3532
+
+	measure 'Transport Emissions' = CALCULATE(SUM(fact_country_emissions[transport]), dim_locations[location_type] = "country")
+		formatString: #,##0.0" Mt"
+		displayFolder: 01 Emissions
+		lineageTag: fbe8ac22-4a10-9c22-8f1a-d170e7faa720
+
+	measure 'Waste Emissions' = CALCULATE(SUM(fact_country_emissions[waste]), dim_locations[location_type] = "country")
+		formatString: #,##0.0" Mt"
+		displayFolder: 01 Emissions
+		lineageTag: c9b78f96-4a10-9c22-8f1a-48d44bc6e5b4
+
+	measure 'GHG Emissions Latest Year' =
+			VAR LatestYear = [Latest Available Year]
+			RETURN CALCULATE([Total GHG Emissions], REMOVEFILTERS(dim_year), dim_year[year] = LatestYear)
+		formatString: #,##0.0" Mt"
+		displayFolder: 01 Emissions
+		lineageTag: b95c8263-4a10-9c22-8f1a-ebb9cf599ad8
+
+	measure 'Total GHG KPI' = [GHG Emissions Latest Year]
+		formatString: #,##0.0" Mt"
+		displayFolder: 01 Emissions
+		lineageTag: 63b906b0-4a10-9c22-8f1a-811a699c4c97
+
+	measure 'CO2 KPI' =
+			VAR LatestYear = [Latest Available Year]
+			RETURN CALCULATE([Total CO2 Emissions], REMOVEFILTERS(dim_year), dim_year[year] = LatestYear)
+		formatString: #,##0.0" Mt"
+		displayFolder: 01 Emissions
+		lineageTag: c069ad44-4a10-9c22-8f1a-92e76cf0d54f
+
+	measure 'Previous Year GHG Emissions' =
+			VAR CurrentYear = MAX(dim_year[year])
+			RETURN CALCULATE([Total GHG Emissions], REMOVEFILTERS(dim_year), dim_year[year] = CurrentYear - 1)
+		formatString: #,##0.0" Mt"
+		displayFolder: 01 Emissions
+		lineageTag: 68267eae-4a10-9c22-8f1a-6737b860f14e
+
+	measure 'GHG Emissions Growth' = [Total GHG Emissions] - [Previous Year GHG Emissions]
+		formatString: #,##0.0" Mt"
+		displayFolder: 01 Emissions
+		lineageTag: 81c4a456-4a10-9c22-8f1a-6fa117b0adb2
+
+	measure 'GHG Emissions Growth %' = DIVIDE([GHG Emissions Growth], [Previous Year GHG Emissions])
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 01 Emissions
+		lineageTag: acc7f664-4a10-9c22-8f1a-efbaf6448f94
+
+	measure 'CO2 Emissions Growth %' =
+			VAR CurrentCO2 = [Total CO2 Emissions]
+			VAR PreviousCO2 = CALCULATE([Total CO2 Emissions], REMOVEFILTERS(dim_year), dim_year[year] = MAX(dim_year[year]) - 1)
+			RETURN DIVIDE(CurrentCO2 - PreviousCO2, PreviousCO2)
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 01 Emissions
+		lineageTag: 8f43b724-4a10-9c22-8f1a-3a1e4119cf62
+
+	measure 'Agriculture Share %' = DIVIDE([Agriculture Emissions], [Total GHG Emissions])
+		formatString: 0.0%
+		displayFolder: 02 Sectors & Gases
+		lineageTag: 0cceb115-4a10-9c22-8f1a-3e1ac5c2e8ed
+
+	measure 'Buildings Share %' = DIVIDE([Buildings Emissions], [Total GHG Emissions])
+		formatString: 0.0%
+		displayFolder: 02 Sectors & Gases
+		lineageTag: 2d5dbe3b-4a10-9c22-8f1a-f75ddec7fbd2
+
+	measure 'Fuel Production Share %' = DIVIDE([Fuel Production Emissions], [Total GHG Emissions])
+		formatString: 0.0%
+		displayFolder: 02 Sectors & Gases
+		lineageTag: b53c1226-4a10-9c22-8f1a-3f12c6a2954e
+
+	measure 'Industry Combustion Share %' = DIVIDE([Industry Combustion Emissions], [Total GHG Emissions])
+		formatString: 0.0%
+		displayFolder: 02 Sectors & Gases
+		lineageTag: 684c7630-4a10-9c22-8f1a-97be6327a5ac
+
+	measure 'Power Generation Share %' = DIVIDE([Power Generation Emissions], [Total GHG Emissions])
+		formatString: 0.0%
+		displayFolder: 02 Sectors & Gases
+		lineageTag: 6d73d678-4a10-9c22-8f1a-b860d9eac738
+
+	measure 'Industrial Processes Share %' = DIVIDE([Industrial Processes Emissions], [Total GHG Emissions])
+		formatString: 0.0%
+		displayFolder: 02 Sectors & Gases
+		lineageTag: 19d6fbcb-4a10-9c22-8f1a-40ed06aead05
+
+	measure 'Transport Share %' = DIVIDE([Transport Emissions], [Total GHG Emissions])
+		formatString: 0.0%
+		displayFolder: 02 Sectors & Gases
+		lineageTag: 508a09bd-4a10-9c22-8f1a-848d8b91c2a5
+
+	measure 'Waste Share %' = DIVIDE([Waste Emissions], [Total GHG Emissions])
+		formatString: 0.0%
+		displayFolder: 02 Sectors & Gases
+		lineageTag: 1ebf5578-4a10-9c22-8f1a-6da6dc20401a
+
+	measure 'CO2 Share %' = DIVIDE([Total CO2 Emissions], [Total GHG Emissions])
+		formatString: 0.0%
+		displayFolder: 02 Sectors & Gases
+		lineageTag: 92730706-4a10-9c22-8f1a-66d2081d4f5d
+
+	measure 'CH4 Share %' = DIVIDE([Total CH4 Emissions], [Total GHG Emissions])
+		formatString: 0.0%
+		displayFolder: 02 Sectors & Gases
+		lineageTag: 01327496-4a10-9c22-8f1a-9db7866b81c1
+
+	measure 'N2O Share %' = DIVIDE([Total N2O Emissions], [Total GHG Emissions])
+		formatString: 0.0%
+		displayFolder: 02 Sectors & Gases
+		lineageTag: 5862fc05-4a10-9c22-8f1a-1529c82c3d1d
+
+	measure 'F-Gases Share %' = DIVIDE([Total F-Gases Emissions], [Total GHG Emissions])
+		formatString: 0.0%
+		displayFolder: 02 Sectors & Gases
+		lineageTag: de5181b3-4a10-9c22-8f1a-4295ba7d7724
+
+	measure 'Total Sectors' = 8
+		formatString: 0
+		displayFolder: 02 Sectors & Gases
+		lineageTag: 2dd8251f-4a10-9c22-8f1a-594f9cea8a93
+
+	measure 'Emissions by Sector Historical' = SWITCH(SELECTEDVALUE('Sector Categories'[Sector]), "Agriculture", [Agriculture Emissions], "Buildings", [Buildings Emissions], "Fuel Production", [Fuel Production Emissions], "Industry Combustion", [Industry Combustion Emissions], "Power Generation", [Power Generation Emissions], "Industrial Processes", [Industrial Processes Emissions], "Transport", [Transport Emissions], "Waste", [Waste Emissions])
+		formatString: #,##0.0" Mt"
+		displayFolder: 02 Sectors & Gases
+		lineageTag: fd75241a-4a10-9c22-8f1a-eae46f39aa5f
+
+	measure 'Emissions by Gas Historical' = SWITCH(SELECTEDVALUE('Gas Categories'[Gas]), "CO2", [Total CO2 Emissions], "CH4", [Total CH4 Emissions], "N2O", [Total N2O Emissions], "F-gases", [Total F-Gases Emissions], "F-Gases", [Total F-Gases Emissions])
+		formatString: #,##0.0" Mt"
+		displayFolder: 02 Sectors & Gases
+		lineageTag: 589160f6-4a10-9c22-8f1a-b58900c80172
+
+	measure 'Sector Share %' =
+			VAR SelectedSector = SELECTEDVALUE('Sector Categories'[Sector])
+			VAR SectorVal = SWITCH(SelectedSector, "Agriculture", [Agriculture Emissions], "Buildings", [Buildings Emissions], "Fuel Production", [Fuel Production Emissions], "Industry Combustion", [Industry Combustion Emissions], "Power Generation", [Power Generation Emissions], "Industrial Processes", [Industrial Processes Emissions], "Transport", [Transport Emissions], "Waste", [Waste Emissions], BLANK())
+			RETURN DIVIDE(SectorVal, [Total GHG Emissions])
+		formatString: 0.0%
+		displayFolder: 02 Sectors & Gases
+		lineageTag: 02724eb9-4a10-9c22-8f1a-5327dde94563
+
+	measure 'Gas Share %' =
+			VAR SelectedGas = SELECTEDVALUE('Gas Categories'[Gas])
+			VAR GasVal = SWITCH(SelectedGas, "CO2", [Total CO2 Emissions], "CH4", [Total CH4 Emissions], "N2O", [Total N2O Emissions], "F-gases", [Total F-Gases Emissions], "F-Gases", [Total F-Gases Emissions], BLANK())
+			RETURN DIVIDE(GasVal, [Total GHG Emissions], 0)
+		formatString: 0.0%
+		displayFolder: 02 Sectors & Gases
+		lineageTag: 8c442943-4a10-9c22-8f1a-bfc411c3fec7
+
+	measure 'Highest Emitting Sector' =
+			VAR SectorTable = UNION(ROW("Sector", "Agriculture", "Emissions", [Agriculture Emissions]), ROW("Sector", "Buildings", "Emissions", [Buildings Emissions]), ROW("Sector", "Fuel Production", "Emissions", [Fuel Production Emissions]), ROW("Sector", "Industry Combustion", "Emissions", [Industry Combustion Emissions]), ROW("Sector", "Power Generation", "Emissions", [Power Generation Emissions]), ROW("Sector", "Industrial Processes", "Emissions", [Industrial Processes Emissions]), ROW("Sector", "Transport", "Emissions", [Transport Emissions]), ROW("Sector", "Waste", "Emissions", [Waste Emissions]))
+			VAR TopSector = TOPN(1, SectorTable, [Emissions], DESC)
+			RETURN CONCATENATEX(TopSector, [Sector], ", ")
+		displayFolder: 02 Sectors & Gases
+		lineageTag: 8c1a1f93-4a10-9c22-8f1a-8753b70a3379
+
+	measure 'Highest Emitting Gas' =
+			VAR LatestYear = [Latest Available Year]
+			VAR GasTable = CALCULATETABLE(UNION(ROW("Gas", "CO2", "Emissions", [Total CO2 Emissions]), ROW("Gas", "CH4", "Emissions", [Total CH4 Emissions]), ROW("Gas", "N2O", "Emissions", [Total N2O Emissions]), ROW("Gas", "F-gases", "Emissions", [Total F-Gases Emissions])), REMOVEFILTERS(dim_year), dim_year[year] = LatestYear)
+			VAR TopGas = TOPN(1, GasTable, [Emissions], DESC)
+			RETURN CONCATENATEX(TopGas, [Gas], ", ")
+		displayFolder: 02 Sectors & Gases
+		lineageTag: cdc01964-4a10-9c22-8f1a-ef04a14a7e6c
+
+	measure 'Country Emissions Rank' = RANKX(FILTER(ALL(dim_locations), dim_locations[location_type] = "country"), [Total GHG Emissions], , DESC, DENSE)
+		formatString: 0
+		displayFolder: 03 Country Rankings
+		lineageTag: 0846b60f-4a10-9c22-8f1a-2ca67e36fa62
+
+	measure 'Country Historical Rank' = RANKX(FILTER(ALL(dim_locations), dim_locations[location_type] = "country"), CALCULATE([Total GHG Emissions], REMOVEFILTERS(dim_year)), , DESC, DENSE)
+		formatString: 0
+		displayFolder: 03 Country Rankings
+		lineageTag: e400f251-4a10-9c22-8f1a-9310fec7cd4c
+
+	measure 'Country Rank Latest Year' = RANKX(FILTER(ALL(dim_locations), dim_locations[location_type] = "country"), [GHG Emissions Latest Year], , DESC, DENSE)
+		formatString: 0
+		displayFolder: 03 Country Rankings
+		lineageTag: b1e429f9-4a10-9c22-8f1a-8358a519ca27
+
+	measure 'Highest Emitting Country' =
+			VAR TopCountry = TOPN(1, FILTER(ALL(dim_locations), dim_locations[location_type] = "country"), [GHG Emissions Latest Year], DESC)
+			RETURN CONCATENATEX(TopCountry, dim_locations[location_name], ", ")
+		displayFolder: 03 Country Rankings
+		lineageTag: ed0a6b3f-4a10-9c22-8f1a-3704be76c6a2
+
+	measure 'Top 10 Countries Share %' =
+			VAR Top10Emissions = CALCULATE([GHG Emissions Latest Year], FILTER(ALL(dim_locations), dim_locations[location_type] = "country" && [Country Rank Latest Year] <= 10))
+			VAR TotalEmissions = CALCULATE([GHG Emissions Latest Year], FILTER(ALL(dim_locations), dim_locations[location_type] = "country"))
+			RETURN DIVIDE(Top10Emissions, TotalEmissions)
+		formatString: 0.0%
+		displayFolder: 03 Country Rankings
+		lineageTag: 5bc075ff-4a10-9c22-8f1a-2b6f507f1ec8
+
+	measure 'Country Emissions Growth Rank' = RANKX(FILTER(ALL(dim_locations), dim_locations[location_type] = "country" && NOT ISBLANK([GHG Emissions Growth %])), [GHG Emissions Growth %], , DESC, DENSE)
+		formatString: 0
+		displayFolder: 03 Country Rankings
+		lineageTag: c2a78ff3-4a10-9c22-8f1a-a8ced7813141
+
+	measure 'Country Emissions Decline Rank' = RANKX(FILTER(ALL(dim_locations), dim_locations[location_type] = "country" && [GHG Emissions Growth %] < 0), [GHG Emissions Growth %], , ASC, DENSE)
+		formatString: 0
+		displayFolder: 03 Country Rankings
+		lineageTag: eb9d08f9-4a10-9c22-8f1a-9fd2334e957c
+
+	measure 'Average Temperature Change' = AVERAGE(fact_global_climate[temp_change_c])
+		formatString: +0.00" °C";-0.00" °C";0.00" °C"
+		displayFolder: 04 Global Climate
+		lineageTag: 55766d21-4a10-9c22-8f1a-4c25815c74c2
+
+	measure 'Maximum Temperature Change' = MAX(fact_global_climate[temp_change_c])
+		formatString: +0.00" °C";-0.00" °C";0.00" °C"
+		displayFolder: 04 Global Climate
+		lineageTag: 6c242130-4a10-9c22-8f1a-cd8a1ad02a73
+
+	measure 'Minimum Temperature Change' = MIN(fact_global_climate[temp_change_c])
+		formatString: +0.00" °C";-0.00" °C";0.00" °C"
+		displayFolder: 04 Global Climate
+		lineageTag: b767a6ec-4a10-9c22-8f1a-220396f7c3ac
+
+	measure 'Latest Temperature Change' =
+			VAR LatestDate = MAXX(FILTER(ALL(fact_global_climate), NOT ISBLANK(fact_global_climate[temp_change_c])), fact_global_climate[record_date])
+			RETURN CALCULATE(AVERAGE(fact_global_climate[temp_change_c]), REMOVEFILTERS(fact_global_climate), fact_global_climate[record_date] = LatestDate)
+		formatString: +0.00" °C";-0.00" °C";0.00" °C"
+		displayFolder: 04 Global Climate
+		lineageTag: 386f1fac-4a10-9c22-8f1a-f67ac9374cbc
+
+	measure 'Surface Temp Anomaly 2025' = CALCULATE(AVERAGE(fact_global_climate[temp_change_c]), REMOVEFILTERS(dim_year), dim_year[year] = 2025)
+		formatString: +0.00" °C";-0.00" °C";0.00" °C"
+		displayFolder: 04 Global Climate
+		lineageTag: 552cb1c4-4a10-9c22-8f1a-85f6d64f6eaf
+
+	measure 'Average CO2 Concentration' = AVERAGE(fact_global_climate[co2_ppm])
+		formatString: #,##0.0" ppm"
+		displayFolder: 04 Global Climate
+		lineageTag: 5c56e66a-4a10-9c22-8f1a-8c43f6e22896
+
+	measure 'Average CO2 Trend' = AVERAGE(fact_global_climate[co2_trend_ppm])
+		formatString: #,##0.0" ppm"
+		displayFolder: 04 Global Climate
+		lineageTag: 057012dc-4a10-9c22-8f1a-cef2f10ffe35
+
+	measure 'Latest CO2 Concentration' =
+			VAR LatestDate = MAXX(FILTER(ALL(fact_global_climate), NOT ISBLANK(fact_global_climate[co2_trend_ppm])), fact_global_climate[record_date])
+			RETURN CALCULATE(AVERAGE(fact_global_climate[co2_trend_ppm]), REMOVEFILTERS(fact_global_climate), fact_global_climate[record_date] = LatestDate)
+		formatString: #,##0.0" ppm"
+		displayFolder: 04 Global Climate
+		lineageTag: 59c739c4-4a10-9c22-8f1a-24b6809f25e6
+
+	measure 'Latest CO2 Trend' = [Latest CO2 Concentration]
+		formatString: #,##0.0" ppm"
+		displayFolder: 04 Global Climate
+		lineageTag: b1d5a0ab-4a10-9c22-8f1a-85df568c0b9c
+
+	measure 'Latest Atmospheric CO2' = [Latest CO2 Concentration]
+		formatString: #,##0.0" ppm"
+		displayFolder: 04 Global Climate
+		lineageTag: 79706cd5-4a10-9c22-8f1a-d40197d91195
+
+	measure 'Average Methane Concentration' = AVERAGE(fact_global_climate[methane_ch4_ppb])
+		formatString: #,##0.0" ppb"
+		displayFolder: 04 Global Climate
+		lineageTag: 05aeab18-4a10-9c22-8f1a-aba31d80a992
+
+	measure 'Average Methane Trend' = AVERAGE(fact_global_climate[methane_ch4_trend_ppb])
+		formatString: #,##0.0" ppb"
+		displayFolder: 04 Global Climate
+		lineageTag: f384be53-4a10-9c22-8f1a-05c183001e61
+
+	measure 'Latest Methane Concentration' =
+			VAR LatestDate = MAXX(FILTER(ALL(fact_global_climate), NOT ISBLANK(fact_global_climate[methane_ch4_trend_ppb])), fact_global_climate[record_date])
+			RETURN CALCULATE(AVERAGE(fact_global_climate[methane_ch4_trend_ppb]), REMOVEFILTERS(fact_global_climate), fact_global_climate[record_date] = LatestDate)
+		formatString: #,##0.0" ppb"
+		displayFolder: 04 Global Climate
+		lineageTag: 272e1a6b-4a10-9c22-8f1a-28d571ad5497
+
+	measure 'Average N2O Concentration' = AVERAGE(fact_global_climate[nitrous_n2o_ppb])
+		formatString: #,##0.0" ppb"
+		displayFolder: 04 Global Climate
+		lineageTag: af2b3ee2-4a10-9c22-8f1a-f0b46c13fcdb
+
+	measure 'Average N2O Trend' = AVERAGE(fact_global_climate[nitrous_n2o_trend_ppb])
+		formatString: #,##0.0" ppb"
+		displayFolder: 04 Global Climate
+		lineageTag: 6f014d20-4a10-9c22-8f1a-cdee89a5ca6f
+
+	measure 'Latest N2O Concentration' =
+			VAR LatestDate = MAXX(FILTER(ALL(fact_global_climate), NOT ISBLANK(fact_global_climate[nitrous_n2o_trend_ppb])), fact_global_climate[record_date])
+			RETURN CALCULATE(AVERAGE(fact_global_climate[nitrous_n2o_trend_ppb]), REMOVEFILTERS(fact_global_climate), fact_global_climate[record_date] = LatestDate)
+		formatString: #,##0.0" ppb"
+		displayFolder: 04 Global Climate
+		lineageTag: 3bd4b337-4a10-9c22-8f1a-96b26f19637b
+
+	measure 'Average CFC-12 Concentration' = AVERAGE(fact_global_climate[cfc12_ppt])
+		formatString: #,##0.0" ppt"
+		displayFolder: 04 Global Climate
+		lineageTag: 2b155ed5-4a10-9c22-8f1a-13c16be6ad84
+
+	measure 'Latest CFC-12 Concentration' =
+			VAR LatestDate = MAXX(FILTER(ALL(fact_global_climate), NOT ISBLANK(fact_global_climate[cfc12_ppt])), fact_global_climate[record_date])
+			RETURN CALCULATE(AVERAGE(fact_global_climate[cfc12_ppt]), REMOVEFILTERS(fact_global_climate), fact_global_climate[record_date] = LatestDate)
+		formatString: #,##0.0" ppt"
+		displayFolder: 04 Global Climate
+		lineageTag: 0a21dee8-4a10-9c22-8f1a-27fd134b03e4
+
+	measure 'CO2 Trend Index' =
+			VAR CurrentValue = AVERAGE(fact_global_climate[co2_trend_ppm])
+			VAR Baseline1979 = CALCULATE(AVERAGE(fact_global_climate[co2_trend_ppm]), REMOVEFILTERS(fact_global_climate), REMOVEFILTERS(dim_year), fact_global_climate[year] = 1979)
+			RETURN DIVIDE(CurrentValue, Baseline1979) * 100
+		formatString: 0.0
+		displayFolder: 04 Global Climate
+		lineageTag: 5a30dc7b-4a10-9c22-8f1a-3822f556d694
+
+	measure 'CH4 Trend Index' =
+			VAR CurrentValue = AVERAGE(fact_global_climate[methane_ch4_trend_ppb])
+			VAR Baseline1983 = CALCULATE(AVERAGE(fact_global_climate[methane_ch4_trend_ppb]), REMOVEFILTERS(fact_global_climate), REMOVEFILTERS(dim_year), fact_global_climate[year] = 1983)
+			RETURN DIVIDE(CurrentValue, Baseline1983) * 100
+		formatString: 0.0
+		displayFolder: 04 Global Climate
+		lineageTag: 6d63b38e-4a10-9c22-8f1a-c4dc766a0463
+
+	measure 'N2O Trend Index' =
+			VAR CurrentValue = AVERAGE(fact_global_climate[nitrous_n2o_trend_ppb])
+			VAR Baseline2001 = CALCULATE(AVERAGE(fact_global_climate[nitrous_n2o_trend_ppb]), REMOVEFILTERS(fact_global_climate), REMOVEFILTERS(dim_year), fact_global_climate[year] = 2001)
+			RETURN DIVIDE(CurrentValue, Baseline2001) * 100
+		formatString: 0.0
+		displayFolder: 04 Global Climate
+		lineageTag: a0b2d687-4a10-9c22-8f1a-8ec0568a1c3f
+
+	measure 'CFC-12 Index' =
+			VAR CurrentValue = AVERAGE(fact_global_climate[cfc12_ppt])
+			VAR Baseline1979 = CALCULATE(AVERAGE(fact_global_climate[cfc12_ppt]), REMOVEFILTERS(fact_global_climate), REMOVEFILTERS(dim_year), fact_global_climate[year] = 1979)
+			RETURN DIVIDE(CurrentValue, Baseline1979) * 100
+		formatString: 0.0
+		displayFolder: 04 Global Climate
+		lineageTag: 8cc15a7f-4a10-9c22-8f1a-575e0d4103b0
+
+	measure 'Temperature 12M Rolling Average' = CALCULATE(AVERAGE(fact_global_climate[temp_change_c]), DATESINPERIOD(fact_global_climate[record_date], MAX(fact_global_climate[record_date]), -12, MONTH))
+		formatString: +0.00" °C";-0.00" °C";0.00" °C"
+		displayFolder: 04 Global Climate
+		lineageTag: ef1c0b9a-4a10-9c22-8f1a-57938697b660
+
+	measure 'Annual CO2-Temperature Correlation' =
+			VAR Data = FILTER(ALL('Annual Climate Scatter'), 'Annual Climate Scatter'[year] <= 2025 && NOT ISBLANK('Annual Climate Scatter'[Annual CO2 Mean]) && NOT ISBLANK('Annual Climate Scatter'[Annual Temperature Mean]))
+			VAR MeanX = AVERAGEX(Data, 'Annual Climate Scatter'[Annual CO2 Mean])
+			VAR MeanY = AVERAGEX(Data, 'Annual Climate Scatter'[Annual Temperature Mean])
+			VAR Num = SUMX(Data, ('Annual Climate Scatter'[Annual CO2 Mean] - MeanX) * ('Annual Climate Scatter'[Annual Temperature Mean] - MeanY))
+			VAR Den = SQRT(SUMX(Data, POWER('Annual Climate Scatter'[Annual CO2 Mean] - MeanX, 2)) * SUMX(Data, POWER('Annual Climate Scatter'[Annual Temperature Mean] - MeanY, 2)))
+			RETURN DIVIDE(Num, Den)
+		formatString: 0.000
+		displayFolder: 04 Global Climate
+		lineageTag: 4523c272-4a10-9c22-8f1a-cc2ca2f94107
+
+	measure 'Annual CO2-Temperature R2' = POWER([Annual CO2-Temperature Correlation], 2)
+		formatString: 0.000
+		displayFolder: 04 Global Climate
+		lineageTag: 4ea0efc1-4a10-9c22-8f1a-540d4c90d51c
+
+	measure 'Annual Data Points' = COUNTROWS(FILTER(ALL('Annual Climate Scatter'), 'Annual Climate Scatter'[year] <= 2025 && NOT ISBLANK('Annual Climate Scatter'[Annual CO2 Mean]) && NOT ISBLANK('Annual Climate Scatter'[Annual Temperature Mean])))
+		formatString: 0
+		displayFolder: 04 Global Climate
+		lineageTag: c1417553-4a10-9c22-8f1a-65566afb6b38
+
+	measure 'Annual Year Range' = FORMAT(MIN('Annual Climate Scatter'[year]), "0") & " - " & FORMAT(MAX('Annual Climate Scatter'[year]), "0")
+		displayFolder: 04 Global Climate
+		lineageTag: 836f9c1f-4a10-9c22-8f1a-9b2125a87a1c
+
+	measure 'Annual Coupling Details' = "R² = " & FORMAT([Annual CO2-Temperature R2], "0.000") & " · N = " & FORMAT([Annual Data Points], "0") & " years"
+		displayFolder: 04 Global Climate
+		lineageTag: cacff381-4a10-9c22-8f1a-d1e730f50c13
+
+	measure 'Total GDP' = CALCULATE(SUM(fact_country_economy[real_gdp_usd]), dim_locations[location_type] = "country")
+		formatString: $#,##0,,.00"T"
+		displayFolder: 05 Economy & LULUCF
+		lineageTag: 0f376bf1-4a10-9c22-8f1a-f4617bc8684f
+
+	measure 'Previous Year GDP' =
+			VAR CurrentYear = MAX(dim_year[year])
+			RETURN CALCULATE([Total GDP], REMOVEFILTERS(dim_year), dim_year[year] = CurrentYear - 1)
+		formatString: $#,##0,,.00"T"
+		displayFolder: 05 Economy & LULUCF
+		lineageTag: fd2fa466-4a10-9c22-8f1a-48850dd09606
+
+	measure 'GDP Growth' = [Total GDP] - [Previous Year GDP]
+		formatString: $#,##0,,.00"T"
+		displayFolder: 05 Economy & LULUCF
+		lineageTag: 21486798-4a10-9c22-8f1a-779e2c18d5a7
+
+	measure 'GDP Growth %' = DIVIDE([GDP Growth], [Previous Year GDP])
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 05 Economy & LULUCF
+		lineageTag: 79d5e435-4a10-9c22-8f1a-0daa6b4a1b65
+
+	measure 'Average GDP per Country' = CALCULATE(AVERAGE(fact_country_economy[real_gdp_usd]), dim_locations[location_type] = "country")
+		formatString: $#,##0,.0"B"
+		displayFolder: 05 Economy & LULUCF
+		lineageTag: 6d16eeb6-4a10-9c22-8f1a-88164de1e205
+
+	measure 'Total Population' = CALCULATE(SUM(fact_country_economy[population]), dim_locations[location_type] = "country")
+		formatString: #,##0
+		displayFolder: 05 Economy & LULUCF
+		lineageTag: 99935fa7-4a10-9c22-8f1a-808f26d7510e
+
+	measure 'Previous Year Population' =
+			VAR CurrentYear = MAX(dim_year[year])
+			RETURN CALCULATE([Total Population], REMOVEFILTERS(dim_year), dim_year[year] = CurrentYear - 1)
+		formatString: #,##0
+		displayFolder: 05 Economy & LULUCF
+		lineageTag: a0b7b7c2-4a10-9c22-8f1a-48232f41ac9f
+
+	measure 'Population Growth' = [Total Population] - [Previous Year Population]
+		formatString: #,##0
+		displayFolder: 05 Economy & LULUCF
+		lineageTag: 2142daf2-4a10-9c22-8f1a-a72e95bd01db
+
+	measure 'Population Growth %' = DIVIDE([Population Growth], [Previous Year Population])
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 05 Economy & LULUCF
+		lineageTag: 669c7598-4a10-9c22-8f1a-643c56d4189c
+
+	measure 'Economy GHG Emissions' = CALCULATE(SUM(fact_country_economy[total_ghg_mt]), dim_locations[location_type] = "country")
+		formatString: #,##0.0" Mt"
+		displayFolder: 05 Economy & LULUCF
+		lineageTag: ad5d579d-4a10-9c22-8f1a-ba508b95acee
+
+	measure 'GHG Emissions per Capita' = DIVIDE([Economy GHG Emissions] * 1000000, [Total Population])
+		formatString: 0.00" t"
+		displayFolder: 05 Economy & LULUCF
+		lineageTag: ffbf5de4-4a10-9c22-8f1a-be233c0dc41f
+
+	measure 'Average GHG per Person' = CALCULATE(AVERAGE(fact_country_economy[ghg_per_person_t]), dim_locations[location_type] = "country")
+		formatString: 0.00" t"
+		displayFolder: 05 Economy & LULUCF
+		lineageTag: 29e2924c-4a10-9c22-8f1a-09de82c015b0
+
+	measure 'GHG Emissions per GDP' = DIVIDE([Economy GHG Emissions] * 1000000000, [Total GDP])
+		formatString: 0.000" kg/$"
+		displayFolder: 05 Economy & LULUCF
+		lineageTag: a8ca4b83-4a10-9c22-8f1a-309f590e5247
+
+	measure 'Average GHG per GDP' = CALCULATE(AVERAGE(fact_country_economy[ghg_per_gdp_kg]), dim_locations[location_type] = "country")
+		formatString: 0.000" kg/$"
+		displayFolder: 05 Economy & LULUCF
+		lineageTag: f28549f4-4a10-9c22-8f1a-cb1247f0f77e
+
+	measure 'Total Land Use CO2' = CALCULATE(SUM(fact_country_economy[land_use_co2_tgc]), dim_locations[location_type] = "country")
+		formatString: +0.00" Tg C";-0.00" Tg C";0.00" Tg C"
+		displayFolder: 05 Economy & LULUCF
+		lineageTag: 3015fb42-4a10-9c22-8f1a-036bb6409d48
+
+	measure 'Latest Economy Year' = CALCULATE(MAX(fact_country_economy[year]), REMOVEFILTERS(dim_year), NOT ISBLANK(fact_country_economy[real_gdp_usd]))
+		formatString: 0
+		displayFolder: 05 Economy & LULUCF
+		lineageTag: 23e76743-4a10-9c22-8f1a-5a7aea9bb973
+
+	measure 'Global GDP Latest ($T)' =
+			VAR Yr = [Latest Economy Year]
+			RETURN DIVIDE(CALCULATE([Total GDP], REMOVEFILTERS(dim_year), dim_year[year] = Yr), 1000000000000)
+		formatString: $#,##0.0" T"
+		displayFolder: 05 Economy & LULUCF
+		lineageTag: a22c0947-4a10-9c22-8f1a-629b5b80be83
+
+	measure 'Global GHG per Capita Latest' =
+			VAR Yr = [Latest Economy Year]
+			RETURN CALCULATE([GHG Emissions per Capita], REMOVEFILTERS(dim_year), dim_year[year] = Yr)
+		formatString: 0.00" t/person"
+		displayFolder: 05 Economy & LULUCF
+		lineageTag: 207ed4e6-4a10-9c22-8f1a-146c8f6817d9
+
+	measure 'Global Carbon Intensity (kg/$)' =
+			VAR Yr = [Latest Economy Year]
+			RETURN CALCULATE([GHG Emissions per GDP], REMOVEFILTERS(dim_year), dim_year[year] = Yr)
+		formatString: 0.000" kg/$"
+		displayFolder: 05 Economy & LULUCF
+		lineageTag: f1ec4795-4a10-9c22-8f1a-4143d0afb45f
+
+	measure 'LULUCF Mean 2015-2024 (Tg C)' = CALCULATE(AVERAGE(fact_country_economy[land_use_co2_tgc]), REMOVEFILTERS(dim_year), dim_year[year] >= 2015 && dim_year[year] <= 2024, dim_locations[location_type] = "country")
+		formatString: +0.0" Tg C";-0.0" Tg C";0.0" Tg C"
+		displayFolder: 05 Economy & LULUCF
+		lineageTag: df2babe7-4a10-9c22-8f1a-a619733a57a0
+
+	measure 'LULUCF Top/Bottom 8 Flag' =
+			VAR Cur = [LULUCF Mean 2015-2024 (Tg C)]
+			VAR EmitRank = RANKX(FILTER(ALL(dim_locations), dim_locations[location_type] = "country" && [LULUCF Mean 2015-2024 (Tg C)] > 0), [LULUCF Mean 2015-2024 (Tg C)], , DESC, DENSE)
+			VAR SinkRank = RANKX(FILTER(ALL(dim_locations), dim_locations[location_type] = "country" && [LULUCF Mean 2015-2024 (Tg C)] < 0), [LULUCF Mean 2015-2024 (Tg C)], , ASC, DENSE)
+			RETURN IF(NOT ISBLANK(Cur) && ((Cur > 0 && EmitRank <= 8) || (Cur < 0 && SinkRank <= 8)), 1, BLANK())
+		formatString: 0
+		displayFolder: 05 Economy & LULUCF
+		lineageTag: 342314a4-4a10-9c22-8f1a-afb8116680bd
+
+	measure 'LULUCF Bar Color' = IF([LULUCF Mean 2015-2024 (Tg C)] < 0, "#34d399", "#f87171")
+		displayFolder: 05 Economy & LULUCF
+		lineageTag: 49cc2460-4a10-9c22-8f1a-6c2e681e1f3e
+
+	measure 'Net Carbon Sinks Count' = COUNTROWS(FILTER(VALUES(dim_locations[location_code]), CALCULATE(MAX(dim_locations[location_type])) = "country" && [LULUCF Mean 2015-2024 (Tg C)] < 0))
+		formatString: 0
+		displayFolder: 05 Economy & LULUCF
+		lineageTag: b2e4833d-4a10-9c22-8f1a-030c8dfe77dc
+
+	measure 'Net Land Emitters Count' = COUNTROWS(FILTER(VALUES(dim_locations[location_code]), CALCULATE(MAX(dim_locations[location_type])) = "country" && [LULUCF Mean 2015-2024 (Tg C)] > 0))
+		formatString: 0
+		displayFolder: 05 Economy & LULUCF
+		lineageTag: 18d6e97b-4a10-9c22-8f1a-2f45d72028f6
+
+	measure 'Sinks vs Emitters KPI' = [Net Carbon Sinks Count] & " sinks · " & [Net Land Emitters Count] & " emitters"
+		displayFolder: 05 Economy & LULUCF
+		lineageTag: 26c6d693-4a10-9c22-8f1a-fe169267a03e
+
+	measure 'Per Capita GHG 2025' =
+			VAR Yr = [Latest Available Year]
+			RETURN CALCULATE([GHG Emissions per Capita], REMOVEFILTERS(dim_year), dim_year[year] = Yr)
+		formatString: 0.0" t"
+		displayFolder: 05 Economy & LULUCF
+		lineageTag: 03193f77-4a10-9c22-8f1a-8727e511904b
+
+	measure 'Per Capita Rank Latest' = RANKX(FILTER(ALL(dim_locations), dim_locations[location_type] = "country" && NOT ISBLANK([Per Capita GHG 2025])), [Per Capita GHG 2025], , DESC, DENSE)
+		formatString: 0
+		displayFolder: 05 Economy & LULUCF
+		lineageTag: 54caf8d9-4a10-9c22-8f1a-669e82404e34
+
+	measure 'GHG Growth 2005-2025 %' =
+			VAR V2025 = CALCULATE([Total GHG Emissions], REMOVEFILTERS(dim_year), dim_year[year] = 2025)
+			VAR V2005 = CALCULATE([Total GHG Emissions], REMOVEFILTERS(dim_year), dim_year[year] = 2005)
+			RETURN DIVIDE(V2025 - V2005, V2005)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 05 Economy & LULUCF
+		lineageTag: 10ffb680-4a10-9c22-8f1a-07541b38039b
+
+	measure 'Total Energy Consumption' = CALCULATE(SUM(fact_country_energy[energy_use_twh]), dim_locations[location_type] = "country")
+		formatString: #,##0.0" TWh"
+		displayFolder: 06 Energy & Grid
+		lineageTag: b2eba716-4a10-9c22-8f1a-f8bd15f047c3
+
+	measure 'Total Electricity Generated' = CALCULATE(SUM(fact_country_energy[electricity_generated_twh]), dim_locations[location_type] = "country")
+		formatString: #,##0.0" TWh"
+		displayFolder: 06 Energy & Grid
+		lineageTag: d175c53b-4a10-9c22-8f1a-b8b94b2bce1d
+
+	measure 'Total Electricity Demand' = CALCULATE(SUM(fact_country_energy[electricity_demand_twh]), dim_locations[location_type] = "country")
+		formatString: #,##0.0" TWh"
+		displayFolder: 06 Energy & Grid
+		lineageTag: f89d8882-4a10-9c22-8f1a-d35b41aad5f9
+
+	measure 'Energy-Related GHG Emissions' = CALCULATE(SUM(fact_country_energy[energy_ghg_mt]), dim_locations[location_type] = "country")
+		formatString: #,##0.0" Mt"
+		displayFolder: 06 Energy & Grid
+		lineageTag: aefd7f85-4a10-9c22-8f1a-2b071b8ee5fb
+
+	measure 'Average Energy per Person' = CALCULATE(AVERAGE(fact_country_energy[energy_per_person_kwh]), dim_locations[location_type] = "country")
+		formatString: #,##0" kWh"
+		displayFolder: 06 Energy & Grid
+		lineageTag: 3507038a-4a10-9c22-8f1a-55ebae680635
+
+	measure 'Average Energy per GDP' = CALCULATE(AVERAGE(fact_country_energy[energy_per_gdp]), dim_locations[location_type] = "country")
+		formatString: 0.000
+		displayFolder: 06 Energy & Grid
+		lineageTag: 27b230fc-4a10-9c22-8f1a-25d9d877145c
+
+	measure 'Renewable Electricity %' = DIVIDE(CALCULATE(AVERAGE(fact_country_energy[renewables_elec_pct]), dim_locations[location_type] = "country"), 100)
+		formatString: 0.0%
+		displayFolder: 06 Energy & Grid
+		lineageTag: 1cd03725-4a10-9c22-8f1a-b4cdfa10b2ef
+
+	measure 'Renewable Energy %' = DIVIDE(CALCULATE(AVERAGE(fact_country_energy[renewables_energy_pct]), dim_locations[location_type] = "country"), 100)
+		formatString: 0.0%
+		displayFolder: 06 Energy & Grid
+		lineageTag: 87a8144b-4a10-9c22-8f1a-3ac027728508
+
+	measure 'Low Carbon Electricity %' = DIVIDE(CALCULATE(AVERAGE(fact_country_energy[low_carbon_elec_pct]), dim_locations[location_type] = "country"), 100)
+		formatString: 0.0%
+		displayFolder: 06 Energy & Grid
+		lineageTag: 686f7884-4a10-9c22-8f1a-67fe86035ae1
+
+	measure 'Low Carbon Energy %' = DIVIDE(CALCULATE(AVERAGE(fact_country_energy[low_carbon_energy_pct]), dim_locations[location_type] = "country"), 100)
+		formatString: 0.0%
+		displayFolder: 06 Energy & Grid
+		lineageTag: a333ad34-4a10-9c22-8f1a-4ed19872169b
+
+	measure 'Fossil Electricity %' = DIVIDE(CALCULATE(AVERAGE(fact_country_energy[fossil_elec_pct]), dim_locations[location_type] = "country"), 100)
+		formatString: 0.0%
+		displayFolder: 06 Energy & Grid
+		lineageTag: 381b3d97-4a10-9c22-8f1a-c45d57e5d0b1
+
+	measure 'Coal Electricity %' = DIVIDE(CALCULATE(AVERAGE(fact_country_energy[coal_elec_pct]), dim_locations[location_type] = "country"), 100)
+		formatString: 0.0%
+		displayFolder: 06 Energy & Grid
+		lineageTag: 0d3e2532-4a10-9c22-8f1a-9e642015da63
+
+	measure 'Gas Electricity %' = DIVIDE(CALCULATE(AVERAGE(fact_country_energy[gas_elec_pct]), dim_locations[location_type] = "country"), 100)
+		formatString: 0.0%
+		displayFolder: 06 Energy & Grid
+		lineageTag: e8ce6bee-4a10-9c22-8f1a-cfb89e991930
+
+	measure 'Oil Electricity %' = DIVIDE(CALCULATE(AVERAGE(fact_country_energy[oil_elec_pct]), dim_locations[location_type] = "country"), 100)
+		formatString: 0.0%
+		displayFolder: 06 Energy & Grid
+		lineageTag: eec8ff2b-4a10-9c22-8f1a-cee474a3854e
+
+	measure 'Solar Electricity %' = DIVIDE(CALCULATE(AVERAGE(fact_country_energy[solar_elec_pct]), dim_locations[location_type] = "country"), 100)
+		formatString: 0.0%
+		displayFolder: 06 Energy & Grid
+		lineageTag: 72593c3e-4a10-9c22-8f1a-fb039e3a500e
+
+	measure 'Wind Electricity %' = DIVIDE(CALCULATE(AVERAGE(fact_country_energy[wind_elec_pct]), dim_locations[location_type] = "country"), 100)
+		formatString: 0.0%
+		displayFolder: 06 Energy & Grid
+		lineageTag: 87bfd22b-4a10-9c22-8f1a-762f2b48b412
+
+	measure 'Hydro Electricity %' = DIVIDE(CALCULATE(AVERAGE(fact_country_energy[hydro_elec_pct]), dim_locations[location_type] = "country"), 100)
+		formatString: 0.0%
+		displayFolder: 06 Energy & Grid
+		lineageTag: c0137351-4a10-9c22-8f1a-b43a847b8d28
+
+	measure 'Nuclear Electricity %' = DIVIDE(CALCULATE(AVERAGE(fact_country_energy[nuclear_elec_pct]), dim_locations[location_type] = "country"), 100)
+		formatString: 0.0%
+		displayFolder: 06 Energy & Grid
+		lineageTag: 1af409e9-4a10-9c22-8f1a-d011562c473d
+
+	measure 'Average Grid Carbon Intensity' = CALCULATE(AVERAGE(fact_country_energy[grid_carbon_intensity_g_kwh]), dim_locations[location_type] = "country")
+		formatString: #,##0.0" g/kWh"
+		displayFolder: 06 Energy & Grid
+		lineageTag: 85155f56-4a10-9c22-8f1a-abcbb9ebf590
+
+	measure 'Electricity Generation Gap' = [Total Electricity Demand] - [Total Electricity Generated]
+		formatString: #,##0.0" TWh"
+		displayFolder: 06 Energy & Grid
+		lineageTag: 240e0694-4a10-9c22-8f1a-074328d425fe
+
+	measure 'Electricity Demand Coverage %' = DIVIDE([Total Electricity Generated], [Total Electricity Demand])
+		formatString: 0.0%
+		displayFolder: 06 Energy & Grid
+		lineageTag: 7dfa7240-4a10-9c22-8f1a-d0b62e7af8fc
+
+	measure 'World Grid CI 2023' = CALCULATE(AVERAGE(fact_country_energy[grid_carbon_intensity_g_kwh]), REMOVEFILTERS(dim_locations), REMOVEFILTERS(dim_year), dim_locations[location_code] = "WLD", dim_year[year] = 2023)
+		formatString: #,##0.0" g/kWh"
+		displayFolder: 06 Energy & Grid
+		lineageTag: 8f92bb7f-4a10-9c22-8f1a-10d831197e72
+
+	measure 'World Grid CI Change vs 2000 %' =
+			VAR V2023 = [World Grid CI 2023]
+			VAR V2000 = CALCULATE(AVERAGE(fact_country_energy[grid_carbon_intensity_g_kwh]), REMOVEFILTERS(dim_locations), REMOVEFILTERS(dim_year), dim_locations[location_code] = "WLD", dim_year[year] = 2000)
+			RETURN DIVIDE(V2023 - V2000, V2000)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 06 Energy & Grid
+		lineageTag: b2f3f5fc-4a10-9c22-8f1a-3da38665dd74
+
+	measure 'World Solar + Wind Share 2023 %' = CALCULATE(DIVIDE(AVERAGE(fact_country_energy[solar_elec_pct]) + AVERAGE(fact_country_energy[wind_elec_pct]), 100), REMOVEFILTERS(dim_locations), REMOVEFILTERS(dim_year), dim_locations[location_code] = "WLD", dim_year[year] = 2023)
+		formatString: 0.0%
+		displayFolder: 06 Energy & Grid
+		lineageTag: 5a486ae7-4a10-9c22-8f1a-203ebe8a7dfb
+
+	measure 'World Solar + Wind Multiple vs 2000' =
+			VAR V2023 = [World Solar + Wind Share 2023 %]
+			VAR V2000 = CALCULATE(DIVIDE(AVERAGE(fact_country_energy[solar_elec_pct]) + AVERAGE(fact_country_energy[wind_elec_pct]), 100), REMOVEFILTERS(dim_locations), REMOVEFILTERS(dim_year), dim_locations[location_code] = "WLD", dim_year[year] = 2000)
+			RETURN DIVIDE(V2023, V2000)
+		formatString: 0.0"×"
+		displayFolder: 06 Energy & Grid
+		lineageTag: a7b31981-4a10-9c22-8f1a-ea73e63fae44
+
+	measure 'Clean Tier Gap Ratio' =
+			VAR LowClean = CALCULATE(AVERAGE(fact_country_energy[grid_carbon_intensity_g_kwh]), REMOVEFILTERS(dim_year), dim_year[year] = 2023, dim_locations[location_type] = "country", fact_country_energy[clean_energy_tier] = "Low Clean (<20%)")
+			VAR CleanLeader = CALCULATE(AVERAGE(fact_country_energy[grid_carbon_intensity_g_kwh]), REMOVEFILTERS(dim_year), dim_year[year] = 2023, dim_locations[location_type] = "country", fact_country_energy[clean_energy_tier] = "Clean Leader (>50%)")
+			RETURN DIVIDE(LowClean, CleanLeader)
+		formatString: 0.0"×"
+		displayFolder: 06 Energy & Grid
+		lineageTag: 613710ee-4a10-9c22-8f1a-ab39180a7edc
+
+	measure 'Coal Tier Gap Ratio' =
+			VAR HighCoal = CALCULATE(AVERAGE(fact_country_energy[grid_carbon_intensity_g_kwh]), REMOVEFILTERS(dim_year), dim_year[year] = 2023, dim_locations[location_type] = "country", fact_country_energy[coal_tier] = "High Coal (>30%)")
+			VAR LowCoal = CALCULATE(AVERAGE(fact_country_energy[grid_carbon_intensity_g_kwh]), REMOVEFILTERS(dim_year), dim_year[year] = 2023, dim_locations[location_type] = "country", fact_country_energy[coal_tier] = "Low Coal (<5%)")
+			RETURN DIVIDE(HighCoal, LowCoal)
+		formatString: 0.0"×"
+		displayFolder: 06 Energy & Grid
+		lineageTag: 3c5e9394-4a10-9c22-8f1a-e7035c9e2ad5
+
+	measure 'World Coal Share %' = DIVIDE(CALCULATE(AVERAGE(fact_country_energy[coal_elec_pct]), REMOVEFILTERS(dim_locations), dim_locations[location_code] = "WLD"), 100)
+		formatString: 0.0%
+		displayFolder: 06 Energy & Grid
+		lineageTag: 3c7e1d28-4a10-9c22-8f1a-054f278bd108
+
+	measure 'World Gas Share %' = DIVIDE(CALCULATE(AVERAGE(fact_country_energy[gas_elec_pct]), REMOVEFILTERS(dim_locations), dim_locations[location_code] = "WLD"), 100)
+		formatString: 0.0%
+		displayFolder: 06 Energy & Grid
+		lineageTag: 86a9c253-4a10-9c22-8f1a-78b4cc986a55
+
+	measure 'World Solar + Wind Share %' = DIVIDE(CALCULATE(AVERAGE(fact_country_energy[solar_elec_pct]) + AVERAGE(fact_country_energy[wind_elec_pct]), REMOVEFILTERS(dim_locations), dim_locations[location_code] = "WLD"), 100)
+		formatString: 0.0%
+		displayFolder: 06 Energy & Grid
+		lineageTag: 5416a7c9-4a10-9c22-8f1a-32bdb4980a2f
+
+	measure 'World Nuclear Share %' = DIVIDE(CALCULATE(AVERAGE(fact_country_energy[nuclear_elec_pct]), REMOVEFILTERS(dim_locations), dim_locations[location_code] = "WLD"), 100)
+		formatString: 0.0%
+		displayFolder: 06 Energy & Grid
+		lineageTag: 92dce381-4a10-9c22-8f1a-bf31a3a477af
+
+	measure 'Country Grid CI 2023' = CALCULATE(AVERAGE(fact_country_energy[grid_carbon_intensity_g_kwh]), REMOVEFILTERS(dim_year), dim_year[year] = 2023, dim_locations[location_type] = "country")
+		formatString: #,##0.0" g/kWh"
+		displayFolder: 06 Energy & Grid
+		lineageTag: f4021bb8-4a10-9c22-8f1a-24f8740ee68e
+
+	measure 'Country Elec per Person 2023' = CALCULATE(AVERAGE(fact_country_energy[electricity_per_person_kwh]), REMOVEFILTERS(dim_year), dim_year[year] = 2023, dim_locations[location_type] = "country")
+		formatString: #,##0" kWh"
+		displayFolder: 06 Energy & Grid
+		lineageTag: 74b5badb-4a10-9c22-8f1a-3101857ea236
+
+	measure 'Tier Grid CI 2023' = CALCULATE(AVERAGE(fact_country_energy[grid_carbon_intensity_g_kwh]), REMOVEFILTERS(dim_year), dim_year[year] = 2023, dim_locations[location_type] = "country")
+		formatString: #,##0.0" g/kWh"
+		displayFolder: 06 Energy & Grid
+		lineageTag: 86fe080b-4a10-9c22-8f1a-b6c59db2dd7e
+
+	measure 'Egypt GHG 2025 (Mt)' = CALCULATE(SUM(fact_country_emissions[total_ghg_mt]), REMOVEFILTERS(dim_locations), REMOVEFILTERS(dim_year), dim_locations[location_code] = "EGY", dim_year[year] = 2025)
+		formatString: #,##0.0" Mt"
+		displayFolder: 07 Egypt Spotlight
+		lineageTag: ecda3bec-4a10-9c22-8f1a-2fa7d9095986
+
+	measure 'Egypt YoY Growth %' =
+			VAR V2025 = [Egypt GHG 2025 (Mt)]
+			VAR V2024 = CALCULATE(SUM(fact_country_emissions[total_ghg_mt]), REMOVEFILTERS(dim_locations), REMOVEFILTERS(dim_year), dim_locations[location_code] = "EGY", dim_year[year] = 2024)
+			RETURN DIVIDE(V2025 - V2024, V2024)
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 07 Egypt Spotlight
+		lineageTag: 81384f58-4a10-9c22-8f1a-7feb9da20276
+
+	measure 'Egypt Global Share %' =
+			VAR EGY2025 = [Egypt GHG 2025 (Mt)]
+			VAR WLD2025 = CALCULATE(SUM(fact_global_benchmarks[emissions_mt]), REMOVEFILTERS(dim_year), fact_global_benchmarks[location_code] = "GLOBAL TOTAL", fact_global_benchmarks[record_type] = "total", dim_year[year] = 2025)
+			RETURN DIVIDE(EGY2025, WLD2025)
+		formatString: 0.00%
+		displayFolder: 07 Egypt Spotlight
+		lineageTag: 7e955265-4a10-9c22-8f1a-68dd70be4b44
+
+	measure 'Egypt Global Rank 2025' = CALCULATE([Country Rank Latest Year], REMOVEFILTERS(dim_locations), REMOVEFILTERS(dim_year), dim_locations[location_code] = "EGY")
+		formatString: \#0
+		displayFolder: 07 Egypt Spotlight
+		lineageTag: d50c12d6-4a10-9c22-8f1a-379ab1b879bb
+
+	measure 'Egypt Growth Since 1970 %' =
+			VAR V2025 = [Egypt GHG 2025 (Mt)]
+			VAR V1970 = CALCULATE(SUM(fact_country_emissions[total_ghg_mt]), REMOVEFILTERS(dim_locations), REMOVEFILTERS(dim_year), dim_locations[location_code] = "EGY", dim_year[year] = 1970)
+			RETURN DIVIDE(V2025 - V1970, V1970)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 07 Egypt Spotlight
+		lineageTag: 6479a66e-4a10-9c22-8f1a-d46064f0e021
+
+	measure 'Egypt Grid CI 2023' = CALCULATE(AVERAGE(fact_country_energy[grid_carbon_intensity_g_kwh]), REMOVEFILTERS(dim_locations), REMOVEFILTERS(dim_year), dim_locations[location_code] = "EGY", dim_year[year] = 2023)
+		formatString: #,##0.0" g/kWh"
+		displayFolder: 07 Egypt Spotlight
+		lineageTag: 92e8b995-4a10-9c22-8f1a-94151426e1c3
+
+	measure 'Egypt Fossil Elec Share 2023 %' = DIVIDE(CALCULATE(AVERAGE(fact_country_energy[fossil_elec_pct]), REMOVEFILTERS(dim_locations), REMOVEFILTERS(dim_year), dim_locations[location_code] = "EGY", dim_year[year] = 2023), 100)
+		formatString: 0.0%
+		displayFolder: 07 Egypt Spotlight
+		lineageTag: 41709300-4a10-9c22-8f1a-929ebf8c2043
+
+	measure 'Egypt Sector Share 2025 %' = CALCULATE([Sector Share %], REMOVEFILTERS(dim_locations), REMOVEFILTERS(dim_year), dim_locations[location_code] = "EGY", dim_year[year] = 2025)
+		formatString: 0.0%
+		displayFolder: 07 Egypt Spotlight
+		lineageTag: cbf4e1f4-4a10-9c22-8f1a-2d3d601af9fb
+
+	measure 'Egypt Sector Growth 2005-2025 %' =
+			VAR V2025 = CALCULATE([Emissions by Sector Historical], REMOVEFILTERS(dim_locations), REMOVEFILTERS(dim_year), dim_locations[location_code] = "EGY", dim_year[year] = 2025)
+			VAR V2005 = CALCULATE([Emissions by Sector Historical], REMOVEFILTERS(dim_locations), REMOVEFILTERS(dim_year), dim_locations[location_code] = "EGY", dim_year[year] = 2005)
+			RETURN DIVIDE(V2025 - V2005, V2005)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 07 Egypt Spotlight
+		lineageTag: 8042f3a1-4a10-9c22-8f1a-5939b1b543e9
+
+	measure 'Egypt Natural Gas Elec %' = DIVIDE(CALCULATE(AVERAGE(fact_country_energy[gas_elec_pct]), REMOVEFILTERS(dim_locations), dim_locations[location_code] = "EGY"), 100)
+		formatString: 0.0%
+		displayFolder: 07 Egypt Spotlight
+		lineageTag: f26c6b04-4a10-9c22-8f1a-bc349de54ca7
+
+	measure 'Egypt Oil Elec %' = DIVIDE(CALCULATE(AVERAGE(fact_country_energy[oil_elec_pct]), REMOVEFILTERS(dim_locations), dim_locations[location_code] = "EGY"), 100)
+		formatString: 0.0%
+		displayFolder: 07 Egypt Spotlight
+		lineageTag: d7e49610-4a10-9c22-8f1a-40244d0ff47b
+
+	measure 'Egypt Hydro Elec %' = DIVIDE(CALCULATE(AVERAGE(fact_country_energy[hydro_elec_pct]), REMOVEFILTERS(dim_locations), dim_locations[location_code] = "EGY"), 100)
+		formatString: 0.0%
+		displayFolder: 07 Egypt Spotlight
+		lineageTag: 6e929634-4a10-9c22-8f1a-3b8619e13c18
+
+	measure 'Egypt Wind Elec %' = DIVIDE(CALCULATE(AVERAGE(fact_country_energy[wind_elec_pct]), REMOVEFILTERS(dim_locations), dim_locations[location_code] = "EGY"), 100)
+		formatString: 0.0%
+		displayFolder: 07 Egypt Spotlight
+		lineageTag: 44676322-4a10-9c22-8f1a-82686e5d6582
+
+	measure 'Egypt Solar Elec %' = DIVIDE(CALCULATE(AVERAGE(fact_country_energy[solar_elec_pct]), REMOVEFILTERS(dim_locations), dim_locations[location_code] = "EGY"), 100)
+		formatString: 0.0%
+		displayFolder: 07 Egypt Spotlight
+		lineageTag: caa7e081-4a10-9c22-8f1a-d2072871285a
+
+	measure 'Egypt Grid CI Trend' = CALCULATE(AVERAGE(fact_country_energy[grid_carbon_intensity_g_kwh]), REMOVEFILTERS(dim_locations), dim_locations[location_code] = "EGY")
+		formatString: #,##0.0" g/kWh"
+		displayFolder: 07 Egypt Spotlight
+		lineageTag: 1ee4dd16-4a10-9c22-8f1a-a56c5d2fa409
+
+	partition Measures_ = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

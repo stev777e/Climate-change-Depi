@@ -1,0 +1,37 @@
+table 'Gas Categories'
+	lineageTag: 30c02b60-e0a7-4d4a-a755-ab5f7c0a3757
+
+	column Gas
+		lineageTag: 8b82d214-5a4b-4ad3-a1b1-79ead20fbf1b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Gas]
+		sortByColumn: SortOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column SortOrder
+		formatString: 0
+		lineageTag: de6cfbc6-a1a9-489d-8bf8-089719150f87
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [SortOrder]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Gas Categories' = calculated
+		mode: import
+		source =
+				DATATABLE(
+				    "Gas", STRING,
+				    "SortOrder", INTEGER,
+				    {
+				        {"CO2", 1},
+				        {"CH4", 2},
+				        {"N2O", 3},
+				        {"F-gases", 4}
+				    }
+				)
+
+	annotation PBI_Id = 1a365c234f31448fa4d33ae4c7ba4830
+

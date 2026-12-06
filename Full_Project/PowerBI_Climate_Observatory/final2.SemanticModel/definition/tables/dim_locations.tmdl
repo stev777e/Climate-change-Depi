@@ -1,0 +1,39 @@
+table dim_locations
+	lineageTag: 865a6544-31f9-4e8f-8d08-5925f1ede165
+
+	column location_code
+		dataType: string
+		lineageTag: e8ef71a9-4ffa-4111-b4df-7e00e1dc479d
+		summarizeBy: none
+		sourceColumn: location_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_name
+		dataType: string
+		lineageTag: dfc2bf8d-d984-4cbb-a93a-b6646ea1ecb1
+		summarizeBy: none
+		sourceColumn: location_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_type
+		dataType: string
+		lineageTag: e2072888-f584-4283-9955-925fc98bc666
+		summarizeBy: none
+		sourceColumn: location_type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_locations = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Steven\Desktop\Full_Project\Full Project\tableau_exports\dim_locations.csv"),[Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"location_code", type text}, {"location_name", type text}, {"location_type", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,129 @@
+table fact_global_climate
+	lineageTag: b4601535-e201-4b38-807f-247ec98134a2
+
+	column record_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: dd215c1f-9f3e-4269-9e96-ceb78d6fc244
+		summarizeBy: none
+		sourceColumn: record_date
+
+		variation Variation
+			isDefault
+			relationship: 3f6719ec-8e4e-4478-b34c-451858db6eb5
+			defaultHierarchy: LocalDateTable_0816377f-b973-4d89-81d7-a899beca790a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 2d8df88a-3014-4b2f-b397-111a10417cbb
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: 5f493fdb-8c74-4be9-aa9f-2e1dbffc9eb1
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column temp_change_c
+		dataType: double
+		lineageTag: 66b69bf6-e1a9-4655-8862-8ec48c6fd6fe
+		summarizeBy: average
+		sourceColumn: temp_change_c
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column co2_ppm
+		dataType: double
+		lineageTag: 2c8454b2-87cc-4c43-89bd-801e1b61bed8
+		summarizeBy: average
+		sourceColumn: co2_ppm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column co2_trend_ppm
+		dataType: double
+		lineageTag: f92aeee5-1f31-4860-802d-0cdfad996ade
+		summarizeBy: average
+		sourceColumn: co2_trend_ppm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column methane_ch4_ppb
+		dataType: double
+		lineageTag: 42ef8be8-0047-4af7-8931-c73059485ea0
+		summarizeBy: average
+		sourceColumn: methane_ch4_ppb
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column methane_ch4_trend_ppb
+		dataType: double
+		lineageTag: 66117a77-ce17-4466-9869-647cec3b0a0e
+		summarizeBy: average
+		sourceColumn: methane_ch4_trend_ppb
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nitrous_n2o_ppb
+		dataType: double
+		lineageTag: 45b13a39-209d-4158-8d97-9848166e39ae
+		summarizeBy: average
+		sourceColumn: nitrous_n2o_ppb
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nitrous_n2o_trend_ppb
+		dataType: double
+		lineageTag: 23c67c93-5979-4da9-a620-ca3854722cbb
+		summarizeBy: average
+		sourceColumn: nitrous_n2o_trend_ppb
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cfc12_ppt
+		dataType: double
+		lineageTag: d3eb8663-7488-4ad5-b0b7-79bf578a7628
+		summarizeBy: average
+		sourceColumn: cfc12_ppt
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_global_climate = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Steven\Desktop\Full_Project\Full Project\tableau_exports\fact_global_climate.csv"),[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"record_date", type date}, {"year", Int64.Type}, {"month", Int64.Type}, {"temp_change_c", type number}, {"co2_ppm", type number}, {"co2_trend_ppm", type number}, {"methane_ch4_ppb", type number}, {"methane_ch4_trend_ppb", type number}, {"nitrous_n2o_ppb", type number}, {"nitrous_n2o_trend_ppb", type number}, {"cfc12_ppt", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tableau Page 5 &amp; Page 6 Fix Guide — Human Visual Checklist</title>
+<style>
+  :root {
+    --bg: #08121f;
+    --bg-grad: radial-gradient(circle at 12% 0%, #10253f 0%, #08121f 48%, #050b16 100%);
+    --card: #102136;
+    --card-soft: #172d48;
+    --border: #1e3a5f;
+    --border-bright: #2c5282;
+    --text: #e6f0fa;
+    --muted: #92adc8;
+    --dim: #6b87a4;
+    --gold: #f5c451;
+    --teal: #2dd4bf;
+    --cyan: #56b6c2;
+    --sky: #38bdf8;
+    --emerald: #34d399;
+    --amber: #fbbf24;
+    --coral: #f87171;
+    --plum-bad: #2a273f;
+    --pink-bad: #eb6f92;
+    --teal-bad: #051d25;
+    --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    background-image: var(--bg-grad);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 24px 20px 80px;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #0d1c33 0%, #102136 55%, #162a3d 100%);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 26px 28px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  .hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: rgba(245, 196, 81, 0.14);
+    color: var(--gold);
+    border: 1px solid rgba(245, 196, 81, 0.32);
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    margin: 0 0 8px;
+    font-size: clamp(22px, 3vw, 30px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .hero p {
+    margin: 0;
+    color: var(--muted);
+    max-width: 780px;
+    font-size: 14.5px;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .stat-pill {
+    background: rgba(8, 18, 31, 0.7);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    min-width: 112px;
+  }
+  .stat-pill .num {
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+  .stat-pill .lbl {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 3px;
+  }
+
+  /* Sticky Control Bar */
+  .toolbar {
+    position: sticky;
+    top: 10px;
+    z-index: 40;
+    background: rgba(16, 33, 54, 0.92);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-bright);
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-bottom: 22px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 230px;
+  }
+  .progress-track {
+    width: 150px;
+    height: 10px;
+    background: #08121f;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--teal), var(--emerald));
+    transition: width 0.25s ease;
+  }
+  .progress-text {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+  }
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--card-soft);
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 11px;
+    transition: all 0.15s ease;
+  }
+  button:hover {
+    border-color: var(--sky);
+    background: #1d395b;
+  }
+  button.active {
+    background: var(--gold);
+    color: #08121f;
+    border-color: var(--gold);
+    font-weight: 700;
+  }
+  button.ghost {
+    background: transparent;
+    color: var(--muted);
+  }
+  button.ghost:hover {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  /* Section Headings */
+  .section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 28px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-title h2 {
+    margin: 0;
+    font-size: 19px;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-sub {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* Palette & Visual Cheat Sheet */
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+  }
+  .panel h3 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .panel .hint {
+    margin: 0 0 12px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .swatch-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+    gap: 8px;
+  }
+  .swatch-btn {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    text-align: left;
+    padding: 7px 9px;
+    border-radius: 10px;
+    background: #0b1829;
+    border: 1px solid var(--border);
+  }
+  .swatch-btn:hover {
+    border-color: var(--gold);
+    background: #132740;
+  }
+  .swatch-chip {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    flex-shrink: 0;
+  }
+  .swatch-meta {
+    min-width: 0;
+  }
+  .swatch-hex {
+    display: block;
+    font-family: Consolas, "Cascadia Mono", monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .swatch-role {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Visual Diagrams: Page 6 Stack + KPI Reorder */
+  .diagrams-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .stack-compare {
+    display: grid;
+    grid-template-columns: 1fr 24px 1fr;
+    gap: 10px;
+    align-items: center;
+    margin-top: 10px;
+  }
+  .stack-box {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #08121f;
+  }
+  .stack-cap {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 6px 10px;
+    background: rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid var(--border);
+  }
+  .stack-layer {
+    padding: 7px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(8, 18, 31, 0.45);
+  }
+  .stack-layer:last-child { border-bottom: none; }
+  .arrow-mid {
+    text-align: center;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--gold);
+  }
+  .kpi-preview-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .kpi-mini {
+    background: #08121f;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 11px;
+  }
+  .kpi-mini .k-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .kpi-mini .k-val {
+    font-size: 17px;
+    font-weight: 800;
+    margin: 2px 0;
+  }
+  .kpi-mini .k-sub {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* Fix Cards */
+  .fix-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .fix-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--sky);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    transition: opacity 0.2s ease, border-color 0.2s ease;
+  }
+  .fix-card.p0 { border-left-color: var(--coral); }
+  .fix-card.p1 { border-left-color: var(--gold); }
+  .fix-card.p2 { border-left-color: var(--teal); }
+  .fix-card.is-done {
+    opacity: 0.56;
+    border-left-color: var(--emerald);
+  }
+  .fix-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .fix-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    flex: 1 1 420px;
+  }
+  .fix-check {
+    width: 21px;
+    height: 21px;
+    margin-top: 3px;
+    accent-color: var(--emerald);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .fix-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .fix-card.is-done .fix-title {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+  .fix-why {
+    margin: 4px 0 0;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    letter-spacing: 0.03em;
+    border: 1px solid transparent;
+  }
+  .badge-p0 { background: rgba(248, 113, 113, 0.16); color: #fca5a5; border-color: rgba(248, 113, 113, 0.35); }
+  .badge-p1 { background: rgba(245, 196, 81, 0.15); color: var(--gold); border-color: rgba(245, 196, 81, 0.35); }
+  .badge-p2 { background: rgba(45, 212, 191, 0.14); color: var(--teal); border-color: rgba(45, 212, 191, 0.32); }
+  .badge-page5 { background: rgba(86, 182, 194, 0.15); color: #88d8e2; border-color: rgba(86, 182, 194, 0.32); }
+  .badge-page6 { background: rgba(245, 196, 81, 0.12); color: #fde68a; border-color: rgba(245, 196, 81, 0.28); }
+  .badge-sheet {
+    font-family: Consolas, "Cascadia Mono", monospace;
+    background: #08121f;
+    color: #cbd5e1;
+    border-color: var(--border);
+  }
+
+  .ba-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 10px;
+    margin: 10px 0;
+  }
+  .ba-box {
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+    border: 1px solid var(--border);
+  }
+  .ba-before {
+    background: rgba(248, 113, 113, 0.08);
+    border-color: rgba(248, 113, 113, 0.28);
+  }
+  .ba-after {
+    background: rgba(52, 211, 153, 0.08);
+    border-color: rgba(52, 211, 153, 0.28);
+  }
+  .ba-label {
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 4px;
+    display: block;
+  }
+  .ba-before .ba-label { color: #fca5a5; }
+  .ba-after .ba-label { color: #6ee7b7; }
+
+  .copy-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 10px 0 8px;
+  }
+  .copy-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: #08121f;
+    border: 1px solid var(--border-bright);
+    color: var(--text);
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 8px;
+  }
+  .copy-chip:hover {
+    border-color: var(--gold);
+    background: #132844;
+  }
+  .copy-chip .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    display: inline-block;
+  }
+  .copy-chip code {
+    font-family: Consolas, "Cascadia Mono", monospace;
+    color: var(--gold);
+    font-size: 12px;
+  }
+  .copy-chip .tag {
+    color: var(--muted);
+    font-size: 11px;
+  }
+
+  .steps-box {
+    background: #0b1727;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-top: 8px;
+  }
+  .steps-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--sky);
+    margin-bottom: 5px;
+  }
+  .steps-box ol {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13px;
+    color: #d6e4f2;
+  }
+  .steps-box li + li { margin-top: 3px; }
+
+  /* Preferences.tps block */
+  pre.xml-box {
+    background: #060e19;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    font-family: Consolas, "Cascadia Mono", monospace;
+    font-size: 12.5px;
+    color: #d6e4f2;
+    margin: 10px 0 0;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: var(--gold);
+    color: #08121f;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: all 0.2s ease;
+    z-index: 90;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .hidden { display: none !important; }
+
+  @media (max-width: 720px) {
+    .stack-compare { grid-template-columns: 1fr; }
+    .arrow-mid { transform: rotate(90deg); }
+  }
+
+  @media print {
+    body { background: #ffffff !important; color: #0f172a !important; }
+    .toolbar, button, .toast { display: none !important; }
+    .hero, .panel, .fix-card, .steps-box, .ba-box, .kpi-mini {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+      box-shadow: none !important;
+    }
+    .fix-card { break-inside: avoid; opacity: 1 !important; }
+    .hero p, .fix-why, .section-sub, .panel .hint, .swatch-role, .steps-box ol { color: #334155 !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="eyebrow">DEPI Climate Observatory · Tableau Polish Checklist</div>
+        <h1>Page 5 (Energy) &amp; Page 6 (Egypt) — Human Fix Guide</h1>
+        <p>
+          Step-by-step visual checklist to turn your two newest Tableau pages into cohesive, error-free Climate Observatory dashboards
+          matching <strong>Page 5 → OneDark (<code>p10</code>)</strong> and <strong>Page 6 → Nile (<code>p11</code>)</strong>.
+          Click any color swatch or chip to copy its exact hex code or Tableau text, and tick off fixes as you go (saved automatically in your browser).
+        </p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-pill">
+          <div class="num" style="color: var(--coral);">6</div>
+          <div class="lbl">P0 Data/Bug</div>
+        </div>
+        <div class="stat-pill">
+          <div class="num" style="color: var(--gold);">7</div>
+          <div class="lbl">P1 Theme/Color</div>
+        </div>
+        <div class="stat-pill">
+          <div class="num" style="color: var(--teal);">6</div>
+          <div class="lbl">P2 Polish</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-text" id="progressText">0 / 19 done (0%)</div>
+    </div>
+    <div class="filters">
+      <button class="active" data-filter="all">All Fixes (19)</button>
+      <button data-filter="p5">Page 5: Energy (9)</button>
+      <button data-filter="p6">Page 6: Egypt (10)</button>
+      <button data-filter="P0">P0 Bugs Only (6)</button>
+      <button id="toggleDoneBtn" class="ghost">Hide Done</button>
+      <button id="resetBtn" class="ghost">Reset</button>
+      <button id="printBtn" class="ghost">Print / PDF</button>
+    </div>
+  </div>
+
+  <!-- Color Swatches -->
+  <div class="section-title">
+    <h2>1. One-Click Theme Palettes (Stop Mixing Solarized &amp; Rosepine)</h2>
+    <span class="section-sub">Click any swatch to copy <code>#RRGGBB</code></span>
+  </div>
+
+  <div class="palette-grid">
+    <section class="panel">
+      <h3>Page 5 · Energy → <code>onedark (p10)</code> <span class="badge badge-page5">Replace #051d25 header</span></h3>
+      <p class="hint">Cool charcoal surfaces with Cyan for peer lines/dots, Amber for Gas/Moderate, Emerald for Clean, and Coral for Coal.</p>
+      <div class="swatch-list" id="swatchesOneDark"></div>
+    </section>
+
+    <section class="panel">
+      <h3>Page 6 · Egypt → <code>nile (p11)</code> <span class="badge badge-page6">Retire #2a273f &amp; #eb6f92</span></h3>
+      <p class="hint">Deep Nile navy canvas, slate-blue cards, Nile Gold hero accents, and Emerald/Teal for renewables &amp; cuts.</p>
+      <div class="swatch-list" id="swatchesNile"></div>
+    </section>
+  </div>
+
+  <!-- Visual Diagrams -->
+  <div class="section-title">
+    <h2>2. Visual Blueprints for the Two Biggest Structural Fixes</h2>
+    <span class="section-sub">Page 6 Power Mix Stack Order + Page 6 KPI Hierarchy</span>
+  </div>
+
+  <div class="diagrams-grid">
+    <section class="panel">
+      <h3>Fix P6-05 &amp; P6-06 · Egypt Power Mix Stack &amp; Polarity</h3>
+      <p class="hint">Put fossil fuels at the bottom as a subdued base, renewables as a crisp clean wedge on top, and overlay Grid CI in white against the 483.2 World Avg.</p>
+      <div class="stack-compare">
+        <div class="stack-box">
+          <div class="stack-cap" style="color: #fca5a5;">Before (Inverted Stack)</div>
+          <div class="stack-layer" style="background: #7c3f58; color: #f8fafc;"><span>Gas (Top!)</span><span>80.8%</span></div>
+          <div class="stack-layer" style="background: #9f4448; color: #f8fafc;"><span>Hydro (Red!)</span><span>~6%</span></div>
+          <div class="stack-layer" style="background: #207aa8; color: #f8fafc;"><span>Oil (Ocean Blue!)</span><span>~7.5%</span></div>
+          <div class="stack-layer" style="background: #10b981; color: #051b14;"><span>Solar + Wind (Buried)</span><span>~5.5%</span></div>
+        </div>
+        <div class="arrow-mid">→</div>
+        <div class="stack-box">
+          <div class="stack-cap" style="color: #6ee7b7;">After (Bottom → Top)</div>
+          <div class="stack-layer" style="background: #34d399; color: #052016;"><span>5. Solar (Top Wedge)</span><span>#34d399</span></div>
+          <div class="stack-layer" style="background: #2dd4bf; color: #05201a;"><span>4. Wind</span><span>#2dd4bf</span></div>
+          <div class="stack-layer" style="background: #38bdf8; color: #062030;"><span>3. Hydro (Nile Blue)</span><span>#38bdf8</span></div>
+          <div class="stack-layer" style="background: #c94a52; color: #fff5f5;"><span>2. Oil (Muted Coral)</span><span>#c94a52</span></div>
+          <div class="stack-layer" style="background: #a1823c; color: #fffbeb;"><span>1. Natural Gas (Base)</span><span>#a1823c</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h3>Fix P6-02 &amp; P6-03 · Target Page 6 KPI Row (Left → Right)</h3>
+      <p class="hint">Put total GHG first, fix “global” vs “national”, and reserve Slot 4 for Egypt’s 571.3 g/kWh Power Grid CI.</p>
+      <div class="kpi-preview-row">
+        <div class="kpi-mini">
+          <div class="k-eyebrow">1. Egypt · GHG Emissions · 2025</div>
+          <div class="k-val" style="color: var(--gold);">390.9 Mt CO₂e</div>
+          <div class="k-sub">▲ +2.24% YoY · <strong style="color: var(--emerald);">0.74% of global</strong></div>
+        </div>
+        <div class="kpi-mini">
+          <div class="k-eyebrow">2. Egypt · Global Rank · 2025</div>
+          <div class="k-val" style="color: var(--gold);">#21 globally</div>
+          <div class="k-sub">#2 Africa · #5 MENA · #28 cumulative</div>
+        </div>
+        <div class="kpi-mini">
+          <div class="k-eyebrow">3. Egypt · Growth Since 1970</div>
+          <div class="k-val" style="color: var(--coral);">+561.9%</div>
+          <div class="k-sub">from 59.05 Mt in 1970</div>
+        </div>
+        <div class="kpi-mini">
+          <div class="k-eyebrow">4. Egypt · Power Grid CI · 2023</div>
+          <div class="k-val" style="color: var(--teal);">571.3 g/kWh</div>
+          <div class="k-sub">0% coal · 88.3% fossil vs 483.2 avg</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Fix Cards Section -->
+  <div class="section-title">
+    <h2>3. Step-by-Step Fix Checklist (19 Action Items)</h2>
+    <span class="section-sub" id="visibleCountLabel">Showing 19 of 19 fixes</span>
+  </div>
+
+  <div class="fix-list" id="fixList"></div>
+
+  <!-- Preferences.tps helper -->
+  <div class="section-title">
+    <h2>4. Optional Shortcut: Drop-In Tableau <code>Preferences.tps</code> Palettes</h2>
+    <span class="section-sub">Paste inside <code>&lt;preferences&gt;...&lt;/preferences&gt;</code> &amp; restart Tableau</span>
+  </div>
+
+  <section class="panel">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div>
+        <strong style="font-size:14px;">File location:</strong>
+        <code style="color:var(--gold);">Documents\My Tableau Repository\Preferences.tps</code>
+      </div>
+      <button id="copyTpsBtn">Copy XML Palettes</button>
+    </div>
+    <pre class="xml-box" id="tpsCode"></pre>
+  </section>
+</div>
+
+<div class="toast" id="toast">Copied!</div>
+
+<script>
+const SWATCHES_ONEDARK = [
+  { hex: "#161b22", role: "Canvas & Header BG" },
+  { hex: "#1f252e", role: "Mid Card Surface" },
+  { hex: "#262c36", role: "Card Fill" },
+  { hex: "#303844", role: "1px Card Border" },
+  { hex: "#f87171", role: "Coal / Low Clean" },
+  { hex: "#e5c07b", role: "Gas / Moderate" },
+  { hex: "#34d399", role: "Solar+Wind / Clean" },
+  { hex: "#56b6c2", role: "Nuclear / Peer Dots" },
+  { hex: "#f5c451", role: "Egypt Highlight Dot" },
+  { hex: "#dcdfe4", role: "Primary Text" },
+  { hex: "#8b95a5", role: "Muted Axis Text" }
+];
+
+const SWATCHES_NILE = [
+  { hex: "#08121f", role: "Canvas & Header BG" },
+  { hex: "#102136", role: "Card Fill" },
+  { hex: "#172d48", role: "Soft Container" },
+  { hex: "#1e3a5f", role: "1px Card Border" },
+  { hex: "#f5c451", role: "Nile Gold / Active Tab" },
+  { hex: "#2dd4bf", role: "Teal / Wind Wedge" },
+  { hex: "#34d399", role: "Solar / Sector Cuts" },
+  { hex: "#38bdf8", role: "Hydro (Nile Sky)" },
+  { hex: "#60a5fa", role: "Mid Sector Bars" },
+  { hex: "#a1823c", role: "Natural Gas Base" },
+  { hex: "#c94a52", role: "Oil Fossil Wedge" },
+  { hex: "#f87171", role: "Sector Growth (>0%)" },
+  { hex: "#f8fafc", role: "Grid CI Line" },
+  { hex: "#e6f0fa", role: "Primary Text" },
+  { hex: "#92adc8", role: "Muted Text / Ref Line" }
+];
+
+const TPS_XML = `<color-palette name="DEPI Page 5 Energy (OneDark Semantic)" type="regular">
+  <color>#f87171</color> <!-- Coal / High Coal / Low Clean -->
+  <color>#e5c07b</color> <!-- Gas / Moderate Tier -->
+  <color>#34d399</color> <!-- Solar + Wind / Clean Leader / Low Coal -->
+  <color>#56b6c2</color> <!-- Nuclear / Peer Country Dots -->
+  <color>#f5c451</color> <!-- Egypt Highlight Dot -->
+</color-palette>
+
+<color-palette name="DEPI Page 6 Egypt (Nile Spotlight)" type="regular">
+  <color>#a1823c</color> <!-- Natural Gas (Bottom Fossil Base) -->
+  <color>#c94a52</color> <!-- Oil (Secondary Fossil) -->
+  <color>#38bdf8</color> <!-- Hydro (Nile Sky Blue) -->
+  <color>#2dd4bf</color> <!-- Wind (Teal) -->
+  <color>#34d399</color> <!-- Solar / Negative Sector Cuts -->
+  <color>#f5c451</color> <!-- Nile Gold (Hero KPIs / Top Sectors) -->
+  <color>#60a5fa</color> <!-- Mid-Tier Sector Share -->
+  <color>#f87171</color> <!-- Positive Sector Growth -->
+  <color>#f8fafc</color> <!-- Grid Carbon Intensity Line -->
+</color-palette>`;
+
+const FIXES = [
+  {
+    id: "P5-01", page: "p5", priority: "P0",
+    sheet: "P5 KPI Solar Wind",
+    title: "Fix KPI Card 3 subtext unit (63.8% -> 63.8x)",
+    why: "Going from 0.2% in 2000 to 13.4% in 2023 is a 63.8x multiplier (+6,280%), not +63.8%. Even your own header banner says 64x!",
+    before: "▲ 63.8% since 2000",
+    after: "▲ 63.8× since 2000 (or ▲ 64× since 2000)",
+    copies: [
+      { label: "Subtext", value: "▲ 63.8× since 2000" },
+      { label: "Number Format", value: "0.0\"×\"" }
+    ],
+    steps: [
+      "Open worksheet P5 KPI Solar Wind.",
+      "Click Text on the Marks card -> click the '...' edit button.",
+      "Replace the '%' symbol after the multiplier field with '×' (or right-click the multiplier pill -> Format -> Custom -> 0.0\"×\")."
+    ]
+  },
+  {
+    id: "P5-02", page: "p5", priority: "P0",
+    sheet: "P5 KPI Coal Gap",
+    title: "Add '×' multiplier suffix to Coal Tier Gap KPI (1.4 -> 1.4×)",
+    why: "Card 2 cleanly shows 4.0× without parentheses underneath, whereas Card 4 shows bare 1.4 with parentheses around the subtext.",
+    before: "1.4   |   (583.5 vs 416.1 g/kWh)",
+    after: "1.4×  |   583.5 vs 416.1 g/kWh",
+    copies: [
+      { label: "Custom Format", value: "0.0\"×\"" },
+      { label: "Subtext", value: "583.5 vs 416.1 g/kWh" }
+    ],
+    steps: [
+      "Open worksheet P5 KPI Coal Gap.",
+      "Right-click the main metric pill -> Format -> Numbers -> Custom -> paste 0.0\"×\".",
+      "Open Marks -> Text -> delete the parentheses around (583.5 vs 416.1 g/kWh) to match Card 2."
+    ]
+  },
+  {
+    id: "P5-03", page: "p5", priority: "P0",
+    sheet: "World electricity mix (Bottom-Right)",
+    title: "Remove colliding year-2000 labels & trim empty 1999 / 2024 X-axis padding",
+    why: "At 2000, 'Gas' and 'Nuclear' overlap directly, and 'Solar + Wind' clips the 0 axis tick. Empty 1999 and 2024 ticks waste horizontal width.",
+    before: "Start labels + end labels + X-axis range 1999–2024",
+    after: "End-of-line (2023) labels ONLY + fixed X-axis 2000–2023",
+    copies: [
+      { label: "X-Axis Start", value: "2000" },
+      { label: "X-Axis End", value: "2023" }
+    ],
+    steps: [
+      "Open the World electricity mix sheet -> Marks -> Label.",
+      "Under Marks to Label choose Line Ends -> UNCHECK 'Label start of line' and KEEP 'Label end of line' checked.",
+      "Right-click the bottom Year axis -> Edit Axis -> Fixed -> Start: 2000, End: 2023."
+    ]
+  },
+  {
+    id: "P5-04", page: "p5", priority: "P1",
+    sheet: "Energy Dashboard",
+    title: "Harmonize Page 5 header banner & borders to pure OneDark (#161b22)",
+    why: "The top-left banner still uses Solarized dark teal (#051d25) right above charcoal OneDark cards, creating a visible seam across the top.",
+    before: "Header BG #051d25 + harsh container borders",
+    after: "Header & Canvas #161b22 + Cards #262c36 + 1px Border #303844",
+    copies: [
+      { label: "Header / Canvas", value: "#161b22", color: "#161b22" },
+      { label: "Card Fill", value: "#262c36", color: "#262c36" },
+      { label: "1px Border", value: "#303844", color: "#303844" }
+    ],
+    steps: [
+      "On the Energy dashboard, select the top header layout container -> Layout tab -> Background -> #161b22.",
+      "Check Dashboard -> Format -> Dashboard Shading is #161b22.",
+      "Set every KPI and chart card container Shading to #262c36 (or #1f252e) with a thin 1px border in #303844."
+    ]
+  },
+  {
+    id: "P5-05", page: "p5", priority: "P1",
+    sheet: "World electricity mix (Bottom-Right)",
+    title: "Fix inverted Coal vs. Gas line colors",
+    why: "Currently Gas is bright coral-red while Coal (the highest-carbon fuel) is neutral grey, flipping climate severity visually.",
+    before: "Coal = grey, Gas = coral-red, Nuclear = cyan, Solar+Wind = lime",
+    after: "Coal = Coral #f87171, Gas = Amber #e5c07b, Solar+Wind = Emerald #34d399, Nuclear = Cyan #56b6c2",
+    copies: [
+      { label: "Coal", value: "#f87171", color: "#f87171" },
+      { label: "Gas", value: "#e5c07b", color: "#e5c07b" },
+      { label: "Solar + Wind", value: "#34d399", color: "#34d399" },
+      { label: "Nuclear", value: "#56b6c2", color: "#56b6c2" }
+    ],
+    steps: [
+      "Open the World electricity mix sheet -> click Color on the Marks card -> Edit Colors.",
+      "Assign Coral #f87171 to Coal, Warm Amber #e5c07b to Gas, Emerald #34d399 to Solar + Wind, and Cyan #56b6c2 to Nuclear."
+    ]
+  },
+  {
+    id: "P5-06", page: "p5", priority: "P1",
+    sheet: "Clean-Energy Tier Bar (Bottom-Left)",
+    title: "Turn 'Clean Leader (>50%)' bar from sky blue to Emerald (#34d399)",
+    why: "Across the design system, Clean Power Leaders always use Emerald green so they stay consistent with positive green KPIs.",
+    before: "Clean Leader (>50%) = Sky Blue #61afef",
+    after: "Low Clean = #f87171, Moderate Clean = #e5c07b, Clean Leader = #34d399",
+    copies: [
+      { label: "Low Clean", value: "#f87171", color: "#f87171" },
+      { label: "Moderate Clean", value: "#e5c07b", color: "#e5c07b" },
+      { label: "Clean Leader", value: "#34d399", color: "#34d399" }
+    ],
+    steps: [
+      "Open the Clean-Energy Tier bar sheet -> Marks -> Color -> Edit Colors.",
+      "Change Clean Leader (>50%) to Emerald #34d399 and align Moderate Clean to #e5c07b."
+    ]
+  },
+  {
+    id: "P5-07", page: "p5", priority: "P1",
+    sheet: "Coal Tier Bar (Middle-Right)",
+    title: "Sort Coal tiers logically (High -> Moderate -> Low) & set Low Coal to Emerald",
+    why: "Sorting by numeric value puts Low Coal (416.1) above Moderate Coal (405.0), confusing readers unless ordered cleanly and explained.",
+    before: "Order: High -> Low -> Moderate; Low Coal = sky blue",
+    after: "Manual Order: High (>30%) -> Moderate (5-30%) -> Low (<5%); Low Coal = #34d399 + explanatory subtitle",
+    copies: [
+      { label: "Low Coal", value: "#34d399", color: "#34d399" },
+      { label: "Subtitle", value: "High-coal grids average 583.5 g/kWh; oil/gas-heavy 0%-coal grids lift Low Coal to 416.1" }
+    ],
+    steps: [
+      "Open the Coal Tier bar sheet -> right-click the Tier pill on Rows -> Sort -> Manual.",
+      "Move rows to: 1) High Coal (>30%), 2) Moderate Coal (5-30%), 3) Low Coal (<5%).",
+      "Edit Colors -> set Low Coal to #34d399 and update the chart subtitle to note the oil/gas 0%-coal effect."
+    ]
+  },
+  {
+    id: "P5-08", page: "p5", priority: "P2",
+    sheet: "Scatter Plot (Middle-Left)",
+    title: "Make Egypt pop in the scatter plot & add a World Avg (483.2) reference line",
+    why: "Egypt's small dot at (+93%, 571.3 g) disappears inside 150+ opaque teal dots.",
+    before: "Dense opaque teal dots hiding Egypt",
+    after: "Peer dots 48% opacity + Egypt 2× size in Nile Gold #f5c451 + annotation + 483.2 dashed ref line",
+    copies: [
+      { label: "Egypt Gold", value: "#f5c451", color: "#f5c451" },
+      { label: "Egypt Callout", value: "Egypt · 571.3 g (+93%)" },
+      { label: "World Avg Line", value: "483.2" }
+    ],
+    steps: [
+      "Click Color on the peer dots Marks card -> lower Opacity to ~48% (keep #56b6c2).",
+      "Put your Egypt highlight flag on Size + Shape/Color (or dual axis) so Egypt sits on top in Nile Gold #f5c451 at 2× size with a dark #161b22 border.",
+      "Right-click the Egypt mark -> Annotate -> Mark -> keep concise text: Egypt · 571.3 g (+93%).",
+      "Analytics pane -> drag Constant Line to the Y-axis -> set value 483.2 (label: World Avg 483.2)."
+    ]
+  },
+  {
+    id: "P5-09", page: "p5", priority: "P2",
+    sheet: "Scatter Plot (Middle-Left)",
+    title: "Strip trailing '.0' decimals from Scatter Y-axis ticks",
+    why: "Labels like 1,000.0 and 500.0 add visual noise without precision benefit.",
+    before: "1,000.0 / 500.0 / 0.0",
+    after: "1,000 / 500 / 0",
+    copies: [
+      { label: "Y-Axis Format", value: "#,##0" }
+    ],
+    steps: [
+      "Right-click the vertical Grid Carbon Intensity axis -> Format.",
+      "In the Axis tab -> Scale -> Numbers -> Custom -> enter #,##0 (0 decimals)."
+    ]
+  },
+  {
+    id: "P6-01", page: "p6", priority: "P0",
+    sheet: "P6 Egypt Sector Growth",
+    title: "Fix copy-pasted chart title on Middle-Right Sector Growth bars",
+    why: "Right chart currently repeats 'Emissions by sector · 2025 Share of national emissions' even though it plots 2005–2025 % growth (+134.0% to -27.4%).",
+    before: "Emissions by sector · 2025 Share of national emissions",
+    after: "Sector emissions growth · 2005–2025 (% change)",
+    copies: [
+      { label: "New Title", value: "Sector emissions growth · 2005–2025 (% change)" }
+    ],
+    steps: [
+      "Open P6 Egypt Sector Growth (or double-click its title directly on the Egypt dashboard).",
+      "Replace the title with: Sector emissions growth · 2005–2025 (% change)."
+    ]
+  },
+  {
+    id: "P6-02", page: "p6", priority: "P0",
+    sheet: "P6 KPI Egypt GHG",
+    title: "Fix contradictory KPI subtitle ('national' -> 'global')",
+    why: "Card 2 currently reads '0.74% of national emissions' — Egypt makes up 100% of Egypt's national emissions! 0.74% is its share of global emissions.",
+    before: "0.74% of national emissions",
+    after: "0.74% of global emissions",
+    copies: [
+      { label: "Corrected Copy", value: "0.74% of global emissions" }
+    ],
+    steps: [
+      "Open worksheet P6 KPI Egypt GHG.",
+      "Click Text on the Marks card -> '...' -> change 'national' to 'global'."
+    ]
+  },
+  {
+    id: "P6-03", page: "p6", priority: "P0",
+    sheet: "Egypt Dashboard Top KPI Row",
+    title: "Reorder KPIs so Total GHG (390.9 Mt) comes first & add Power Grid CI (571.3 g/kWh)",
+    why: "Putting '+2.24% YoY' before the main total (390.9 Mt) buries the headline figure, and the bottom 45% of the page has no KPI card summarizing Egypt's 571.3 g/kWh grid.",
+    before: "1) YoY +2.24%   2) GHG 390.9   3) Rank #21   4) Growth +561.9%",
+    after: "1) 390.9 Mt (incl. ▲ +2.24% YoY)   2) #21 globally   3) +561.9% vs 1970   4) 571.3 g/kWh Grid CI",
+    copies: [
+      { label: "Card 1 Subtext", value: "▲ +2.24% YoY · 0.74% of global emissions" },
+      { label: "Card 4 Title", value: "EGYPT · POWER GRID CI · 2023" },
+      { label: "Card 4 Subtext", value: "0% coal · 88.3% fossil vs 483.2 world avg" }
+    ],
+    steps: [
+      "Add '+2.24% YoY · 0.74% of global emissions' inside P6 KPI Egypt GHG so both headline numbers live cleanly in Card 1.",
+      "Place P6 KPI Egypt GHG in KPI Slot 1, P6 KPI Egypt Rank in Slot 2, and P6 Egypt Growth 1970 in Slot 3.",
+      "Convert P6 KPI Egypt YoY (or duplicate it into P6 KPI Egypt Grid CI) in Slot 4 showing 571.3 g/kWh (or at minimum swap Slot 1 and Slot 2 so 390.9 Mt leads)."
+    ]
+  },
+  {
+    id: "P6-04", page: "p6", priority: "P1",
+    sheet: "Egypt Dashboard (All Sheets)",
+    title: "Retire Rosepine plum/pink (#2a273f / #eb6f92) and apply canonical Nile (p11) theme",
+    why: "Page 6 mixes 3 unrelated themes: Solarized header (#051d25), Rosepine plum cards (#2a273f), and bubblegum pink (#eb6f92).",
+    before: "Header #051d25 + Plum Cards #2a273f + Pink #eb6f92",
+    after: "Canvas & Header #08121f + Cards #102136 + Borders #1e3a5f + Active Tab & Hero Gold #f5c451",
+    copies: [
+      { label: "Canvas / Header", value: "#08121f", color: "#08121f" },
+      { label: "Card Fill", value: "#102136", color: "#102136" },
+      { label: "1px Border", value: "#1e3a5f", color: "#1e3a5f" },
+      { label: "Nile Gold", value: "#f5c451", color: "#f5c451" },
+      { label: "Primary Text", value: "#e6f0fa", color: "#e6f0fa" },
+      { label: "Muted Text", value: "#92adc8", color: "#92adc8" }
+    ],
+    steps: [
+      "On the Egypt dashboard: Format -> Dashboard -> Default Shading = #08121f.",
+      "Set top header container Background to #08121f, and set the active 'Egypt' navigation button to Fill #f5c451 with dark #08121f text.",
+      "Set every KPI & Chart card Shading to #102136 with a 1px solid #1e3a5f border, Primary Text #e6f0fa, and Muted Text #92adc8."
+    ]
+  },
+  {
+    id: "P6-05", page: "p6", priority: "P1",
+    sheet: "P6 Egypt Power Mix (Bottom)",
+    title: "Fix upside-down stack order & inverted colors on Egypt's electricity mix",
+    why: "Oil (a fossil fuel!) is clean ocean blue, Hydro (renewable!) is red, Gas+Hydro merge into muddy maroon, and 80.8% Gas sits on top squashing renewables underneath.",
+    before: "Gas (top) -> Hydro (red) -> Oil (blue) -> Solar/Wind (bottom)",
+    after: "Bottom->Top: Natural Gas (#a1823c) -> Oil (#c94a52) -> Hydro (#38bdf8) -> Wind (#2dd4bf) -> Solar (#34d399)",
+    copies: [
+      { label: "1. Natural Gas", value: "#a1823c", color: "#a1823c" },
+      { label: "2. Oil", value: "#c94a52", color: "#c94a52" },
+      { label: "3. Hydro", value: "#38bdf8", color: "#38bdf8" },
+      { label: "4. Wind", value: "#2dd4bf", color: "#2dd4bf" },
+      { label: "5. Solar", value: "#34d399", color: "#34d399" }
+    ],
+    steps: [
+      "Open P6 Egypt Power Mix.",
+      "Drag pills inside the Measure Values card (or Color Legend) so bottom-to-top renders as: 1) Natural Gas, 2) Oil, 3) Hydro, 4) Wind, 5) Solar.",
+      "Edit Colors using the 5 hex swatches above, and lower area opacity on Natural Gas (~68%) and Oil (~75%) so the Grid CI overlay reads effortlessly."
+    ]
+  },
+  {
+    id: "P6-06", page: "p6", priority: "P1",
+    sheet: "P6 Egypt Power Mix (Bottom Dual-Axis)",
+    title: "Style Grid CI line cleanly + fix right axis (450–610) & add World 483.2 benchmark",
+    why: "Setting the right axis bottom around ~525 hides how far Egypt (571.3) still sits above the 2023 world average (483.2 g/kWh).",
+    before: "Yellow line without peak label or world benchmark; right axis starts ~525",
+    after: "Crisp White #f8fafc line (2.5–3px) + labels (2000: 525.6, 2017 Peak: 594.7, 2023: 571.3) + Right Axis 450–610 + 483.2 dashed ref line",
+    copies: [
+      { label: "Grid CI Line", value: "#f8fafc", color: "#f8fafc" },
+      { label: "Right Axis Min", value: "450" },
+      { label: "Right Axis Max", value: "610" },
+      { label: "World Avg Line", value: "483.2" }
+    ],
+    steps: [
+      "Select the Grid CI Marks card -> Color #f8fafc -> increase line Size slightly (~2.5–3px).",
+      "Right-click the right Y-axis -> Edit Axis -> Fixed Start: 450, Fixed End: 610.",
+      "Analytics pane -> drag Constant Line to the right Grid CI axis -> enter 483.2 -> format as dashed #92adc8 labeled 'World 2023 Avg (483.2)'.",
+      "Annotate the 2017 peak (594.7) alongside 2000 (525.6) and 2023 (571.3)."
+    ]
+  },
+  {
+    id: "P6-07", page: "p6", priority: "P1",
+    sheet: "P6 Egypt Sector Share & Growth",
+    title: "Replace flat bubblegum pink bars (#eb6f92) on Sector Share with semantic Nile tiers",
+    why: "Uniform bright pink gives all 8 sectors identical visual urgency and clashes with the Nile palette.",
+    before: "All 8 Sector Share bars in Rosepine pink #eb6f92",
+    after: "Top 3 surging (Power, Transport, Ind. Processes) = #f5c451; Mid 3 = #60a5fa; Shrinking 2 (Agriculture, Buildings) = #34d399",
+    copies: [
+      { label: "Top Surging", value: "#f5c451", color: "#f5c451" },
+      { label: "Mid Tier", value: "#60a5fa", color: "#60a5fa" },
+      { label: "Shrinking", value: "#34d399", color: "#34d399" },
+      { label: "Right Growth >0%", value: "#f87171", color: "#f87171" }
+    ],
+    steps: [
+      "Open P6 Egypt Sector Share -> assign Nile Gold #f5c451 to the top 3 sectors, Sky Blue #60a5fa to Ind. Combustion / Fuel Production / Waste, and Emerald #34d399 to Agriculture & Buildings (echoing the green negative bars on the right!).",
+      "Verify P6 Egypt Sector Growth uses Coral #f87171 for positive growth and Emerald #34d399 for cuts."
+    ]
+  },
+  {
+    id: "P6-08", page: "p6", priority: "P2",
+    sheet: "P6 Egypt Sector Share & Growth",
+    title: "Strip redundant 'Share %' & 'Growth %' suffixes to cure Y-axis truncation",
+    why: "Labels currently repeat 'Share %' / 'Growth %' 16 times and truncate mid-word ('Industry Combustion Share ..', 'Industrial Processes Gro..').",
+    before: "Power Share % ... Industry Combustion Share .. / Industrial Processes Gro..",
+    after: "Power, Transport, Ind. Processes, Ind. Combustion, Fuel Production, Waste, Agriculture, Buildings",
+    copies: [
+      { label: "Ind. Processes", value: "Ind. Processes" },
+      { label: "Ind. Combustion", value: "Ind. Combustion" },
+      { label: "Fuel Production", value: "Fuel Production" }
+    ],
+    steps: [
+      "On both P6 Egypt Sector Share and P6 Egypt Sector Growth: right-click the Measure Names (or Sector) pill -> Edit Aliases.",
+      "Rename all 8 entries cleanly to: Power, Transport, Ind. Processes, Ind. Combustion, Fuel Production, Waste, Agriculture, Buildings.",
+      "Drag the vertical divider next to the axis labels slightly right if any label still ellipses."
+    ]
+  },
+  {
+    id: "P6-09", page: "p6", priority: "P2",
+    sheet: "P6 Egypt Power Mix (Bottom)",
+    title: "Hide 'Measure Names' legend title, clean fuel aliases & lock X-axis 2000–2023",
+    why: "Raw Tableau field names ('Avg. Gas Elec Pct') and empty 1999 / 2024 X-axis padding make the bottom chart look unfinished.",
+    before: "'Measure Names' header + Avg. Gas Elec Pct + 1999–2024 axis",
+    after: "No legend header + Natural Gas / Oil / Hydro / Wind / Solar + X-axis 2000–2023",
+    copies: [
+      { label: "Alias 1", value: "Natural Gas" },
+      { label: "Alias 2", value: "Oil" },
+      { label: "Alias 3", value: "Hydro" },
+      { label: "Alias 4", value: "Wind" },
+      { label: "Alias 5", value: "Solar" }
+    ],
+    steps: [
+      "Click the dropdown caret (▼) on the Power Mix Color Legend -> uncheck 'Show Title' to remove Measure Names.",
+      "Edit Aliases on Measure Names -> rename Avg. Gas/Oil/Hydro/Wind/Solar Elec Pct to Natural Gas, Oil, Hydro, Wind, Solar.",
+      "Right-click the Year X-axis -> Edit Axis -> Fixed Start: 2000, Fixed End: 2023."
+    ]
+  },
+  {
+    id: "P6-10", page: "p6", priority: "P2",
+    sheet: "Egypt Dashboard Top-Right Filter",
+    title: "Fix 'Selected Year' slider stepper overflowing past the card edge",
+    why: "The < > buttons poke out past the right border of the narrow top-right filter container.",
+    before: "Slider + < > buttons overhanging right edge",
+    after: "Clean Single Value (Dropdown) flush inside card border (#102136 / #1e3a5f)",
+    copies: [
+      { label: "Card Fill", value: "#102136", color: "#102136" },
+      { label: "Border", value: "#1e3a5f", color: "#1e3a5f" }
+    ],
+    steps: [
+      "Click the caret (▼) on the Selected Year filter card on the Egypt dashboard.",
+      "Switch from Slider to Single Value (Dropdown) (or uncheck Customize -> Show Readout/Slider steppers & widen the column slightly).",
+      "Match card Background #102136 and Border #1e3a5f."
+    ]
+  }
+];
+
+const STORAGE_KEY = "depi_p5_p6_tableau_fixes_v1";
+let doneMap = {};
+try {
+  doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+} catch (e) {
+  doneMap = {};
+}
+
+let activeFilter = "all";
+let hideDone = false;
+
+function showToast(msg) {
+  const toast = document.getElementById("toast");
+  toast.textContent = msg;
+  toast.classList.add("show");
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 1600);
+}
+
+function copyText(text, label) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast(`Copied ${label || text}`));
+  } else {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    showToast(`Copied ${label || text}`);
+  }
+}
+
+function renderSwatches(containerId, items) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = items.map(item => `
+    <button class="swatch-btn" type="button" data-copy="${item.hex}" title="Copy ${item.hex}">
+      <span class="swatch-chip" style="background:${item.hex};"></span>
+      <span class="swatch-meta">
+        <span class="swatch-hex">${item.hex}</span>
+        <span class="swatch-role">${item.role}</span>
+      </span>
+    </button>
+  `).join("");
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function updateProgress() {
+  const total = FIXES.length;
+  const doneCount = FIXES.filter(f => Boolean(doneMap[f.id])).length;
+  const pct = Math.round((doneCount / total) * 100);
+  document.getElementById("progressFill").style.width = pct + "%";
+  document.getElementById("progressText").textContent = `${doneCount} / ${total} done (${pct}%)`;
+}
+
+function renderFixes() {
+  const list = document.getElementById("fixList");
+  const filtered = FIXES.filter(f => {
+    if (hideDone && doneMap[f.id]) return false;
+    if (activeFilter === "p5") return f.page === "p5";
+    if (activeFilter === "p6") return f.page === "p6";
+    if (activeFilter === "P0") return f.priority === "P0";
+    return true;
+  });
+
+  document.getElementById("visibleCountLabel").textContent = `Showing ${filtered.length} of ${FIXES.length} fixes`;
+
+  list.innerHTML = filtered.map(f => {
+    const isDone = Boolean(doneMap[f.id]);
+    const prioClass = f.priority.toLowerCase();
+    const pageBadge = f.page === "p5" ? `<span class="badge badge-page5">Page 5 · Energy</span>` : `<span class="badge badge-page6">Page 6 · Egypt</span>`;
+    const prioBadge = `<span class="badge badge-${prioClass}">${f.priority}</span>`;
+    const copyHtml = (f.copies || []).map(c => `
+      <button type="button" class="copy-chip" data-copy="${escapeHtml(c.value)}" title="Click to copy">
+        ${c.color ? `<span class="dot" style="background:${c.color};"></span>` : ""}
+        <span class="tag">${escapeHtml(c.label)}:</span>
+        <code>${escapeHtml(c.value)}</code>
+      </button>
+    `).join("");
+
+    const stepsHtml = f.steps.map(s => `<li>${escapeHtml(s)}</li>`).join("");
+
+    return `
+      <article class="fix-card ${prioClass} ${isDone ? "is-done" : ""}" data-id="${f.id}">
+        <div class="fix-head">
+          <div class="fix-left">
+            <input type="checkbox" class="fix-check" data-check="${f.id}" ${isDone ? "checked" : ""} aria-label="Mark ${f.id} complete" />
+            <div>
+              <h3 class="fix-title"><span style="color:var(--gold); font-family:Consolas,monospace;">${f.id}</span> · ${escapeHtml(f.title)}</h3>
+              <p class="fix-why">${escapeHtml(f.why)}</p>
+            </div>
+          </div>
+          <div class="badges">
+            ${prioBadge}
+            ${pageBadge}
+            <span class="badge badge-sheet">${escapeHtml(f.sheet)}</span>
+          </div>
+        </div>
+
+        <div class="ba-grid">
+          <div class="ba-box ba-before">
+            <span class="ba-label">Before (Current Screenshot)</span>
+            ${escapeHtml(f.before)}
+          </div>
+          <div class="ba-box ba-after">
+            <span class="ba-label">After (Target State)</span>
+            ${escapeHtml(f.after)}
+          </div>
+        </div>
+
+        ${copyHtml ? `<div class="copy-row">${copyHtml}</div>` : ""}
+
+        <div class="steps-box">
+          <div class="steps-title">Exact Tableau Desktop Steps</div>
+          <ol>${stepsHtml}</ol>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  updateProgress();
+}
+
+renderSwatches("swatchesOneDark", SWATCHES_ONEDARK);
+renderSwatches("swatchesNile", SWATCHES_NILE);
+document.getElementById("tpsCode").textContent = TPS_XML;
+renderFixes();
+
+document.addEventListener("click", e => {
+  const copyBtn = e.target.closest("[data-copy]");
+  if (copyBtn) {
+    const val = copyBtn.getAttribute("data-copy");
+    copyText(val, val);
+    return;
+  }
+
+  const filterBtn = e.target.closest("[data-filter]");
+  if (filterBtn) {
+    activeFilter = filterBtn.getAttribute("data-filter");
+    document.querySelectorAll("[data-filter]").forEach(b => b.classList.remove("active"));
+    filterBtn.classList.add("active");
+    renderFixes();
+    return;
+  }
+});
+
+document.addEventListener("change", e => {
+  const cb = e.target.closest("[data-check]");
+  if (!cb) return;
+  const id = cb.getAttribute("data-check");
+  if (cb.checked) doneMap[id] = true;
+  else delete doneMap[id];
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(doneMap)); } catch (err) {}
+  renderFixes();
+});
+
+document.getElementById("toggleDoneBtn").addEventListener("click", () => {
+  hideDone = !hideDone;
+  const btn = document.getElementById("toggleDoneBtn");
+  btn.textContent = hideDone ? "Show Done" : "Hide Done";
+  btn.classList.toggle("active", hideDone);
+  renderFixes();
+});
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  doneMap = {};
+  try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
+  renderFixes();
+  showToast("Progress reset");
+});
+
+document.getElementById("printBtn").addEventListener("click", () => window.print());
+document.getElementById("copyTpsBtn").addEventListener("click", () => copyText(TPS_XML, "Preferences.tps XML"));
+</script>
+</body>
+</html>
